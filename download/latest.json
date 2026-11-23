@@ -1,10 +1,10 @@
 {
-  "version": "2.1.4",
-  "code": 170,
+  "version": "2.1.6",
+  "code": 172,
   "size": "5 MB",
-  "file": "CaptMate-2.1.4.apk",
+  "file": "CaptMate-2.1.6.apk",
   "notes": {
-    "en": ["New app ID: 2.1.4 installs as a new CaptMate beside the old one — your beta is restored automatically, then remove the old app", "Routes, berths and settings of the old app are not carried over (note them first)", "Updates now download to the Downloads folder; tap the notification to install", "Clearer motion prediction outlines"],
-    "zh": ["新的应用标识：2.1.4 会作为新的 CaptMate 与旧版并存安装，内测资格自动恢复，之后可卸载旧版", "旧版中的航线、码头线和设置不会带过来（请先记下）", "更新改为下载到“下载”文件夹，点通知即可安装", "船位预测轮廓更清晰"]
+    "en": ["Import your own charts: a chart file or a whole chart folder (Charts › Import…)", "NOAA official charts for US waters: online, plus offline area packs", "Your imported charts show in \"Available here\" when they cover your position"],
+    "zh": ["导入自己的海图：单个海图文件或整个海图文件夹（海图 › Import…）", "美国水域 NOAA 官方海图：在线显示，并可下载离线区域包", "导入的海图覆盖当前位置时，显示在“Available here”中"]
   }
 }
