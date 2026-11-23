@@ -1,10 +1,10 @@
 {
-  "version": "2.1.6",
-  "code": 172,
+  "version": "2.1.11",
+  "code": 177,
   "size": "5 MB",
-  "file": "CaptMate-2.1.6.apk",
+  "file": "CaptMate-2.1.11.apk",
   "notes": {
-    "en": ["Import your own charts: a chart file or a whole chart folder (Charts › Import…)", "NOAA official charts for US waters: online, plus offline area packs", "Your imported charts show in \"Available here\" when they cover your position"],
-    "zh": ["导入自己的海图：单个海图文件或整个海图文件夹（海图 › Import…）", "美国水域 NOAA 官方海图：在线显示，并可下载离线区域包", "导入的海图覆盖当前位置时，显示在“Available here”中"]
+    "en": ["Weather: wind from MET Norway; waves and currents from E.U. Copernicus Marine Service (now also in the Gulf, Red Sea, Mediterranean and Baltic)", "Route weather ETA includes daily-mean currents", "Import S-57 (ENC) chart cells as your own charts", "ROT: own-ship AIS 'turning, no rate' is no longer shown as a fixed 10°/min; a short click confirms when ROT sound is switched on", "OpenStreetMap and OpenSeaMap removed from the chart list"],
+    "zh": ["天气：风来自 MET Norway；浪和海流来自欧盟 Copernicus 海洋服务（波斯湾、红海、地中海、波罗的海也有了）", "航线天气 ETA 计入每日平均海流", "可导入 S-57（ENC）海图文件作为自己的海图", "ROT：本船 AIS 发出“转向中、无速率”时不再固定显示 10°/分；打开 ROT 声音时会响一声确认", "海图列表移除 OpenStreetMap 和 OpenSeaMap"]
   }
 }
