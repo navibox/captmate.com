@@ -1,10 +1,10 @@
 {
-  "version": "2.0-beta.116",
-  "code": 116,
+  "version": "2.1.2",
+  "code": 168,
   "size": "5 MB",
-  "file": "CaptMate-2.0-beta.116.apk",
+  "file": "CaptMate-2.1.2.apk",
   "notes": {
-    "en": ["Charts by position: the Charts list shows what is available where you are", "Heading also from THS, HDG and HDM (magnetic turned into true)", "Update check: the app tells you when a new version is out"],
-    "zh": ["按船位找海图：海图列表优先显示当前位置可用的海图", "船首向也支持 THS、HDG、HDM（磁航向自动换算为真航向）", "检查更新：有新版本时 App 内提示"]
+    "en": ["Berthing aid: draw the quay line, see bow / stern distance, approach speed and gaps to ships alongside", "Demo mode: try a passage or a berthing without any equipment", "Long-press Locate: keep your ship fixed at any spot on the screen (relative motion)", "Clearer AIS danger marking; route weather and ETA as a table"],
+    "zh": ["靠泊辅助：画出码头线，显示船首/船尾距离、接近速度及与前后船的间距", "演示模式：无需任何设备即可体验航行和靠泊", "长按定位按钮：把本船固定在屏幕任意位置（相对运动）", "更醒目的 AIS 危险标记；航线天气与 ETA 改为表格"]
   }
 }
