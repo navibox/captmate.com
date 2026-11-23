@@ -1,10 +1,10 @@
 {
-  "version": "2.1.2",
-  "code": 168,
+  "version": "2.1.4",
+  "code": 170,
   "size": "5 MB",
-  "file": "CaptMate-2.1.2.apk",
+  "file": "CaptMate-2.1.4.apk",
   "notes": {
-    "en": ["Berthing aid: draw the quay line, see bow / stern distance, approach speed and gaps to ships alongside", "Demo mode: try a passage or a berthing without any equipment", "Long-press Locate: keep your ship fixed at any spot on the screen (relative motion)", "Clearer AIS danger marking; route weather and ETA as a table"],
-    "zh": ["靠泊辅助：画出码头线，显示船首/船尾距离、接近速度及与前后船的间距", "演示模式：无需任何设备即可体验航行和靠泊", "长按定位按钮：把本船固定在屏幕任意位置（相对运动）", "更醒目的 AIS 危险标记；航线天气与 ETA 改为表格"]
+    "en": ["New app ID: 2.1.4 installs as a new CaptMate beside the old one — your beta is restored automatically, then remove the old app", "Routes, berths and settings of the old app are not carried over (note them first)", "Updates now download to the Downloads folder; tap the notification to install", "Clearer motion prediction outlines"],
+    "zh": ["新的应用标识：2.1.4 会作为新的 CaptMate 与旧版并存安装，内测资格自动恢复，之后可卸载旧版", "旧版中的航线、码头线和设置不会带过来（请先记下）", "更新改为下载到“下载”文件夹，点通知即可安装", "船位预测轮廓更清晰"]
   }
 }
