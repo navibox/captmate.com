@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaptMate · Privacy policy</title>
+<link rel="icon" href="favicon.ico">
+<style>
+  :root { --bg:#0f141c; --card:#161d28; --ink:#e6ebf0; --muted:#9aa6b2; --accent:#64b5f6; --line:#26303d; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f5f7fa; --card:#fff; --ink:#1b2430; --muted:#5b6774; --accent:#1565c0; --line:#dde3ea; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:28px; margin:0 0 4px; } h2 { font-size:19px; margin:28px 0 6px; }
+  .muted { color:var(--muted); font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:4px 20px 18px; margin-top:20px; }
+  a { color:var(--accent); } ul { padding-left:20px; } li { margin:4px 0; }
+  .lang { display:flex; gap:12px; margin:12px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <a href="/">← CaptMate</a>
+  <h1>Privacy policy</h1>
+  <div class="muted">CaptMate (Android app, package com.captmate.app) and captmate.com · last updated 24 November 2026</div>
+  <div class="lang"><a href="#en">English</a><a href="#zh">中文</a></div>
+
+  <section class="card" id="en">
+    <h2>In short</h2>
+    <p>CaptMate shows your ship's navigation data on your phone. That data stays on the phone. We do not sell data, show ads or use tracking / analytics tools.</p>
+
+    <h2>Data that stays on your phone</h2>
+    <ul>
+      <li>NMEA and AIS data from your ship (position, heading, speed, AIS targets), routes, berths, settings and recorded logs.</li>
+      <li>Error reports: if the app closes on an error, the error is saved on the phone and shown at the next start; nothing is sent unless you send it to us yourself.</li>
+    </ul>
+
+    <h2>Data sent to us</h2>
+    <ul>
+      <li><b>Activation</b>: to check a code, the app sends an anonymous device ID (a one-way hash, not your phone number or IMEI), the code and the app version to api.captmate.com.</li>
+      <li><b>Beta / activation code by e-mail</b>: if you ask for a code, we store your e-mail address with the code and send the code to it. We use the address only for the code and for messages about your licence.</li>
+      <li><b>Server records</b>: our server records the IP address and time of code requests to stop abuse, and for downloads from captmate.com the time, file, country and browser type (for download statistics).</li>
+      <li><b>Updates</b>: the app reads captmate.com/download/latest.json to see whether a new version exists.</li>
+    </ul>
+
+    <h2>Data sent to map and weather services</h2>
+    <p>To show charts, weather and tides the app loads data from the services listed under <i>About › Data sources and licences</i> (for example OpenFreeMap, Open Waters, NOAA, MET Norway, Copernicus Marine). These requests contain the map area or approximate positions you are looking at (weather points rounded to about 1 km), not your identity. Each service has its own privacy policy. If you enter your own MapTiler key, MapTiler receives the map requests under your account.</p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li>Internet / network state: data sources on the ship network, charts, weather, tides, updates.</li>
+      <li>Bluetooth (connect): only to read a Bluetooth GPS / AIS receiver you choose.</li>
+      <li>Files you pick (charts, routes, logs) are read only when you choose them.</li>
+    </ul>
+
+    <h2>Keeping and deleting data</h2>
+    <p>Data on the phone is deleted when you uninstall the app or clear its data. Activation records and e-mail addresses are kept while the licence is used; to have yours deleted, write to us through captmate.com.</p>
+
+    <h2>Children</h2>
+    <p>CaptMate is a tool for professional seafarers and is not directed at children.</p>
+
+    <h2>Not for navigation</h2>
+    <p>CaptMate is for situational awareness only and is not an official chart or a replacement for the ship's navigation equipment.</p>
+
+    <h2>Changes and contact</h2>
+    <p>We will post changes on this page. Questions: through the contact on <a href="https://captmate.com">captmate.com</a>.</p>
+  </section>
+
+  <section class="card" id="zh">
+    <h2>概要</h2>
+    <p>CaptMate 在你的手机上显示船舶航行数据，这些数据只保存在手机上。我们不出售数据，不显示广告，也不使用任何跟踪或统计分析工具。</p>
+
+    <h2>只保存在手机上的数据</h2>
+    <ul>
+      <li>来自船上的 NMEA 和 AIS 数据（船位、船首向、航速、AIS 目标）、航线、泊位、设置和录制的日志。</li>
+      <li>出错记录：如果 App 因出错关闭，出错信息保存在手机上，下次启动时显示；除非你自己发给我们，否则不会发送。</li>
+    </ul>
+
+    <h2>发送给我们的数据</h2>
+    <ul>
+      <li><b>激活</b>：检查激活码时，App 向 api.captmate.com 发送匿名设备 ID（单向哈希值，不是手机号或 IMEI）、激活码和 App 版本。</li>
+      <li><b>通过邮件获取激活码</b>：如果你申请激活码，我们会保存你的邮箱和激活码，并把激活码发到该邮箱。邮箱只用于激活码和与你的许可有关的通知。</li>
+      <li><b>服务器记录</b>：为防止滥用，服务器记录申请激活码的 IP 地址和时间；从 captmate.com 下载时记录时间、文件、国家和浏览器类型（用于下载统计）。</li>
+      <li><b>更新</b>：App 读取 captmate.com/download/latest.json 以检查是否有新版本。</li>
+    </ul>
+
+    <h2>发送给地图和天气服务的数据</h2>
+    <p>为显示海图、天气和潮汐，App 会从"关于 › 数据来源与许可"中列出的服务（如 OpenFreeMap、Open Waters、NOAA、MET Norway、Copernicus Marine）加载数据。这些请求包含你正在查看的地图区域或大致位置（天气点约精确到 1 公里），不包含你的身份。各服务有自己的隐私政策。如果你填写自己的 MapTiler 密钥，MapTiler 会以你的账号接收地图请求。</p>
+
+    <h2>权限</h2>
+    <ul>
+      <li>网络 / 网络状态：船舶网络上的数据源、海图、天气、潮汐、更新。</li>
+      <li>蓝牙（连接）：只用于读取你选择的蓝牙 GPS / AIS 接收器。</li>
+      <li>你选择的文件（海图、航线、日志）只在你选择时读取。</li>
+    </ul>
+
+    <h2>数据保存与删除</h2>
+    <p>卸载 App 或清除其数据后，手机上的数据即被删除。激活记录和邮箱在许可使用期间保存；如需删除你的记录，请通过 captmate.com 联系我们。</p>
+
+    <h2>儿童</h2>
+    <p>CaptMate 是面向专业海员的工具，不针对儿童。</p>
+
+    <h2>不可用于导航</h2>
+    <p>CaptMate 仅供态势感知参考，不是官方海图，也不能替代船上的导航设备。</p>
+
+    <h2>变更与联系</h2>
+    <p>政策如有变更，会在本页公布。如有问题，请通过 <a href="https://captmate.com">captmate.com</a> 上的联系方式与我们联系。</p>
+  </section>
+</main>
+</body>
+</html>
