@@ -1,10 +1,10 @@
 {
-  "version": "2.1.11",
-  "code": 177,
+  "version": "2.1.22",
+  "code": 188,
   "size": "5 MB",
-  "file": "CaptMate-2.1.11.apk",
+  "file": "CaptMate-2.1.22.apk",
   "notes": {
-    "en": ["Weather: wind from MET Norway; waves and currents from E.U. Copernicus Marine Service (now also in the Gulf, Red Sea, Mediterranean and Baltic)", "Route weather ETA includes daily-mean currents", "Import S-57 (ENC) chart cells as your own charts", "ROT: own-ship AIS 'turning, no rate' is no longer shown as a fixed 10°/min; a short click confirms when ROT sound is switched on", "OpenStreetMap and OpenSeaMap removed from the chart list"],
-    "zh": ["天气：风来自 MET Norway；浪和海流来自欧盟 Copernicus 海洋服务（波斯湾、红海、地中海、波罗的海也有了）", "航线天气 ETA 计入每日平均海流", "可导入 S-57（ENC）海图文件作为自己的海图", "ROT：本船 AIS 发出“转向中、无速率”时不再固定显示 10°/分；打开 ROT 声音时会响一声确认", "海图列表移除 OpenStreetMap 和 OpenSeaMap"]
+    "en": ["Tide stations worldwide, including the main commercial ports: height now, next high / low, a 24 h curve you can drag and tap, a list of nearby stations, and an optional line in DOCK mode", "AIS: hide ships beyond a chosen range (Show ≤ 1–48 nm); SAR aircraft now shown", "Weather: currents shown from now; pressure readable in calm weather; fixed a crash on the forecast \"+\"", "GPS receivers sending only GGA / GLL now work; the data sources panel shows where the position comes from", "Smoother zooming and panning; OpenFreeMap with English names and a cleaner style for the sea"],
+    "zh": ["全球潮汐站，含主要商港：当前潮高、下一次高低潮、可拖动和点击查看的 24 小时潮汐曲线、附近潮汐站列表，以及靠泊模式中的潮汐一行（可选）", "AIS：可隐藏超出设定距离的船（Show ≤ 1–48 海里）；现在能显示搜救飞机", "天气：海流从当前时刻起显示；平静天气下也能看到气压；修复点预报“+”号时闪退", "只发送 GGA / GLL 的 GPS 现在可以使用；数据源面板显示船位来自哪条语句", "缩放、平移更流畅；OpenFreeMap 改用英文地名和更适合航海的精简样式"]
   }
 }
