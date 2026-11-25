@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaptMate · Offline activation</title>
+<link rel="icon" href="favicon.ico">
+<style>
+  :root { --bg:#0f141c; --card:#161d28; --ink:#e6ebf0; --muted:#9aa6b2; --accent:#e0b43a; --link:#64b5f6; --line:#26303d; --field:#0f141c; --bad:#ff8a80; --ok:#81c784; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f5f7fa; --card:#fff; --ink:#1b2430; --muted:#5b6774; --accent:#c8961a; --link:#1565c0; --line:#dde3ea; --field:#f8fafc; --bad:#c62828; --ok:#2e7d32; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:32px 16px 64px; }
+  a { color:var(--link); }
+  h1 { font-size:26px; margin:16px 0 4px; }
+  .muted { color:var(--muted); font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 18px 20px; margin-top:18px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; }
+  input { width:100%; box-sizing:border-box; font-size:16px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--field); color:var(--ink); }
+  input.mono { font-family:Menlo, Consolas, monospace; letter-spacing:1px; text-transform:uppercase; }
+  button { width:100%; margin-top:18px; padding:12px; border:0; border-radius:24px; background:var(--accent); color:#1a1300; font-size:16px; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:.6; }
+  .msg { margin-top:14px; font-size:14px; }
+  .bad { color:var(--bad); } .ok { color:var(--ok); }
+  ol { padding-left:20px; } li { margin:4px 0; }
+  .lang { display:flex; gap:12px; font-size:14px; }
+  [lang="zh"] .en, [lang="en"] .zh { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang"><a href="/">← CaptMate</a><span style="flex:1"></span><a href="#" id="le">English</a><a href="#" id="lz">中文</a></div>
+  <h1><span class="en">Offline activation</span><span class="zh">离线激活</span></h1>
+  <div class="muted"><span class="en">For a ship phone that cannot reach the internet (ship firewall, at sea). Use this page on another phone or computer.</span>
+    <span class="zh">用于无法联网的船上手机（船上防火墙、在海上）。请在另一台能上网的手机或电脑上使用本页。</span></div>
+
+  <div class="card">
+    <ol class="muted" style="margin:0 0 6px">
+      <li><span class="en">On the ship phone: CaptMate › Unlock › <b>Offline activation</b> shows the device ID.</span><span class="zh">在船上手机：CaptMate › 解锁 › <b>离线激活</b>，可以看到设备 ID。</span></li>
+      <li><span class="en">Enter your e-mail and that device ID here.</span><span class="zh">在这里填写邮箱和该设备 ID。</span></li>
+      <li><span class="en">Paste the code from the e-mail into the app. It works on that phone for 7 days; connect it to the internet once before then.</span>
+        <span class="zh">把邮件中的离线激活码粘贴到 App 里。只对那台手机有效，有效期 7 天；请在到期前让它联网一次。</span></li>
+    </ol>
+    <form id="f">
+      <label for="em"><span class="en">E-mail</span><span class="zh">邮箱</span></label>
+      <input id="em" type="email" autocomplete="email" required placeholder="you@example.com">
+      <label for="dv"><span class="en">Device ID (12 characters, e.g. 0722-C17D-865A)</span><span class="zh">设备 ID（12 位，例如 0722-C17D-865A）</span></label>
+      <input id="dv" class="mono" required placeholder="XXXX-XXXX-XXXX" maxlength="16">
+      <button id="go" type="submit"><span class="en">E-mail me the offline code</span><span class="zh">把离线激活码发到我的邮箱</span></button>
+    </form>
+    <div id="msg" class="msg"></div>
+    <p class="muted" style="margin-top:16px"><span class="en">Or e-mail the device ID to <a href="mailto:offline@captmate.com">offline@captmate.com</a> — the code comes back by e-mail.</span>
+      <span class="zh">也可以把设备 ID 发邮件到 <a href="mailto:offline@captmate.com">offline@captmate.com</a>，离线激活码会通过邮件回复给你。</span></p>
+  </div>
+  <p class="muted" style="margin-top:18px"><span class="en">One free beta period per e-mail and per phone. We use the e-mail only for the code. <a href="/privacy">Privacy policy</a></span>
+    <span class="zh">每个邮箱、每台手机可免费试用一次。邮箱只用于发送激活码。<a href="/privacy">隐私政策</a></span></p>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function setLang(l) { root.lang = l; try { localStorage.setItem("cmLang", l); } catch (e) {} }
+  var saved = null; try { saved = localStorage.getItem("cmLang"); } catch (e) {}
+  setLang(saved || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en"));
+  document.getElementById("le").onclick = function (e) { e.preventDefault(); setLang("en"); };
+  document.getElementById("lz").onclick = function (e) { e.preventDefault(); setLang("zh"); };
+  var T = {
+    en: { sent: "Done — the offline code is on its way to your e-mail (check the spam folder too).", bad_email: "Please enter a valid e-mail address.",
+      bad_device: "Please enter the 12-character device ID shown in the app (e.g. 0722-C17D-865A).", device_used: "This phone has already used a beta period with another e-mail.",
+      code_full: "The code of this e-mail is already used on 2 phones. Unlink one in the app (About › Licence) first.", expired: "The beta period of this e-mail has ended.",
+      revoked: "This code has been stopped.", too_many: "Too many requests — please try again in an hour.", net: "Could not reach the server. Please try again.", other: "Something went wrong. Please try again later." },
+    zh: { sent: "已提交，离线激活码正在发送到你的邮箱（也请查看垃圾邮件）。", bad_email: "请输入有效的邮箱地址。",
+      bad_device: "请输入 App 里显示的 12 位设备 ID（例如 0722-C17D-865A）。", device_used: "这台手机已经用另一个邮箱使用过内测期。",
+      code_full: "此邮箱的激活码已用于 2 台手机。请先在 App 里解除一台（关于 › 许可）。", expired: "此邮箱的内测期已结束。",
+      revoked: "此激活码已被停用。", too_many: "请求过多，请一小时后再试。", net: "无法连接服务器，请重试。", other: "出了点问题，请稍后再试。" } };
+  function t(k) { var l = root.lang === "zh" ? "zh" : "en"; return T[l][k] || T[l].other; }
+  var dv = document.getElementById("dv");
+  dv.addEventListener("input", function () {
+    var h = dv.value.toUpperCase().replace(/[^0-9A-F]/g, "").slice(0, 12);
+    dv.value = h.replace(/(.{4})(?=.)/g, "$1-");
+  });
+  document.getElementById("f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msg = document.getElementById("msg"), go = document.getElementById("go");
+    var email = document.getElementById("em").value.trim(), device = dv.value.trim();
+    if (!/^[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/.test(device)) { msg.className = "msg bad"; msg.textContent = t("bad_device"); return; }
+    go.disabled = true; msg.className = "msg muted"; msg.textContent = "…";
+    fetch("https://api.captmate.com/v1/offline", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, device: device, lang: root.lang === "zh" ? "zh" : "en" }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { go.disabled = false;
+        if (j && j.ok) { msg.className = "msg ok"; msg.textContent = t("sent"); }
+        else { msg.className = "msg bad"; msg.textContent = t((j && j.error) || "other"); } })
+      .catch(function () { go.disabled = false; msg.className = "msg bad"; msg.textContent = t("net"); });
+  });
+})();
+</script>
+</body>
+</html>
