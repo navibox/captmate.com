@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaptMate Premium · Payment</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08111d">
+<link rel="icon" href="/icon.png">
+<script>(function(){var l=null;try{l=localStorage.getItem('captmate-lang')}catch(e){}if(l!=='en'&&l!=='zh')l=/^zh/i.test(navigator.language||'')?'zh':'en';document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':'en'})();</script>
+<link rel="stylesheet" href="/shop.css">
+<script src="/shop.js"></script>
+</head>
+<body>
+<div class="testbar" id="testbar" hidden><span lang="en">TEST ENVIRONMENT — Creem test mode, no real money is charged.</span><span lang="zh">测试环境 — Creem 测试模式，不会真实扣款。</span></div>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt=""><span>Capt<b>Mate</b></span></a>
+  <nav class="links" aria-label="Menu"><a href="/premium">Premium</a><a href="/account"><span lang="en">My account</span><span lang="zh">我的账号</span></a></nav>
+  <div class="lang"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button></div>
+</div></header>
+
+<main class="wrap" style="max-width: 600px; padding-top: 64px; text-align: center">
+<section id="wait">
+  <div class="ic" style="background: rgba(47,155,232,.12)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2f9be8" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1.2s" repeatCount="indefinite"/></path></svg></div>
+  <h1 style="font-size: 28px; margin: 0 0 12px"><span lang="en">Confirming your payment…</span><span lang="zh">正在确认付款…</span></h1>
+  <p class="muted"><span lang="en">We are waiting for the payment provider to tell us; this usually takes a few seconds. Please keep this page open.</span><span lang="zh">正在等待付款平台通知我们，通常只要几秒钟。请不要关闭这个页面。</span></p>
+</section>
+<section id="done" hidden>
+  <div class="ic" style="background: rgba(34,197,94,.12)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+  <h1 style="font-size: 28px; margin: 0 0 12px"><span lang="en">Payment received — Premium is active</span><span lang="zh">付款成功，Premium 已开通</span></h1>
+  <p class="muted"><span lang="en">Open the CaptMate app and sign in with</span><span lang="zh">打开 CaptMate App，用</span> <b id="mail"></b> <span lang="en">to unlock everything. Creem has sent the receipt to your e-mail.</span><span lang="zh">登录，全部功能就会解锁。收据已由 Creem 发到你的邮箱。</span></p>
+  <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px">
+    <a class="btn primary" href="/#beta"><span lang="en">Download the app</span><span lang="zh">下载 App</span></a>
+    <a class="btn ghost" href="/account"><span lang="en">My account</span><span lang="zh">我的账号</span></a>
+  </div>
+</section>
+<section id="late" hidden>
+  <div class="ic" style="background: rgba(224,180,58,.12)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e0b43a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg></div>
+  <h1 style="font-size: 28px; margin: 0 0 12px"><span lang="en">No payment confirmation yet</span><span lang="zh">还没有收到付款确认</span></h1>
+  <p class="muted"><span lang="en">If you have paid, the confirmation may take a little longer. Reload this page later or look under My account. If Premium is not active after 10 minutes, e-mail <a href="mailto:hello@captmate.com">hello@captmate.com</a>.</span><span lang="zh">如果你已经付款，确认可能会晚一点，请稍后刷新或到"我的账号"查看。10 分钟后仍未开通，请发邮件到 <a href="mailto:hello@captmate.com">hello@captmate.com</a>。</span></p>
+  <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px">
+    <button type="button" class="btn ghost" onclick="location.reload()"><span lang="en">Check again</span><span lang="zh">刷新状态</span></button>
+    <a class="btn ghost" href="/account"><span lang="en">My account</span><span lang="zh">我的账号</span></a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <a href="/refund"><span lang="en">Refund policy</span><span lang="zh">退款政策</span></a>
+  <a href="/privacy.html"><span lang="en">Privacy policy</span><span lang="zh">隐私政策</span></a>
+  <a href="/terms"><span lang="en">Terms of use</span><span lang="zh">用户协议</span></a>
+  <a href="mailto:hello@captmate.com">hello@captmate.com</a>
+</div></footer>
+<script>
+/* Coming back here does not mean the payment went through: Premium is shown only when the server has the verified payment. */
+(async function () {
+  var id = new URLSearchParams(location.search).get("order") || new URLSearchParams(location.search).get("request_id") || "";
+  var show = function (k) { ["wait", "done", "late"].forEach(function (x) { document.getElementById(x).hidden = x !== k; }); };
+  var t0 = Date.now();
+  while (Date.now() - t0 < 40000) {
+    var r = id ? await CM.api("/api/orders/" + encodeURIComponent(id)) : await CM.api("/api/me/entitlements");
+    if (r.ok && r.j.premium) {
+      var me = await CM.api("/api/me"); document.getElementById("mail").textContent = (me.j && me.j.email) || "";
+      show("done"); return;
+    }
+    if (r.status === 401) break;
+    if (r.ok && ["failed", "refunded", "disputed"].indexOf(r.j.payment_status) >= 0) break;
+    await new Promise(function (z) { setTimeout(z, 2000); });
+  }
+  show("late");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaptMate · My account</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08111d">
+<link rel="icon" href="/icon.png">
+<script>(function(){var l=null;try{l=localStorage.getItem('captmate-lang')}catch(e){}if(l!=='en'&&l!=='zh')l=/^zh/i.test(navigator.language||'')?'zh':'en';document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':'en'})();</script>
+<link rel="stylesheet" href="/shop.css">
+<script src="/shop.js"></script>
+</head>
+<body>
+<div class="testbar" id="testbar" hidden><span lang="en">TEST ENVIRONMENT — Creem test mode, no real money is charged.</span><span lang="zh">测试环境 — Creem 测试模式，不会真实扣款。</span></div>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt=""><span>Capt<b>Mate</b></span></a>
+  <nav class="links" aria-label="Menu">
+    <a href="/#features"><span lang="en">Features</span><span lang="zh">功能</span></a>
+    <a href="/premium">Premium</a>
+    <a href="/account" class="on"><span lang="en">My account</span><span lang="zh">我的账号</span></a>
+  </nav>
+  <div class="lang"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button></div>
+</div></header>
+
+<main class="wrap" style="padding-top: 48px; padding-bottom: 32px">
+<h1 style="font-size: 34px; margin: 0 0 24px"><span lang="en">My account</span><span lang="zh">我的账号</span></h1>
+<p class="muted" id="loading"><span lang="en">Loading…</span><span lang="zh">加载中…</span></p>
+
+<!-- signed out -->
+<section class="card" id="signin" hidden style="max-width: 460px">
+  <h2 style="margin: 0 0 6px; font-size: 22px"><span lang="en">Sign in / create account</span><span lang="zh">登录 / 注册</span></h2>
+  <p class="muted" style="margin: 0 0 22px; font-size: 15px"><span lang="en">Enter your e-mail and we send you a 6-digit code. The first sign-in creates your account; no password needed.</span><span lang="zh">输入邮箱，我们会发一个 6 位验证码。第一次登录会自动创建账号，不需要密码。</span></p>
+  <form id="f1">
+    <label for="em"><span lang="en">E-mail</span><span lang="zh">邮箱</span></label>
+    <input id="em" type="email" autocomplete="email" required placeholder="you@example.com">
+    <button type="submit" class="btn ghost" id="send" style="margin-top: 12px; width: 100%"><span lang="en">Send code</span><span lang="zh">发送验证码</span></button>
+  </form>
+  <form id="f2" hidden style="margin-top: 20px">
+    <label for="cd"><span lang="en">Code from the e-mail</span><span lang="zh">邮件里的验证码</span></label>
+    <input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required placeholder="000000" style="letter-spacing: 4px">
+    <button type="submit" class="btn primary" id="go" style="margin-top: 16px; width: 100%"><span lang="en">Sign in</span><span lang="zh">登录</span></button>
+  </form>
+  <p class="msg" id="m1" role="status"></p>
+  <p class="dim" style="margin: 10px 0 0"><span lang="en">The code is valid for 10 minutes. No e-mail? Check the spam folder, or send again after a minute.</span><span lang="zh">验证码 10 分钟内有效。没收到？请检查垃圾邮件，或 1 分钟后重新发送。</span></p>
+</section>
+
+<!-- signed in -->
+<section class="card" id="acct" hidden style="max-width: 680px">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px">
+    <h2 id="who" style="margin: 0; font-size: 22px; word-break: break-all"></h2>
+    <button type="button" class="btn ghost small" id="out"><span lang="en">Sign out</span><span lang="zh">退出登录</span></button>
+  </div>
+  <div id="prem" hidden>
+    <div class="ok-box">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+      <div><p style="margin: 0; font-weight: 700"><span lang="en">Premium is active</span><span lang="zh">Premium 已开通</span></p><p class="muted" style="margin: 2px 0 0; font-size: 14px"><span lang="en">Permanent · one-time purchase</span><span lang="zh">永久有效 · 一次性买断</span></p></div>
+    </div>
+    <div class="kv"><span class="muted"><span lang="en">Active since</span><span lang="zh">开通日期</span></span><span id="since"></span></div>
+  </div>
+  <div id="free" hidden>
+    <p style="margin: 0 0 6px; font-weight: 700"><span lang="en">No Premium on this account yet</span><span lang="zh">这个账号还没有开通 Premium</span></p>
+    <p class="muted" style="margin: 0 0 16px; font-size: 15px" id="freenote"></p>
+    <button type="button" class="btn primary" id="buy"><span lang="en">Upgrade to Premium</span><span lang="zh">升级到 Premium</span> · <span id="price">US$9.99</span></button>
+    <p class="msg err" id="m2" role="alert"></p>
+  </div>
+  <div id="orders"></div>
+
+  <h3 style="margin: 24px 0 4px; font-size: 17px"><span lang="en">Devices</span><span lang="zh">已绑定设备</span> (<span id="dn">0</span> / <span id="dmax">2</span>)</h3>
+  <p class="dim" style="margin: 0 0 8px; font-size: 14px"><span lang="en">Sign in to the app with this e-mail to add a device. Unlink the old one before moving to a new phone.</span><span lang="zh">在 App 里用这个邮箱登录即可绑定。换手机时先解除旧设备。</span></p>
+  <div id="devs"></div>
+  <p style="margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--line)" class="muted"><span lang="en">Need help?</span><span lang="zh">需要帮助：</span> <a href="mailto:hello@captmate.com">hello@captmate.com</a></p>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <a href="/refund"><span lang="en">Refund policy</span><span lang="zh">退款政策</span></a>
+  <a href="/privacy.html"><span lang="en">Privacy policy</span><span lang="zh">隐私政策</span></a>
+  <a href="/terms"><span lang="en">Terms of use</span><span lang="zh">用户协议</span></a>
+  <a href="mailto:hello@captmate.com">hello@captmate.com</a>
+</div></footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var next = new URLSearchParams(location.search).get("next");
+  var email = "";
+  function day(iso) { return iso ? iso.slice(0, 10) : "—"; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  async function checkout(msgEl) {
+    var r = await CM.api("/api/checkout", { method: "POST", body: {} });
+    if (r.ok && r.j.checkout_url) { location.href = r.j.checkout_url; return true; }
+    if (r.j.error === "already_premium") { load(); return true; }
+    msgEl.className = "msg err"; msgEl.textContent = CM.err(r.j.error); return false;
+  }
+
+  async function load() {
+    var s = await CM.api("/api/me/summary");
+    $("loading").hidden = true;
+    if (!s.ok) { $("signin").hidden = false; $("acct").hidden = true; if (s.status !== 401) { $("m1").className = "msg err"; $("m1").textContent = CM.err(s.j.error); } return; }
+    $("signin").hidden = true; $("acct").hidden = false;
+    $("who").textContent = s.j.email;
+    var prem = s.j.entitlement && s.j.entitlement.premium;
+    $("prem").hidden = !prem; $("free").hidden = !!prem;
+    $("since").textContent = day(s.j.entitlement.granted_at);
+    var st = s.j.entitlement.status;
+    $("freenote").textContent = st === "revoked" ? CM.t("Premium was removed from this account (refund).", "这个账号的 Premium 已撤销（已退款）。")
+      : st === "suspended" ? CM.t("Premium is paused while a payment dispute is reviewed. Contact hello@captmate.com.", "因付款争议，Premium 暂停使用，处理中。请联系 hello@captmate.com。")
+      : CM.t("One-time purchase, not a subscription. Use it on up to 2 devices.", "一次性买断，不是订阅，最多 2 台设备。");
+    var o = s.j.orders || [];
+    $("orders").innerHTML = o.map(function (x) {
+      var stt = { paid: CM.t("paid", "已付款"), refunded: CM.t("refunded", "已退款"), partially_refunded: CM.t("partly refunded", "部分退款"), disputed: CM.t("disputed", "争议中") }[x.payment_status] || x.payment_status;
+      return '<div class="kv"><span class="muted">' + CM.t("Order", "订单") + " " + day(x.paid_at) + "</span><span>" + (x.amount ? CM.money(x.amount / 100, x.currency) + " · " : "") + esc(stt) + "</span></div>";
+    }).join("");
+    var d = s.j.devices || [];
+    $("dn").textContent = d.length; $("dmax").textContent = s.j.max_devices || 2;
+    $("devs").innerHTML = d.length ? d.map(function (x) {
+      return '<div class="kv" style="align-items: center"><span>' + CM.t("Device", "设备") + " " + esc(x.device) + '<br><span class="dim">' + CM.t("Last online", "最近联网") + " " + day(x.last_check) + '</span></span><button type="button" class="btn ghost small" data-dev="' + esc(x.device) + '">' + CM.t("Unlink", "解除绑定") + "</button></div>";
+    }).join("") : '<p class="dim" style="margin: 8px 0 0">' + CM.t("No device yet.", "还没有绑定设备。") + "</p>";
+    if (!prem) {
+      var p = await CM.api("/api/premium/product");
+      if (p.ok && p.j.price) $("price").textContent = CM.money(p.j.price, p.j.currency);
+      if (next === "buy") { next = null; history.replaceState(null, "", "/account"); checkout($("m2")); }
+    }
+  }
+
+  $("f1").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    email = $("em").value.trim(); $("send").disabled = true; $("m1").className = "msg"; $("m1").textContent = "";
+    var r = await CM.api("/api/auth/request", { method: "POST", body: { email: email, lang: CM.lang() } });
+    $("send").disabled = false;
+    if (!r.ok) { $("m1").className = "msg err"; $("m1").textContent = CM.err(r.j.error); return; }
+    $("f2").hidden = false; $("m1").textContent = CM.t("Code sent to ", "验证码已发送到 ") + email;
+    if (r.j.test_code) $("cd").value = r.j.test_code;   // test server only
+    $("cd").focus();
+  });
+  $("f2").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    $("go").disabled = true;
+    var r = await CM.api("/api/auth/verify", { method: "POST", body: { email: email, code: $("cd").value, client: "web" } });
+    $("go").disabled = false;
+    if (!r.ok) { $("m1").className = "msg err"; $("m1").textContent = CM.err(r.j.error); return; }
+    $("f2").hidden = true; $("cd").value = ""; load();
+  });
+  $("out").addEventListener("click", async function () { await CM.api("/api/auth/logout", { method: "POST", body: {} }); load(); });
+  $("buy").addEventListener("click", function () { this.disabled = true; var b = this; checkout($("m2")).then(function (ok) { if (!ok) b.disabled = false; }); });
+  $("devs").addEventListener("click", async function (e) {
+    var b = e.target.closest("[data-dev]"); if (!b) return;
+    if (!confirm(CM.t("Unlink device " + b.dataset.dev + "? Premium stops on that device until it signs in again.", "解除设备 " + b.dataset.dev + "？该设备上的 Premium 会停止，重新登录后可再次绑定。"))) return;
+    await CM.api("/api/me/unlink", { method: "POST", body: { device: b.dataset.dev } }); load();
+  });
+  document.addEventListener("cm-lang", load);
+  document.addEventListener("DOMContentLoaded", load);
+})();
+</script>
+</body>
+</html>

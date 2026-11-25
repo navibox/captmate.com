@@ -1,0 +1,55 @@
+/* Premium / account pages: language switch, the API address, small helpers.
+   Until the Premium launch the pages talk to the TEST server (Creem test mode, no real money) and show a banner.
+   Launch: change API to "https://api.captmate.com" (and remove the noindex lines in the pages). */
+var CM = (function () {
+  var API = "https://api-staging.captmate.com";
+  var TEST = /staging/.test(API);
+
+  function setLang(l) {
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+    try { localStorage.setItem("captmate-lang", l); } catch (e) {}
+    var b = document.querySelectorAll(".lang button");
+    for (var i = 0; i < b.length; i++) b[i].setAttribute("aria-pressed", b[i].getAttribute("data-l") === l ? "true" : "false");
+  }
+  function lang() { return document.documentElement.getAttribute("data-lang") === "zh" ? "zh" : "en"; }
+  function t(en, zh) { return lang() === "zh" ? zh : en; }
+
+  async function api(path, opt) {
+    opt = opt || {};
+    var r;
+    try {
+      r = await fetch(API + path, { method: opt.method || "GET", credentials: "include",
+        headers: opt.body ? { "Content-Type": "application/json" } : {}, body: opt.body ? JSON.stringify(opt.body) : undefined });
+    } catch (e) { return { ok: false, status: 0, j: { error: "network" } }; }
+    var j = {}; try { j = await r.json(); } catch (e) {}
+    return { ok: r.ok, status: r.status, j: j };
+  }
+
+  var ERR = {
+    bad_email: ["Please enter a valid e-mail address.", "请输入有效的邮箱地址。"],
+    wait_a_minute: ["A code was just sent. Please wait a minute before asking again.", "验证码刚刚发出，请 1 分钟后再试。"],
+    too_many: ["Too many requests. Please try again later.", "请求太频繁，请稍后再试。"],
+    bad_code: ["The code is not right. Please check it.", "验证码不正确，请检查。"],
+    code_expired: ["The code has expired. Please ask for a new one.", "验证码已过期，请重新获取。"],
+    too_many_tries: ["Too many wrong codes. Please ask for a new one.", "错误次数太多，请重新获取验证码。"],
+    already_premium: ["This account already has Premium.", "这个账号已经开通 Premium。"],
+    payments_not_configured: ["Payments are not available right now. Please try again later.", "暂时无法付款，请稍后再试。"],
+    checkout_failed: ["Could not open the payment page. Please try again.", "无法打开付款页，请重试。"],
+    not_logged_in: ["Please sign in first.", "请先登录。"],
+    network: ["No connection to the server. Check your internet and try again.", "无法连接服务器，请检查网络后重试。"]
+  };
+  function err(code) { var e = ERR[code]; return e ? t(e[0], e[1]) : t("Something went wrong (" + code + ").", "出了点问题（" + code + "）。"); }
+
+  function money(amount, cur) { return (cur === "USD" || !cur ? "US$" : cur + " ") + Number(amount).toFixed(2); }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    setLang(lang());
+    var b = document.querySelectorAll(".lang button");
+    for (var i = 0; i < b.length; i++) b[i].addEventListener("click", function () { setLang(this.getAttribute("data-l")); document.dispatchEvent(new Event("cm-lang")); });
+    var tb = document.getElementById("testbar");
+    if (tb && TEST) tb.hidden = false;
+  });
+
+  return { API: API, TEST: TEST, api: api, t: t, err: err, money: money, lang: lang };
+})();
