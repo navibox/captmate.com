@@ -1,8 +1,8 @@
 /* Premium / account pages: language switch, the API address, small helpers.
-   Until the Premium launch the pages talk to the TEST server (Creem test mode, no real money) and show a banner.
-   Launch: change API to "https://api.captmate.com" (and remove the noindex lines in the pages). */
+   Live since 2026-11-25: production API (real payments). For a test copy point API at https://api-staging.captmate.com
+   (Creem test mode); the TEST banner then shows by itself. */
 var CM = (function () {
-  var API = "https://api-staging.captmate.com";
+  var API = "https://api.captmate.com";
   var TEST = /staging/.test(API);
 
   function setLang(l) {

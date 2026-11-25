@@ -1,22 +1,18 @@
 {
-  "version": "2.1.40",
-  "code": 206,
+  "version": "2.1.44",
+  "code": 210,
   "size": "5 MB",
-  "file": "CaptMate-2.1.40.apk",
+  "file": "CaptMate-2.1.44.apk",
   "notes": {
     "en": [
-      "Charts drawn after the ENC standard (S-52): cables, pipelines, anchorages, restricted areas, ferry routes; traffic separation lanes with direction arrows",
-      "No more coarse land under the detailed charts (ship 'on land' in harbours); the charts show even before the first position",
-      "Smoother panning without blank edges",
-      "Weather: the forecast moves the chart to the predicted position; the current there is shown at any scale",
-      "About on one screen, manual with button icons, many smaller fixes"
+      "CaptMate Premium: a one-time purchase on captmate.com unlocks all functions with no time limit (up to 2 devices)",
+      "Sign in with your CaptMate account (e-mail + code) to get Premium on this phone; About shows the licence and can unlink the device",
+      "The free 30-day code stays as before"
     ],
     "zh": [
-      "海图按 ENC 标准（S-52）绘制：电缆、管道、锚地、限制区、渡船航线；分道通航显示方向箭头",
-      "详细海图下不再露出粗略陆地（港内“船在岸上”）；没有船位时也显示海图",
-      "拖动海图更流畅，边缘不再空白",
-      "天气：切换预报时间时海图移到预报位置，任何比例尺下都显示该处海流",
-      "“关于”一屏显示，手册按钮配图标，多项小修复"
+      "CaptMate Premium：在 captmate.com 一次性买断，永久解锁全部功能（最多 2 台设备）",
+      "用 CaptMate 账号（邮箱 + 验证码）登录即可在本机开通 Premium；“关于”里显示授权，可解除本机绑定",
+      "30 天免费激活码照常可用"
     ]
   }
 }
