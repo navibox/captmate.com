@@ -25,7 +25,6 @@ MBTiles downloaded straight from the provider). Add only sources whose licence a
 ## Premium pages (website purchase via Creem)
 `premium.html` (/premium), `premium/success.html`, `premium/cancel.html`, `account.html` (/account), `refund.html`,
 `terms.html`, shared `shop.css` + `shop.js`. They talk to the CaptMate API (`/api/...`, code in navibox/CaptMate `server/`).
-**Before the launch** they use the TEST server `https://api-staging.captmate.com` (Creem test mode, orange TEST banner),
-are not linked from the homepage and carry `noindex`. **Launch** (together with the app sign-in): in `shop.js` set
-`API = "https://api.captmate.com"`, remove the `<meta name="robots" content="noindex">` lines, add Premium / My account
-links to `index.html`, and set the production API's `CREEM_*` settings (see navibox/CaptMate `server/README.md`).
+**Live since 2026-11-25** (with app 2.1.44): `shop.js` uses the production API `https://api.captmate.com` (Creem live,
+real payments); Premium and My account are in the homepage menu. Pointing `API` at `https://api-staging.captmate.com`
+gives a test copy (Creem test mode, orange TEST banner).
