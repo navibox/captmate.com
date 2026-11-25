@@ -1,22 +1,22 @@
 {
-  "version": "2.1.34",
-  "code": 200,
+  "version": "2.1.40",
+  "code": 206,
   "size": "5 MB",
-  "file": "CaptMate-2.1.34.apk",
+  "file": "CaptMate-2.1.40.apk",
   "notes": {
     "en": [
-      "Offline activation for ship phones without internet: get a 7-day code on another device (captmate.com/offline or e-mail offline@captmate.com) and paste it",
-      "S-57 / ENC charts much faster and smooth when zooming, also with the zoom handle; traffic separation schemes with a light fill",
-      "About with your licence, a Manual in English and Chinese, language switch, data sources and privacy policy",
-      "Position data as a GPS receiver screen; UTC also from an AIS base station",
-      "Screens fit a large phone font; own-ship AIS dimensions asked only once; many smaller fixes"
+      "Charts drawn after the ENC standard (S-52): cables, pipelines, anchorages, restricted areas, ferry routes; traffic separation lanes with direction arrows",
+      "No more coarse land under the detailed charts (ship 'on land' in harbours); the charts show even before the first position",
+      "Smoother panning without blank edges",
+      "Weather: the forecast moves the chart to the predicted position; the current there is shown at any scale",
+      "About on one screen, manual with button icons, many smaller fixes"
     ],
     "zh": [
-      "离线激活：船上手机无法联网时，在另一台设备上申请 7 天离线激活码（captmate.com/offline 或发邮件到 offline@captmate.com），粘贴即可激活",
-      "S-57 / ENC 海图大幅提速，缩放流畅（包括缩放手柄）；分道通航区显示淡填充色",
-      "“关于”中显示许可信息；新增中英文使用手册、语言切换、数据来源与隐私政策",
-      "船位数据改为 GPS 接收机样式；UTC 时间也可来自 AIS 基站",
-      "适配手机大字体；本船 AIS 尺寸只询问一次；多项小修复"
+      "海图按 ENC 标准（S-52）绘制：电缆、管道、锚地、限制区、渡船航线；分道通航显示方向箭头",
+      "详细海图下不再露出粗略陆地（港内“船在岸上”）；没有船位时也显示海图",
+      "拖动海图更流畅，边缘不再空白",
+      "天气：切换预报时间时海图移到预报位置，任何比例尺下都显示该处海流",
+      "“关于”一屏显示，手册按钮配图标，多项小修复"
     ]
   }
 }
