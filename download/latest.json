@@ -1,20 +1,20 @@
 {
-  "version": "2.2.6",
-  "code": 216,
+  "version": "2.2.11",
+  "code": 221,
   "size": "5 MB",
-  "file": "CaptMate-2.2.6.apk",
+  "file": "CaptMate-2.2.11.apk",
   "notes": {
     "en": [
-      "Charts load faster in more places: through CaptMate's own CDN when that is quicker — the app measures and picks the faster route itself",
-      "Premium keeps working offline with no time limit",
-      "Delete your CaptMate account in the app (gear › About) or on captmate.com",
-      "Tidier unlock screen; ready for the newest Android versions"
+      "Range rings: hold the ruler for a dial — Auto, Off or 0.05–10 nm; thin rings with small distance labels",
+      "Own track: keep 1–48 hours, choose a colour, line or dots (gear › Route › Own track)",
+      "XTE now matches the route line on the chart; the OFF TRACK alarm shrinks to a red dot after Mute",
+      "Vectors also 24 minutes and 1 hour; traffic separation schemes in a clearer magenta"
     ],
     "zh": [
-      "更多地区海图加载更快：在更快时经由 CaptMate 自己的 CDN 加载 —— App 会自动测速并选择更快的线路",
-      "Premium 离线使用不再有时间限制",
-      "可以在 App 里（设置 › 关于）或 captmate.com 上删除 CaptMate 账号",
-      "解锁页面更简洁；适配最新的 Android 版本"
+      "距离圈：长按测量按钮弹出转盘 —— 自动、关闭或 0.05–10 nm；圈线更细，带小号距离标注",
+      "本船轨迹：保留 1–48 小时，可选颜色、实线或圆点（设置 › 航线 › 本船轨迹）",
+      "偏航距离（XTE）与海图上的航线一致；OFF TRACK 警报静音后缩成右侧小红点",
+      "矢量线新增 24 分钟和 1 小时档；分道通航（TSS）颜色更清楚"
     ]
   }
 }
