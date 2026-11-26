@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaptMate · Delete account</title>
+<meta name="theme-color" content="#08111d">
+<link rel="icon" href="/icon.png">
+<script>(function(){var l=null;try{l=localStorage.getItem('captmate-lang')}catch(e){}if(l!=='en'&&l!=='zh')l=/^zh/i.test(navigator.language||'')?'zh':'en';document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':'en'})();</script>
+<link rel="stylesheet" href="/shop.css">
+<script src="/shop.js"></script>
+</head>
+<body>
+<div class="testbar" id="testbar" hidden><span lang="en">TEST ENVIRONMENT</span><span lang="zh">测试环境</span></div>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt=""><span>Capt<b>Mate</b></span></a>
+  <nav class="links" aria-label="Menu"><a href="/premium">Premium</a><a href="/account"><span lang="en">My account</span><span lang="zh">我的账号</span></a></nav>
+  <div class="lang"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button></div>
+</div></header>
+
+<main class="wrap" style="padding-top: 48px; padding-bottom: 32px">
+<h1 style="font-size: 34px; margin: 0 0 8px"><span lang="en">Delete your CaptMate account</span><span lang="zh">删除 CaptMate 账号</span></h1>
+<p class="muted" style="margin: 0 0 28px; max-width: 720px"><span lang="en">You can delete your account here without installing the app. In the app: gear icon › About › "Delete my CaptMate account".</span><span lang="zh">不用安装 App 也可以在这里删除账号。在 App 里：齿轮图标 › 关于 › "Delete my CaptMate account"。</span></p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section class="card" style="flex: 1 1 400px; max-width: 520px">
+  <h2 style="margin: 0 0 10px; font-size: 20px"><span lang="en">What is deleted</span><span lang="zh">会删除什么</span></h2>
+  <ul style="margin: 0 0 14px; padding-left: 20px; line-height: 1.7">
+    <li><span lang="en">your account, sign-ins and device bindings</span><span lang="zh">你的账号、登录记录和设备绑定</span></li>
+    <li><b style="color: #fca5a5"><span lang="en">Premium — lost for good</span><span lang="zh">Premium 权益，永久失去</span></b> <span class="muted"><span lang="en">(refunds only within 7 days of purchase)</span><span lang="zh">（只有购买后 7 天内可以退款）</span></span></li>
+    <li><span lang="en">your e-mail in the free-code records (replaced by a code that cannot be turned back)</span><span lang="zh">免费激活码记录里的邮箱（换成无法还原的编码）</span></li>
+  </ul>
+  <p class="dim" style="font-size: 14px; margin: 0"><span lang="en">Order records are kept as accounting law requires, without the link to your e-mail. Routes, logs and settings on your phone are not affected. Devices that are signed in return to the free version at their next online check.</span><span lang="zh">订单记录按会计法规保留，但不再和你的邮箱关联。手机上的航线、记录和设置不受影响。已登录的设备会在下次联网复核时退回免费版。</span></p>
+  <p class="dim" style="font-size: 14px; margin: 14px 0 0"><span lang="en">Cannot sign in? E-mail</span><span lang="zh">无法登录？发邮件到</span> <a href="mailto:hello@captmate.com">hello@captmate.com</a><span lang="en"> from the account's address; we delete it within 7 days.</span><span lang="zh">（请用账号邮箱发送），我们会在 7 天内删除。</span></p>
+</section>
+<section class="card" style="flex: 1 1 380px; max-width: 460px">
+  <div id="s1">
+    <p class="dim" style="margin: 0 0 6px; font-weight: 700; letter-spacing: .08em; font-size: 12px"><span lang="en">STEP 1 · SHOW IT IS YOU</span><span lang="zh">第 1 步 · 证明是你本人</span></p>
+    <h2 style="margin: 0 0 14px; font-size: 20px"><span lang="en">Sign in with an e-mail code</span><span lang="zh">用邮箱验证码登录</span></h2>
+    <form id="f1"><label for="em"><span lang="en">E-mail</span><span lang="zh">邮箱</span></label>
+      <input id="em" type="email" autocomplete="email" required placeholder="you@example.com">
+      <button type="submit" class="btn ghost" id="send" style="margin-top: 10px; width: 100%"><span lang="en">Send code</span><span lang="zh">发送验证码</span></button></form>
+    <form id="f2" hidden style="margin-top: 16px"><label for="cd"><span lang="en">Code from the e-mail</span><span lang="zh">邮件里的验证码</span></label>
+      <input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required placeholder="000000" style="letter-spacing: 4px">
+      <button type="submit" class="btn primary" id="go" style="margin-top: 12px; width: 100%"><span lang="en">Sign in</span><span lang="zh">登录</span></button></form>
+  </div>
+  <div id="s2" hidden>
+    <p class="dim" style="margin: 0 0 6px; font-weight: 700; letter-spacing: .08em; font-size: 12px"><span lang="en">STEP 2 · CONFIRM</span><span lang="zh">第 2 步 · 确认</span></p>
+    <p style="margin: 0 0 12px"><span lang="en">Signed in as</span><span lang="zh">已登录：</span> <b id="who"></b></p>
+    <label style="display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--ink); margin-bottom: 14px"><input type="checkbox" id="ok" style="width: 18px; height: 18px; min-height: 0; margin-top: 3px; flex: none"><span><span lang="en">I understand that Premium is lost for good and the account cannot be restored.</span><span lang="zh">我明白删除后 Premium 会永久失去，且无法恢复。</span></span></label>
+    <button type="button" class="btn" id="del" disabled style="width: 100%; background: #b42318; color: #fff"><span lang="en">Delete my account for good</span><span lang="zh">永久删除我的账号</span></button>
+  </div>
+  <div id="s3" hidden>
+    <h2 style="margin: 0 0 10px; font-size: 20px; color: #86efac"><span lang="en">Account deleted</span><span lang="zh">账号已删除</span></h2>
+    <p class="muted" style="margin: 0"><span lang="en">Devices that were signed in return to the free version at their next online check.</span><span lang="zh">已登录的设备会在下次联网复核时退回免费版。</span></p>
+  </div>
+  <p class="msg" id="m" role="status"></p>
+</section>
+</div>
+</main>
+<footer><div class="wrap">
+  <a href="/refund"><span lang="en">Refund policy</span><span lang="zh">退款政策</span></a>
+  <a href="/privacy.html"><span lang="en">Privacy policy</span><span lang="zh">隐私政策</span></a>
+  <a href="/terms"><span lang="en">Terms of use</span><span lang="zh">用户协议</span></a>
+  <a href="mailto:hello@captmate.com">hello@captmate.com</a>
+</div></footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var email = "";
+  function show(k) { ["s1", "s2", "s3"].forEach(function (x) { $(x).hidden = x !== k; }); }
+  function err(e) { $("m").className = "msg err"; $("m").textContent = CM.err(e); }
+  async function start() { var me = await CM.api("/api/me"); if (me.ok) { $("who").textContent = me.j.email; show("s2"); } else show("s1"); }
+  $("f1").addEventListener("submit", async function (e) { e.preventDefault(); email = $("em").value.trim(); $("send").disabled = true; $("m").textContent = "";
+    var r = await CM.api("/api/auth/request", { method: "POST", body: { email: email, lang: CM.lang() } }); $("send").disabled = false;
+    if (!r.ok) return err(r.j.error); $("f2").hidden = false; $("m").className = "msg"; $("m").textContent = CM.t("Code sent to ", "验证码已发送到 ") + email;
+    if (r.j.test_code) $("cd").value = r.j.test_code; $("cd").focus(); });
+  $("f2").addEventListener("submit", async function (e) { e.preventDefault(); $("go").disabled = true;
+    var r = await CM.api("/api/auth/verify", { method: "POST", body: { email: email, code: $("cd").value, client: "web" } }); $("go").disabled = false;
+    if (!r.ok) return err(r.j.error); $("m").textContent = ""; start(); });
+  $("ok").addEventListener("change", function () { $("del").disabled = !this.checked; });
+  $("del").addEventListener("click", async function () { this.disabled = true;
+    var r = await CM.api("/api/me/delete", { method: "POST", body: {} });
+    if (r.ok) { $("m").textContent = ""; show("s3"); } else { this.disabled = false; err(r.j.error); } });
+  document.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+</body>
+</html>
