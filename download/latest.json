@@ -1,18 +1,20 @@
 {
-  "version": "2.1.44",
-  "code": 210,
+  "version": "2.2.6",
+  "code": 216,
   "size": "5 MB",
-  "file": "CaptMate-2.1.44.apk",
+  "file": "CaptMate-2.2.6.apk",
   "notes": {
     "en": [
-      "CaptMate Premium: a one-time purchase on captmate.com unlocks all functions with no time limit (up to 2 devices)",
-      "Sign in with your CaptMate account (e-mail + code) to get Premium on this phone; About shows the licence and can unlink the device",
-      "The free 30-day code stays as before"
+      "Charts load faster in more places: through CaptMate's own CDN when that is quicker — the app measures and picks the faster route itself",
+      "Premium keeps working offline with no time limit",
+      "Delete your CaptMate account in the app (gear › About) or on captmate.com",
+      "Tidier unlock screen; ready for the newest Android versions"
     ],
     "zh": [
-      "CaptMate Premium：在 captmate.com 一次性买断，永久解锁全部功能（最多 2 台设备）",
-      "用 CaptMate 账号（邮箱 + 验证码）登录即可在本机开通 Premium；“关于”里显示授权，可解除本机绑定",
-      "30 天免费激活码照常可用"
+      "更多地区海图加载更快：在更快时经由 CaptMate 自己的 CDN 加载 —— App 会自动测速并选择更快的线路",
+      "Premium 离线使用不再有时间限制",
+      "可以在 App 里（设置 › 关于）或 captmate.com 上删除 CaptMate 账号",
+      "解锁页面更简洁；适配最新的 Android 版本"
     ]
   }
 }
