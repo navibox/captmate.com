@@ -37,6 +37,7 @@ var CM = (function () {
     payments_not_configured: ["Payments are not available right now. Please try again later.", "暂时无法付款，请稍后再试。"],
     checkout_failed: ["Could not open the payment page. Please try again.", "无法打开付款页，请重试。"],
     not_logged_in: ["Please sign in first.", "请先登录。"],
+    review_account: ["This is the review account; it cannot be deleted.", "这是审核账号，不能删除。"],
     network: ["No connection to the server. Check your internet and try again.", "无法连接服务器，请检查网络后重试。"]
   };
   function err(code) { var e = ERR[code]; return e ? t(e[0], e[1]) : t("Something went wrong (" + code + ").", "出了点问题（" + code + "）。"); }
