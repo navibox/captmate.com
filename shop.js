@@ -34,6 +34,7 @@ var CM = (function () {
     code_expired: ["The code has expired. Please ask for a new one.", "验证码已过期，请重新获取。"],
     too_many_tries: ["Too many wrong codes. Please ask for a new one.", "错误次数太多，请重新获取验证码。"],
     already_premium: ["This account already has Premium.", "这个账号已经开通 Premium。"],
+    sales_paused: ["Premium is not on sale yet.", "Premium 暂未开售。"],
     payments_not_configured: ["Payments are not available right now. Please try again later.", "暂时无法付款，请稍后再试。"],
     checkout_failed: ["Could not open the payment page. Please try again.", "无法打开付款页，请重试。"],
     not_logged_in: ["Please sign in first.", "请先登录。"],

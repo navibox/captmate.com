@@ -60,7 +60,8 @@
   <div id="free" hidden>
     <p style="margin: 0 0 6px; font-weight: 700"><span lang="en">No Premium on this account yet</span><span lang="zh">这个账号还没有开通 Premium</span></p>
     <p class="muted" style="margin: 0 0 16px; font-size: 15px" id="freenote"></p>
-    <button type="button" class="btn primary" id="buy"><span lang="en">Upgrade to Premium</span><span lang="zh">升级到 Premium</span> · <span id="price">US$14.99</span></button>
+    <!-- Sales paused (owner 2026-11-28): restore the buy button when selling again -->
+    <p class="muted" style="margin: 0"><span lang="en">Premium is coming soon.</span><span lang="zh">Premium 即将推出。</span> <a href="/#beta"><span lang="en">Try free for 30 days</span><span lang="zh">免费试用 30 天</span></a></p>
     <p class="msg err" id="m2" role="alert"></p>
   </div>
   <div id="orders"></div>
@@ -107,7 +108,7 @@
     var st = s.j.entitlement.status;
     $("freenote").textContent = st === "revoked" ? CM.t("Premium was removed from this account (refund).", "这个账号的 Premium 已撤销（已退款）。")
       : st === "suspended" ? CM.t("Premium is paused while a payment dispute is reviewed. Contact hello@captmate.com.", "因付款争议，Premium 暂停使用，处理中。请联系 hello@captmate.com。")
-      : CM.t("One-time purchase, not a subscription. Use it on up to 2 devices.", "一次性买断，不是订阅，最多 2 台设备。");
+      : "";
     var o = s.j.orders || [];
     $("orders").innerHTML = o.map(function (x) {
       var stt = { paid: CM.t("paid", "已付款"), refunded: CM.t("refunded", "已退款"), partially_refunded: CM.t("partly refunded", "部分退款"), disputed: CM.t("disputed", "争议中") }[x.payment_status] || x.payment_status;
@@ -119,9 +120,7 @@
       return '<div class="kv" style="align-items: center"><span>' + CM.t("Device", "设备") + " " + esc(x.device) + '<br><span class="dim">' + CM.t("Last online", "最近联网") + " " + day(x.last_check) + '</span></span><button type="button" class="btn ghost small" data-dev="' + esc(x.device) + '">' + CM.t("Unlink", "解除绑定") + "</button></div>";
     }).join("") : '<p class="dim" style="margin: 8px 0 0">' + CM.t("No device yet.", "还没有绑定设备。") + "</p>";
     if (!prem) {
-      var p = await CM.api("/api/premium/product");
-      if (p.ok && p.j.price) $("price").textContent = CM.money(p.j.price, p.j.currency);
-      if (next === "buy") { next = null; history.replaceState(null, "", "/account"); checkout($("m2")); }
+      if (next === "buy") { next = null; history.replaceState(null, "", "/account"); }
     }
   }
 
@@ -144,7 +143,7 @@
     $("f2").hidden = true; $("cd").value = ""; load();
   });
   $("out").addEventListener("click", async function () { await CM.api("/api/auth/logout", { method: "POST", body: {} }); load(); });
-  $("buy").addEventListener("click", function () { this.disabled = true; var b = this; checkout($("m2")).then(function (ok) { if (!ok) b.disabled = false; }); });
+  if ($("buy")) $("buy").addEventListener("click", function () { this.disabled = true; var b = this; checkout($("m2")).then(function (ok) { if (!ok) b.disabled = false; }); });
   $("devs").addEventListener("click", async function (e) {
     var b = e.target.closest("[data-dev]"); if (!b) return;
     if (!confirm(CM.t("Unlink device " + b.dataset.dev + "? Premium stops on that device until it signs in again.", "解除设备 " + b.dataset.dev + "？该设备上的 Premium 会停止，重新登录后可再次绑定。"))) return;
