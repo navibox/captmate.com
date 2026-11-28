@@ -41,17 +41,15 @@
     <p class="muted" style="font-size: 18px; max-width: 560px; margin: 0 0 28px" lang="en">Route monitor and ETA, weather and forecast, depth display, recording and replay, motion prediction — buy once, sign in to the app with your CaptMate account, use it on up to 2 devices.</p>
     <p class="muted" style="font-size: 18px; max-width: 560px; margin: 0 0 28px" lang="zh">航线监控与 ETA、气象预报、水深显示、记录回放、运动预测——买断后用你的 CaptMate 账号登录 App，在最多 2 台设备上使用。</p>
     <div style="display: flex; gap: 12px; flex-wrap: wrap">
-      <button type="button" class="btn primary buy"><span lang="en">Upgrade to Premium</span><span lang="zh">升级到 Premium</span></button>
-      <a class="btn ghost" href="/#beta"><span lang="en">Try free for 30 days first</span><span lang="zh">先免费试用 30 天</span></a>
+      <!-- Sales paused (owner 2026-11-28): buy buttons back when selling again -->
+      <a class="btn primary" href="/#beta"><span lang="en">Try all functions free for 30 days</span><span lang="zh">免费试用全部功能 30 天</span></a>
     </div>
   </div>
   <div class="card price">
     <p class="muted" style="margin: 0; font-size: 14px; font-weight: 600"><span lang="en">One-time purchase · not a subscription</span><span lang="zh">一次性买断 · 不是订阅</span></p>
-    <p class="big" id="price">US$14.99</p>
-    <p class="dim" style="margin: 0 0 22px"><span lang="en">Final price on the payment page; local tax may apply.</span><span lang="zh">最终价格以付款页为准，可能含当地税费</span></p>
-    <button type="button" class="btn primary buy" style="width: 100%"><span lang="en">Upgrade to Premium</span><span lang="zh">升级到 Premium</span></button>
-    <p class="msg err" id="buymsg" role="alert"></p>
-    <p class="muted" style="margin: 8px 0 0; font-size: 13px"><span lang="en">Payment is handled securely by Creem. The payment page shows the methods available where you are (such as cards, Apple Pay / Google Pay, Alipay).</span><span lang="zh">付款由 Creem 安全处理。付款页会显示你所在地区可用的方式（如银行卡、Apple Pay / Google Pay、支付宝）。</span></p>
+    <p class="big" style="font-size: 40px"><span lang="en">Coming soon</span><span lang="zh">即将推出</span></p>
+    <p class="dim" style="margin: 0 0 22px"><span lang="en">Not on sale yet.</span><span lang="zh">暂未开售</span></p>
+    <a class="btn primary" href="/#beta" style="width: 100%"><span lang="en">Try free for 30 days</span><span lang="zh">免费试用 30 天</span></a>
   </div>
 </section>
 
@@ -79,7 +77,7 @@
   </div>
 </section>
 
-<section class="s">
+<section class="s" hidden>
   <h2 style="margin-bottom: 24px"><span lang="en">How to buy</span><span lang="zh">怎么购买</span></h2>
   <div class="grid3">
     <div class="card"><p class="step">1</p><p class="q"><span lang="en">Sign in with your e-mail</span><span lang="zh">用邮箱登录</span></p><p class="a"><span lang="en">Enter your e-mail, get a 6-digit code and sign in to your CaptMate account. No password needed.</span><span lang="zh">输入邮箱，收到 6 位验证码后登录 CaptMate 账号，不用设密码。</span></p></div>
@@ -112,7 +110,7 @@
 <script>
 (async function () {
   var p = await CM.api("/api/premium/product");
-  if (p.ok && p.j.price) document.getElementById("price").textContent = CM.money(p.j.price, p.j.currency);
+  if (p.ok && p.j.price && document.getElementById("price")) document.getElementById("price").textContent = CM.money(p.j.price, p.j.currency);
   var me = await CM.api("/api/me/entitlements");
   if (me.ok && me.j.premium) {
     var bs = document.querySelectorAll(".buy");
