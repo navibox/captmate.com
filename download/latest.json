@@ -1,20 +1,20 @@
 {
-  "version": "2.2.11",
-  "code": 221,
+  "version": "2.2.44",
+  "code": 254,
   "size": "5 MB",
-  "file": "CaptMate-2.2.11.apk",
+  "file": "CaptMate-2.2.44.apk",
   "notes": {
     "en": [
-      "Range rings: hold the ruler for a dial — Auto, Off or 0.05–10 nm; thin rings with small distance labels",
-      "Own track: keep 1–48 hours, choose a colour, line or dots (gear › Route › Own track)",
-      "XTE now matches the route line on the chart; the OFF TRACK alarm shrinks to a red dot after Mute",
-      "Vectors also 24 minutes and 1 hour; traffic separation schemes in a clearer magenta"
+      "S-57 charts much faster and drawn by the IHO S-52 rules: buoy colours and topmarks, light sectors, wrecks, rocks, restricted and precautionary areas, VTS lines",
+      "Tap a chart object for its details; hold the chart for a list of the objects in view",
+      "Chart colours for day, dusk and night; hourly currents with tides; tap SOG / COG for their history",
+      "Keep running in background; your own tile server; AIS tracks for the selected ship; new buttons with a fine press feel"
     ],
     "zh": [
-      "距离圈：长按测量按钮弹出转盘 —— 自动、关闭或 0.05–10 nm；圈线更细，带小号距离标注",
-      "本船轨迹：保留 1–48 小时，可选颜色、实线或圆点（设置 › 航线 › 本船轨迹）",
-      "偏航距离（XTE）与海图上的航线一致；OFF TRACK 警报静音后缩成右侧小红点",
-      "矢量线新增 24 分钟和 1 小时档；分道通航（TSS）颜色更清楚"
+      "S-57 海图大幅提速，并按 IHO S-52 标准绘制：浮标颜色和顶标、灯光扇区、沉船、礁石、限制区和警戒区、VTS 报告线",
+      "点海图物标查看详细信息；长按海图列出屏幕内的物标",
+      "海图分白天、黄昏、夜间配色；逐小时海流（含潮流）；点 SOG / COG 查看历史曲线",
+      "后台保持运行；可添加自己的瓦片服务器；选中 AIS 船显示航迹；全新按钮和按压手感"
     ]
   }
 }
