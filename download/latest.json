@@ -1,20 +1,20 @@
 {
-  "version": "2.2.44",
-  "code": 254,
+  "version": "2.2.46",
+  "code": 256,
   "size": "5 MB",
-  "file": "CaptMate-2.2.44.apk",
+  "file": "CaptMate-2.2.46.apk",
   "notes": {
     "en": [
-      "S-57 charts much faster and drawn by the IHO S-52 rules: buoy colours and topmarks, light sectors, wrecks, rocks, restricted and precautionary areas, VTS lines",
-      "Tap a chart object for its details; hold the chart for a list of the objects in view",
-      "Chart colours for day, dusk and night; hourly currents with tides; tap SOG / COG for their history",
-      "Keep running in background; your own tile server; AIS tracks for the selected ship; new buttons with a fine press feel"
+      "Your own tile server: new Projection setting (EPSG:3395) for servers whose charts lie several miles south",
+      "Tile server window now fits on one screen",
+      "AUTO scan finds more Wi-Fi NMEA adapters (ports 8899, 4001, 8888, 60000 on the whole network)",
+      "Includes everything from 2.2.44: faster S-57 charts drawn by S-52, object details, day / dusk / night colours, new buttons"
     ],
     "zh": [
-      "S-57 海图大幅提速，并按 IHO S-52 标准绘制：浮标颜色和顶标、灯光扇区、沉船、礁石、限制区和警戒区、VTS 报告线",
-      "点海图物标查看详细信息；长按海图列出屏幕内的物标",
-      "海图分白天、黄昏、夜间配色；逐小时海流（含潮流）；点 SOG / COG 查看历史曲线",
-      "后台保持运行；可添加自己的瓦片服务器；选中 AIS 船显示航迹；全新按钮和按压手感"
+      "自定义瓦片服务器：新增“投影”设置（EPSG:3395），修正海图整体偏南数海里的服务器",
+      "瓦片服务器设置窗口精简，一屏显示，无需拖动",
+      "AUTO 扫描能找到更多 Wi-Fi NMEA 设备（全网段扫描 8899、4001、8888、60000 端口）",
+      "包含 2.2.44 的全部更新：S-57 海图提速并按 S-52 绘制、物标详情、白天 / 黄昏 / 夜间配色、全新按钮"
     ]
   }
 }
