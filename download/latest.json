@@ -1,20 +1,22 @@
 {
-  "version": "2.2.46",
-  "code": 256,
+  "version": "2.2.74",
+  "code": 284,
   "size": "5 MB",
-  "file": "CaptMate-2.2.46.apk",
+  "file": "CaptMate-2.2.74.apk",
   "notes": {
     "en": [
-      "Your own tile server: new Projection setting (EPSG:3395) for servers whose charts lie several miles south",
-      "Tile server window now fits on one screen",
-      "AUTO scan finds more Wi-Fi NMEA adapters (ports 8899, 4001, 8888, 60000 on the whole network)",
-      "Includes everything from 2.2.44: faster S-57 charts drawn by S-52, object details, day / dusk / night colours, new buttons"
+      "Berth lines: new panel to draw, load and hide saved lines; type coordinates; magnifier while dragging an end; up to 3 lines at once (SIDE along the hull, END ahead / astern with distance and approach speed)",
+      "AIS: Class A green / Class B blue dot, fishing net buoys, AIS aids to navigation; the AIS card can be moved; ship speed after the name",
+      "Measure strip with ruler and range rings; Chart display with safety depth and contours; STS side choice",
+      "Gear menu grouped by function, fits one screen; landscape data column folds away for a wider chart",
+      "Run in background: phone settings checklist for your brand; ROT sound in NAVI (own switch); lighter vectors at night"
     ],
     "zh": [
-      "自定义瓦片服务器：新增“投影”设置（EPSG:3395），修正海图整体偏南数海里的服务器",
-      "瓦片服务器设置窗口精简，一屏显示，无需拖动",
-      "AUTO 扫描能找到更多 Wi-Fi NMEA 设备（全网段扫描 8899、4001、8888、60000 端口）",
-      "包含 2.2.44 的全部更新：S-57 海图提速并按 S-52 绘制、物标详情、白天 / 黄昏 / 夜间配色、全新按钮"
+      "靠泊参考线：新面板可绘制、载入、隐藏已存的线；可输入坐标；拖动端点时有放大镜；最多同时 3 条（SIDE 沿船舷，END 前方 / 后方显示距离和接近速度）",
+      "AIS：A 类绿点 / B 类蓝点、渔网浮标、AIS 航标；AIS 信息卡可拖动；船名后显示航速",
+      "测量条（标尺与距离圈）；海图显示：安全水深与等深线设置；STS 靠帮可选左右舷",
+      "齿轮菜单按功能分组，一屏显示；横屏时左侧数据栏可折叠，海图更宽",
+      "后台运行：按手机品牌给出设置清单；NAVI 模式 ROT 声音（单独开关）；夜间矢量线更清淡"
     ]
   }
 }
