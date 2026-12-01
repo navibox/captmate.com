@@ -1,22 +1,20 @@
 {
-  "version": "2.3.0",
-  "code": 292,
+  "version": "2.3.7",
+  "code": 299,
   "size": "5 MB",
-  "file": "CaptMate-2.3.0.apk",
+  "file": "CaptMate-2.3.7.apk",
   "notes": {
     "en": [
-      "AIS: calmer chart when many ships are around — fewer labels as you zoom out, ships at anchor drawn small and faded, speed shown only for moving ships",
-      "AIS list › Show: a small panel with range − / + and a Risk filter with your own CPA and TCPA",
-      "Speed vectors readable on every chart and theme (dark line on light charts, light line on dark ones)",
-      "Coordinate picker: hold the ruler, tap the chart to read a position and copy it (NAVI and DOCK)",
-      "Berth lines can be drawn and seen before there is a GPS position; END label in a clearer font"
+      "DOCK: the COG vector bends with the rate of turn, and the motion prediction follows the same curve (switch in Motion prediction ⚙)",
+      "DOCK: own ship drawn semi-transparent green; predicted positions as thin black outlines — fewer, and none over your own ship",
+      "ROT sound in NAVI has its own switch in the menu (off by default)",
+      "Berth lines, STS and own tile servers are now Premium functions (included in the free 30 days); saved lines and servers are kept"
     ],
     "zh": [
-      "AIS：船多时海图更清爽 —— 缩小时标签逐步减少，锚泊船画得更小更淡，只有航行中的船显示航速",
-      "AIS 列表 › 显示：小面板，距离范围 − / +，以及按你自己的 CPA / TCPA 的风险过滤",
-      "矢量线在任何海图和主题下都清楚（浅色海图用深色线，深色海图用浅色线）",
-      "坐标拾取：长按尺子，点海图即可读取并复制该点坐标（NAVI 和 DOCK 都可用）",
-      "没有 GPS 船位时也能画出并看到靠泊线；END 标签字体更清楚"
+      "DOCK：COG 矢量随转向率弯曲，运动预测沿同一条曲线（在 运动预测 ⚙ 中可关闭）",
+      "DOCK：本船改为半透明绿色；预测船位改为细黑线 —— 更少，且不再压在本船上",
+      "NAVI 的 ROT 声音在菜单中有单独开关（默认关闭）",
+      "靠泊岸线、STS 和自定义瓦片服务器改为 Premium 功能（免费 30 天内可用）；已保存的岸线和服务器保留"
     ]
   }
 }
