@@ -1,22 +1,22 @@
 {
-  "version": "2.2.74",
-  "code": 284,
+  "version": "2.3.0",
+  "code": 292,
   "size": "5 MB",
-  "file": "CaptMate-2.2.74.apk",
+  "file": "CaptMate-2.3.0.apk",
   "notes": {
     "en": [
-      "Berth lines: new panel to draw, load and hide saved lines; type coordinates; magnifier while dragging an end; up to 3 lines at once (SIDE along the hull, END ahead / astern with distance and approach speed)",
-      "AIS: Class A green / Class B blue dot, fishing net buoys, AIS aids to navigation; the AIS card can be moved; ship speed after the name",
-      "Measure strip with ruler and range rings; Chart display with safety depth and contours; STS side choice",
-      "Gear menu grouped by function, fits one screen; landscape data column folds away for a wider chart",
-      "Run in background: phone settings checklist for your brand; ROT sound in NAVI (own switch); lighter vectors at night"
+      "AIS: calmer chart when many ships are around — fewer labels as you zoom out, ships at anchor drawn small and faded, speed shown only for moving ships",
+      "AIS list › Show: a small panel with range − / + and a Risk filter with your own CPA and TCPA",
+      "Speed vectors readable on every chart and theme (dark line on light charts, light line on dark ones)",
+      "Coordinate picker: hold the ruler, tap the chart to read a position and copy it (NAVI and DOCK)",
+      "Berth lines can be drawn and seen before there is a GPS position; END label in a clearer font"
     ],
     "zh": [
-      "靠泊参考线：新面板可绘制、载入、隐藏已存的线；可输入坐标；拖动端点时有放大镜；最多同时 3 条（SIDE 沿船舷，END 前方 / 后方显示距离和接近速度）",
-      "AIS：A 类绿点 / B 类蓝点、渔网浮标、AIS 航标；AIS 信息卡可拖动；船名后显示航速",
-      "测量条（标尺与距离圈）；海图显示：安全水深与等深线设置；STS 靠帮可选左右舷",
-      "齿轮菜单按功能分组，一屏显示；横屏时左侧数据栏可折叠，海图更宽",
-      "后台运行：按手机品牌给出设置清单；NAVI 模式 ROT 声音（单独开关）；夜间矢量线更清淡"
+      "AIS：船多时海图更清爽 —— 缩小时标签逐步减少，锚泊船画得更小更淡，只有航行中的船显示航速",
+      "AIS 列表 › 显示：小面板，距离范围 − / +，以及按你自己的 CPA / TCPA 的风险过滤",
+      "矢量线在任何海图和主题下都清楚（浅色海图用深色线，深色海图用浅色线）",
+      "坐标拾取：长按尺子，点海图即可读取并复制该点坐标（NAVI 和 DOCK 都可用）",
+      "没有 GPS 船位时也能画出并看到靠泊线；END 标签字体更清楚"
     ]
   }
 }
