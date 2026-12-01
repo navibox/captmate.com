@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CaptMate Premium</title>
-<meta name="description" content="CaptMate Premium: one-time purchase that unlocks route monitor and ETA, weather, depth display, recording and replay and motion prediction.">
+<meta name="description" content="CaptMate Premium: one-time purchase that unlocks route alarms and own track, tides, weather, depth display, recording and replay and motion prediction.">
 <meta name="theme-color" content="#08111d">
 <link rel="icon" href="/icon.png">
 <script>(function(){var l=null;try{l=localStorage.getItem('captmate-lang')}catch(e){}if(l!=='en'&&l!=='zh')l=/^zh/i.test(navigator.language||'')?'zh':'en';document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':'en'})();</script>
@@ -38,8 +38,8 @@
   <div style="flex: 999 1 520px; min-width: 0">
     <div class="kicker">CaptMate Premium</div>
     <h1><span lang="en">Buy once.<br>Unlock all functions.</span><span lang="zh">一次购买，<br>长期解锁全部功能</span></h1>
-    <p class="muted" style="font-size: 18px; max-width: 560px; margin: 0 0 28px" lang="en">Route monitor and ETA, weather and forecast, depth display, recording and replay, motion prediction — buy once, sign in to the app with your CaptMate account, use it on up to 3 devices.</p>
-    <p class="muted" style="font-size: 18px; max-width: 560px; margin: 0 0 28px" lang="zh">航线监控与 ETA、气象预报、水深显示、记录回放、运动预测——买断后用你的 CaptMate 账号登录 App，在最多 3 台设备上使用。</p>
+    <p class="muted" style="font-size: 18px; max-width: 560px; margin: 0 0 28px" lang="en">Route alarms and own track, tides, weather and forecast, depth display, recording and replay, motion prediction — buy once, sign in to the app with your CaptMate account, use it on up to 3 devices.</p>
+    <p class="muted" style="font-size: 18px; max-width: 560px; margin: 0 0 28px" lang="zh">航线报警与本船轨迹、潮汐、气象预报、水深显示、记录回放、运动预测——买断后用你的 CaptMate 账号登录 App，在最多 3 台设备上使用。</p>
     <div style="display: flex; gap: 12px; flex-wrap: wrap">
       <button type="button" class="btn primary buy"><span lang="en">Upgrade to Premium</span><span lang="zh">升级到 Premium</span></button>
       <a class="btn ghost" href="/#beta"><span lang="en">Try free for 30 days first</span><span lang="zh">先免费试用 30 天</span></a>
@@ -67,12 +67,14 @@
       <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span lang="en">AIS targets, HDG / COG / SOG / ROT</span><span lang="zh">AIS 目标、航向 / 航迹向 / 航速 / 转向率</span></div>
       <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span lang="en">DOCK view (ROT bar, bow and stern sway, ROT sound)</span><span lang="zh">DOCK 靠泊视图（ROT 条、船首船尾横移、ROT 提示音）</span></div>
       <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span lang="en">Wi‑Fi / Bluetooth data sources, measuring, themes</span><span lang="zh">Wi‑Fi / 蓝牙数据连接、测距、主题</span></div>
+      <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span lang="en">Route monitor: import routes, NEXT / DEST waypoint, arrival circle, ETA, required speed, target ETA</span><span lang="zh">航线监控：导入航线、NEXT / DEST 航路点、到达圈、ETA、所需航速、目标 ETA</span></div>
     </div>
     <div class="card" style="border-color: rgba(224,180,58,.45); background: var(--card2)">
       <h3 style="margin: 0 0 4px; font-size: 20px; color: var(--gold2)">Premium</h3>
       <p class="muted" style="margin: 0 0 12px; font-size: 14px"><span lang="en">Everything in Free, plus:</span><span lang="zh">免费版全部功能，再加上：</span></p>
-      <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0b43a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span lang="en">Route monitor: NEXT / DEST waypoint, ETA, required speed</span><span lang="zh">航线监控：NEXT / DEST 航路点、ETA、所需航速</span></div>
+      <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0b43a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span lang="en">Route alarms (arrival, off track) and own track</span><span lang="zh">航线报警（到达、偏航）与本船轨迹</span></div>
       <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0b43a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span lang="en">Weather and forecast layers, route weather and ETA</span><span lang="zh">气象与预报图层、航线气象与 ETA</span></div>
+      <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0b43a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span lang="en">Tides at ports: stations, 24 h curve, high / low water, tide line in DOCK</span><span lang="zh">港口潮汐：潮汐站、24 小时潮汐曲线、高 / 低潮、DOCK 潮汐提示</span></div>
       <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0b43a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span lang="en">Depth display (draught and under-keel clearance)</span><span lang="zh">水深显示（吃水与富余水深设置）</span></div>
       <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0b43a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span lang="en">Data recording and replay</span><span lang="zh">数据记录与回放</span></div>
       <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0b43a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span lang="en">Motion prediction (predicted positions 12 s / 30 s ahead)</span><span lang="zh">运动预测（12 秒 / 30 秒预测船位）</span></div>
