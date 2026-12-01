@@ -1,20 +1,20 @@
 {
-  "version": "2.3.7",
-  "code": 299,
+  "version": "2.3.12",
+  "code": 304,
   "size": "5 MB",
-  "file": "CaptMate-2.3.7.apk",
+  "file": "CaptMate-2.3.12.apk",
   "notes": {
     "en": [
-      "DOCK: the COG vector bends with the rate of turn, and the motion prediction follows the same curve (switch in Motion prediction ⚙)",
-      "DOCK: own ship drawn semi-transparent green; predicted positions as thin black outlines — fewer, and none over your own ship",
-      "ROT sound in NAVI has its own switch in the menu (off by default)",
-      "Berth lines, STS and own tile servers are now Premium functions (included in the free 30 days); saved lines and servers are kept"
+      "Route monitor free for everyone: import and load routes, reverse, destination / next waypoint, arrival circle, ETA, required speed, target ETA",
+      "Premium: route alarms, own track, route weather — and now tides (stations stay on the chart, tap to unlock)",
+      "Premium works on up to 3 devices per account (was 2)",
+      "DOCK: own ship semi-transparent green, lighter prediction outlines"
     ],
     "zh": [
-      "DOCK：COG 矢量随转向率弯曲，运动预测沿同一条曲线（在 运动预测 ⚙ 中可关闭）",
-      "DOCK：本船改为半透明绿色；预测船位改为细黑线 —— 更少，且不再压在本船上",
-      "NAVI 的 ROT 声音在菜单中有单独开关（默认关闭）",
-      "靠泊岸线、STS 和自定义瓦片服务器改为 Premium 功能（免费 30 天内可用）；已保存的岸线和服务器保留"
+      "航线监控对所有人免费：导入 / 载入航线、翻转、目的 / 下一个航路点、到达圈、ETA、所需航速、目标 ETA",
+      "Premium：航线报警、本船轨迹、航线气象，以及潮汐（潮汐站仍显示在海图上，点击解锁）",
+      "Premium 每个账号最多 3 台设备（原 2 台）",
+      "DOCK：本船半透明绿色，预测轮廓更淡"
     ]
   }
 }
