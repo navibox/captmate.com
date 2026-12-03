@@ -1,20 +1,20 @@
 {
-  "version": "2.3.12",
-  "code": 304,
+  "version": "2.3.37",
+  "code": 329,
   "size": "5 MB",
-  "file": "CaptMate-2.3.12.apk",
+  "file": "CaptMate-2.3.37.apk",
   "notes": {
     "en": [
-      "Route monitor free for everyone: import and load routes, reverse, destination / next waypoint, arrival circle, ETA, required speed, target ETA",
-      "Premium: route alarms, own track, route weather — and now tides (stations stay on the chart, tap to unlock)",
-      "Premium works on up to 3 devices per account (was 2)",
-      "DOCK: own ship semi-transparent green, lighter prediction outlines"
+      "DOCK sideways: side column with Prediction, BOW / AFT, ROT sound and Data buttons; depth, WIND·CUR, engine and tide rows with graphs",
+      "New Data screen: 2, 4 or 6 large values of your choice, follows the phone when turned",
+      "NAVI: route card folds into a thin XTE strip; XTE bar on the NEXT WPT card; top buttons fold away after 8 s",
+      "Coordinate picker Drop line (bearing / distance live); ArcGIS tile servers read by themselves; sideways windows fit the screen"
     ],
     "zh": [
-      "航线监控对所有人免费：导入 / 载入航线、翻转、目的 / 下一个航路点、到达圈、ETA、所需航速、目标 ETA",
-      "Premium：航线报警、本船轨迹、航线气象，以及潮汐（潮汐站仍显示在海图上，点击解锁）",
-      "Premium 每个账号最多 3 台设备（原 2 台）",
-      "DOCK：本船半透明绿色，预测轮廓更淡"
+      "DOCK 横屏：侧栏含预测、BOW / AFT、ROT 声音、数据按钮；水深、风·流、主机、潮汐行，点开看图",
+      "新数据屏：自选 2、4 或 6 个大字数值，随手机转向重排",
+      "NAVI：航线卡可折叠为细 XTE 条；NEXT WPT 卡显示 XTE 偏航条；顶部按钮 8 秒不用自动收起",
+      "坐标拾取 Drop 线（实时方位 / 距离）；自动读取 ArcGIS 瓦片服务；横屏窗口适配一屏"
     ]
   }
 }
