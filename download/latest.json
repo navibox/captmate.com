@@ -1,20 +1,20 @@
 {
-  "version": "2.3.102",
-  "code": 394,
+  "version": "2.3.104",
+  "code": 396,
   "size": "5 MB",
-  "file": "CaptMate-2.3.102.apk",
+  "file": "CaptMate-2.3.104.apk",
   "notes": {
     "en": [
-      "AIS ships with length and beam are always drawn to scale when zoomed in; stationary ships in NAVI only fade without shrinking",
-      "Charts menu in three sections (Built-in charts, Custom tile servers, Offline chart files) with drag-to-reorder and Tide info switch; offline map loads without GPS",
-      "Routes: import ECDIS / JRC CSV route tables, great-circle (GC) legs drawn as curves, and smooth rendering across the 180° meridian",
-      "AIS / NMEA Wi-Fi: automatic recovery after silence or returning to foreground, plus cellular routing so online charts and weather stay available"
+      "AIS + mobile: actively probes real internet access on the AIS Wi-Fi (including China / ship networks) and switches seamlessly between Wi-Fi and mobile data",
+      "Fixed cellular reconnect handling when mobile signal drops and recovers",
+      "AIS ships with length and beam are drawn to scale when zoomed in; stationary ships in NAVI only fade without shrinking",
+      "Charts menu in three sections with drag-to-reorder; ECDIS / JRC CSV routes, great-circle legs and 180° meridian rendering"
     ],
     "zh": [
+      "AIS + 移动数据：通过 AIS Wi-Fi 主动探测真实外网连通性（适配国内与船载网络），有网走 Wi-Fi、无网自动切换蜂窝数据",
+      "修复移动数据信号中断及恢复时的网络回调与重连处理",
       "带船长船宽的 AIS 船放大后始终按真实比例绘制；NAVI 下静止船仅变淡不再缩小",
-      "海图菜单分为三区（内置在线海图、自定义瓦片服务器、本地海图文件），支持区内置顶拖动和潮汐开关；无船位数据时也可正常载入离线地图",
-      "航线：支持导入 ECDIS / JRC CSV 航线表，大圆航段按曲线绘制，并修复跨 180° 经线海图/AIS/潮汐/气象显示",
-      "AIS / NMEA Wi-Fi：断流或切回前台自动恢复连接，支持智能蜂窝分流，连着船载 AIS Wi-Fi 也能加载在线海图与气象"
+      "海图菜单三区分组与拖动排序；支持 ECDIS / JRC CSV 航线导入、大圆航段与跨 180° 经线显示"
     ]
   }
 }
