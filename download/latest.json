@@ -1,20 +1,20 @@
 {
-  "version": "2.3.37",
-  "code": 329,
+  "version": "2.3.102",
+  "code": 394,
   "size": "5 MB",
-  "file": "CaptMate-2.3.37.apk",
+  "file": "CaptMate-2.3.102.apk",
   "notes": {
     "en": [
-      "DOCK sideways: side column with Prediction, BOW / AFT, ROT sound and Data buttons; depth, WIND·CUR, engine and tide rows with graphs",
-      "New Data screen: 2, 4 or 6 large values of your choice, follows the phone when turned",
-      "NAVI: route card folds into a thin XTE strip; XTE bar on the NEXT WPT card; top buttons fold away after 8 s",
-      "Coordinate picker Drop line (bearing / distance live); ArcGIS tile servers read by themselves; sideways windows fit the screen"
+      "AIS ships with length and beam are always drawn to scale when zoomed in; stationary ships in NAVI only fade without shrinking",
+      "Charts menu in three sections (Built-in charts, Custom tile servers, Offline chart files) with drag-to-reorder and Tide info switch; offline map loads without GPS",
+      "Routes: import ECDIS / JRC CSV route tables, great-circle (GC) legs drawn as curves, and smooth rendering across the 180° meridian",
+      "AIS / NMEA Wi-Fi: automatic recovery after silence or returning to foreground, plus cellular routing so online charts and weather stay available"
     ],
     "zh": [
-      "DOCK 横屏：侧栏含预测、BOW / AFT、ROT 声音、数据按钮；水深、风·流、主机、潮汐行，点开看图",
-      "新数据屏：自选 2、4 或 6 个大字数值，随手机转向重排",
-      "NAVI：航线卡可折叠为细 XTE 条；NEXT WPT 卡显示 XTE 偏航条；顶部按钮 8 秒不用自动收起",
-      "坐标拾取 Drop 线（实时方位 / 距离）；自动读取 ArcGIS 瓦片服务；横屏窗口适配一屏"
+      "带船长船宽的 AIS 船放大后始终按真实比例绘制；NAVI 下静止船仅变淡不再缩小",
+      "海图菜单分为三区（内置在线海图、自定义瓦片服务器、本地海图文件），支持区内置顶拖动和潮汐开关；无船位数据时也可正常载入离线地图",
+      "航线：支持导入 ECDIS / JRC CSV 航线表，大圆航段按曲线绘制，并修复跨 180° 经线海图/AIS/潮汐/气象显示",
+      "AIS / NMEA Wi-Fi：断流或切回前台自动恢复连接，支持智能蜂窝分流，连着船载 AIS Wi-Fi 也能加载在线海图与气象"
     ]
   }
 }
