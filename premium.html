@@ -47,10 +47,12 @@
   </div>
   <div class="card price">
     <p class="muted" style="margin: 0; font-size: 14px; font-weight: 600"><span lang="en">One-time purchase · not a subscription</span><span lang="zh">一次性买断 · 不是订阅</span></p>
-    <p class="big" id="price">US$59.90</p>
+    <div class="ref-pill" id="refpill" hidden></div>
+    <p class="big"><span class="price-old" id="oldprice" hidden></span><span id="price">US$59.90</span></p>
     <p class="dim" style="margin: 0 0 22px"><span lang="en">Final price on the payment page; local tax may apply.</span><span lang="zh">最终价格以付款页为准，可能含当地税费</span></p>
     <button type="button" class="btn primary buy" style="width: 100%"><span lang="en">Upgrade to Premium</span><span lang="zh">升级到 Premium</span></button>
-    <p class="coupon"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span><span lang="en">Joined the early beta? Email <a href="mailto:hello@captmate.com?subject=CaptMate%20Premium%20coupon">hello@captmate.com</a> to get a coupon from the developer.</span><span lang="zh">参与了早期测试？发邮件到 <a href="mailto:hello@captmate.com?subject=CaptMate%20Premium%20coupon">hello@captmate.com</a> 联系开发者领取优惠券。</span></span></p>
+    <div class="ref-box" id="refbox" hidden></div>
+    <p class="coupon" id="betacoupon"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span><span lang="en">Joined the early beta? Email <a href="mailto:hello@captmate.com?subject=CaptMate%20Premium%20coupon">hello@captmate.com</a> to get a coupon from the developer.</span><span lang="zh">参与了早期测试？发邮件到 <a href="mailto:hello@captmate.com?subject=CaptMate%20Premium%20coupon">hello@captmate.com</a> 联系开发者领取优惠券。</span></span></p>
     <p class="msg err" id="buymsg" role="alert"></p>
     <p class="muted" style="margin: 8px 0 0; font-size: 13px"><span lang="en">Payment is handled securely by Creem. The payment page shows the methods available where you are (such as cards, Apple Pay / Google Pay, Alipay).</span><span lang="zh">付款由 Creem 安全处理。付款页会显示你所在地区可用的方式（如银行卡、Apple Pay / Google Pay、支付宝）。</span></p>
   </div>
@@ -116,18 +118,46 @@
 
 <script>
 (async function () {
-  var p = await CM.api("/api/premium/product");
-  if (p.ok && p.j.price) document.getElementById("price").textContent = CM.money(p.j.price, p.j.currency);
-  var me = await CM.api("/api/me/entitlements");
+  var basePrice = 59.9, baseCur = "USD", refInfo = null;
+  var chkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function renderPrice() {
+    var pill = document.getElementById("refpill"), old = document.getElementById("oldprice"),
+        pr = document.getElementById("price"), box = document.getElementById("refbox"),
+        beta = document.getElementById("betacoupon");
+    if (refInfo && refInfo.valid) {
+      var code = esc(refInfo.code), off = CM.money(refInfo.off, refInfo.currency);
+      pill.innerHTML = chkSvg + "<span>" + CM.t("Referral · " + code + " · " + off + " off", "推广优惠 · " + code + " · 立减 " + off) + "</span>";
+      pill.hidden = false;
+      old.textContent = CM.money(refInfo.price, refInfo.currency);
+      old.hidden = false;
+      pr.textContent = CM.money(refInfo.final_price, refInfo.currency);
+      box.innerHTML = "<span>" + CM.t("Code <b>" + code + "</b> applied automatically — <b>" + off + " off</b> at checkout", "已自动应用推广码 <b>" + code + "</b>，付款页直减 <b>" + off + "</b>") +
+        '</span><button type="button" class="ref-clear" id="refclear">' + CM.t("Remove", "取消") + "</button>";
+      box.hidden = false;
+      if (beta) beta.hidden = true;
+    } else {
+      pill.hidden = true; old.hidden = true; box.hidden = true;
+      pr.textContent = CM.money(basePrice, baseCur);
+      if (beta) beta.hidden = false;
+    }
+  }
+  var res = await Promise.all([CM.api("/api/premium/product"), CM.checkRef(), CM.api("/api/me/entitlements")]);
+  var p = res[0]; refInfo = res[1]; var me = res[2];
+  if (p.ok && p.j.price) { basePrice = p.j.price; baseCur = p.j.currency || "USD"; }
+  renderPrice();
   if (me.ok && me.j.premium) {
     var bs = document.querySelectorAll(".buy");
     for (var i = 0; i < bs.length; i++) { bs[i].outerHTML = '<a class="btn ghost" href="/account">' + CM.t("Premium is active — My account", "Premium 已开通 — 我的账号") + "</a>"; }
   }
+  document.addEventListener("cm-lang", renderPrice);
   document.addEventListener("click", async function (e) {
+    if (e.target.closest("#refclear")) { CM.clearRef(); refInfo = null; renderPrice(); return; }
     var b = e.target.closest(".buy"); if (!b) return;
     var msg = document.getElementById("buymsg"); msg.textContent = "";
     b.disabled = true;
-    var r = await CM.api("/api/checkout", { method: "POST", body: {} });
+    var code = (refInfo && refInfo.code) || CM.getRef();
+    var r = await CM.api("/api/checkout", { method: "POST", body: code ? { ref: code } : {} });
     if (r.ok && r.j.checkout_url) { location.href = r.j.checkout_url; return; }
     b.disabled = false;
     if (r.status === 401) { location.href = "/account?next=buy"; return; }

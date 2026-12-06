@@ -55,6 +55,14 @@ input:focus { outline: 2px solid var(--gold2); outline-offset: 1px; }
 .coupon svg { flex: none; margin-top: 3px; color: var(--gold2); }
 .coupon a { color: var(--gold2); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(243,207,106,.4); }
 .coupon a:hover { border-bottom-color: var(--gold2); }
+.price-old { font-size: 24px; font-weight: 600; color: var(--dim); text-decoration: line-through; margin-right: 10px; vertical-align: middle; }
+.ref-pill { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 4px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+            background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.34); color: #86efac; }
+.ref-pill svg, .ref-box svg { flex: none; color: var(--green); }
+.ref-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px;
+           font-size: 13.5px; line-height: 1.45; background: rgba(34,197,94,.09); border: 1px solid rgba(34,197,94,.30); color: #dcfce7; text-align: left; }
+.ref-clear { all: unset; flex: none; cursor: pointer; font-size: 13px; color: #86efac; text-decoration: underline; }
+.ref-clear:hover { color: #bbf7d0; }
 .msg { margin: 12px 0 0; font-size: 14px; min-height: 1.4em; }
 .msg.err { color: #fca5a5; }
 .kv { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; flex-wrap: wrap; }

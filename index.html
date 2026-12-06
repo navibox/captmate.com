@@ -23,6 +23,17 @@
     if (l !== 'en' && l !== 'zh') l = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
     document.documentElement.setAttribute('data-lang', l);
     document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+    // Capture partner captain referral code (?ref=...) silently for 90 days (last click wins).
+    try {
+      var r = new URLSearchParams(location.search).get('ref');
+      if (r) {
+        r = String(r).trim().toUpperCase();
+        if (/^[A-Z0-9][A-Z0-9_-]{1,31}$/.test(r)) {
+          try { localStorage.setItem('captmate-ref', JSON.stringify({ code: r, exp: Date.now() + 90 * 86400000 })); } catch (e) {}
+          try { document.cookie = 'cm_ref=' + encodeURIComponent(r) + '; Max-Age=' + (90 * 86400) + '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+        }
+      }
+    } catch (e) {}
   })();
 </script>
 <style>
