@@ -1,222 +1,71 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b2238">
-  <meta name="description" content="船用 AIS NMEA 0183/RS422 数据接入 Wi-Fi 平板导航软件的接线、配置与检查指南。">
-  <title>船用 AIS 信号无线接入指南｜CaptMate</title>
-  <style>
-    :root{color-scheme:light;--navy:#0b2238;--blue:#12618a;--cyan:#19a6b5;--ink:#182b3d;--muted:#607286;--line:#dce6ee;--paper:#f3f7fa;--white:#fff;--soft:#eaf4f8;--warn:#fff6e6;--warn-line:#e8c36f;--green:#eaf7f1}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
-    .top{background:linear-gradient(125deg,#091d31,#123e5c 65%,#087f91);color:#fff;padding:42px 20px 36px}
-    .wrap{width:min(980px,100% - 36px);margin:auto}
-    .brand{display:flex;align-items:center;gap:10px;color:#cceaf3;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-    .brand-mark{width:28px;height:28px;border:1px solid #7dc5d0;border-radius:9px;display:grid;place-items:center;font-size:16px}
-    h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:22px 0 12px;letter-spacing:-.03em}
-    .lead{max-width:760px;color:#d8e9f1;margin:0;font-size:17px}
-    .top-note{display:inline-flex;gap:8px;align-items:center;margin-top:22px;padding:7px 12px;border:1px solid #4d8198;border-radius:99px;color:#e1f4f7;font-size:13px}
-    main{padding:26px 0 64px}
-    .intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-bottom:20px}
-    .panel,.card,.step{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px rgba(21,53,78,.045)}
-    .panel{padding:20px 22px}
-    .panel h2{margin:0 0 8px;font-size:19px}
-    .panel p{margin:0;color:var(--muted)}
-    .panel ul{margin:8px 0 0;padding-left:20px}
-    .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-    .quick div{background:#f5f9fb;border:1px solid var(--line);border-radius:12px;padding:13px}
-    .quick b{display:block;color:var(--blue);font-size:19px}
-    .quick span{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:2px}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:30px 2px 13px}
-    .section-head h2{margin:0;font-size:23px}
-    .section-head p{margin:0;color:var(--muted);font-size:13px}
-    .table-card{overflow:hidden}
-    table{width:100%;border-collapse:collapse;font-size:14px}
-    th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-    th{background:#f5f9fb;color:#40566b;font-size:12px;letter-spacing:.03em}
-    tr:last-child td{border-bottom:0}
-    .tag{display:inline-block;border-radius:99px;padding:3px 9px;background:var(--soft);color:#0b6684;font-size:12px;font-weight:700}
-    .card{padding:22px 24px;margin:14px 0}
-    .card-title{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-    .num{width:36px;height:36px;border-radius:11px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:800;flex:none}
-    h3{margin:0;font-size:20px;line-height:1.35}
-    .card p{margin:8px 0;color:var(--muted)}
-    .diagram{margin:16px 0;padding:14px;background:#f7fafc;border:1px solid var(--line);border-radius:13px;overflow:hidden}
-    .diagram svg{width:100%;height:auto;display:block}
-    .diagram figcaption{color:var(--muted);font-size:12px;text-align:center;margin-top:8px}
-    .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
-    .step{padding:14px 15px;box-shadow:none;border-radius:12px}
-    .step b{display:block;margin-bottom:4px}
-    .step p{font-size:14px;margin:0;color:var(--muted)}
-    code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#edf2f6;border-radius:5px;padding:2px 6px;color:#183a54;font-size:.92em}
-    .callout{margin:14px 0;padding:14px 16px;border-radius:12px;background:var(--warn);border:1px solid var(--warn-line);color:#624b1d;font-size:14px}
-    .callout strong{color:#49350d}
-    .ok{background:var(--green);border-color:#b8dfcb;color:#24543d}
-    .pin-table td:first-child{font-weight:800;white-space:nowrap}
-    .muted{color:var(--muted)}
-    .checklist{list-style:none;padding:0;margin:10px 0}
-    .checklist li{position:relative;padding:8px 0 8px 28px;border-bottom:1px solid #edf1f4}
-    .checklist li:last-child{border-bottom:0}
-    .checklist li:before{content:"✓";position:absolute;left:2px;top:8px;color:#16815a;font-weight:900}
-    .sources{padding-left:20px;font-size:14px;color:var(--muted)}
-    .sources li{margin:8px 0}
-    footer{background:#0b2238;color:#c5d5df;padding:22px 0;font-size:13px}
-    footer a{color:#9ed9e2}
-    @media(max-width:700px){.intro-grid{grid-template-columns:1fr}.quick{grid-template-columns:repeat(3,1fr)}.section-head{display:block}.section-head p{margin-top:4px}.card{padding:18px}.steps{grid-template-columns:1fr}table{min-width:620px}.table-card{overflow-x:auto}.top{padding-top:32px}}
-    @media(max-width:390px){.quick div{padding:10px 8px}.quick b{font-size:16px}.quick span{font-size:11px}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b2238">
+<meta name="description" content="用简单的步骤，把船上的 AIS 数据无线传到 CaptMate。三种接入方式，按需选择。">
+<title>AIS 无线接入指南｜CaptMate 航海有伴</title>
+<style>
+:root{--navy:#0b2238;--blue:#12618a;--ink:#1c2d3d;--muted:#68798a;--line:#dce5ec;--bg:#f3f7fa;--green:#eaf7ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{background:linear-gradient(125deg,#091d31,#124564 70%,#087f8d);color:#fff;padding:34px 18px 30px}.wrap{width:min(760px,calc(100% - 30px));margin:auto}
+.brand{font-size:13px;color:#c8e8ef;letter-spacing:.08em;font-weight:700}h1{font-size:clamp(27px,5vw,38px);line-height:1.22;margin:18px 0 10px}header p{margin:0;color:#dceaf1;font-size:16px}
+main{padding:22px 0 54px}.intro{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px 18px;margin-bottom:17px}.intro strong{display:block;font-size:18px;margin-bottom:5px}.intro p{margin:0;color:var(--muted)}
+.pick{font-size:20px;margin:25px 2px 12px}details{background:#fff;border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden;box-shadow:0 4px 15px rgba(17,49,72,.04)}details[open]{border-color:#a8cbd7}
+summary{list-style:none;cursor:pointer;display:flex;gap:13px;align-items:center;padding:17px}summary::-webkit-details-marker{display:none}.badge{width:38px;height:38px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.summary-text{flex:1;min-width:0}.summary-text b{display:block;font-size:17px;line-height:1.35}.summary-text small{display:block;color:var(--muted);margin-top:3px;font-size:13px}.arrow{font-size:19px;color:#718394;transition:transform .2s}details[open] .arrow{transform:rotate(180deg)}
+.content{padding:0 18px 19px 69px}.content p{margin:7px 0 12px}.content h3{font-size:16px;margin:17px 0 7px}.buy{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 15px}
+.btn{display:inline-block;padding:9px 13px;border-radius:10px;background:#edf5f8;border:1px solid #d3e4eb;font-size:14px;font-weight:700}.btn.primary{background:#0d5878;color:#fff;border-color:#0d5878}
+.steps{margin:10px 0;padding:0;list-style:none;counter-reset:step}.steps li{counter-increment:step;position:relative;padding:8px 0 8px 36px;border-bottom:1px solid #edf1f4}.steps li:last-child{border:0}
+.steps li:before{content:counter(step);position:absolute;left:0;top:8px;width:25px;height:25px;border-radius:50%;background:#e8f3f6;color:#12618a;display:grid;place-items:center;font-size:13px;font-weight:800}
+.tip{background:var(--green);border:1px solid #c9e6d3;border-radius:11px;padding:11px 13px;font-size:14px;margin:12px 0;color:#315b42}.warning{background:#fff7e9;border:1px solid #f0d7a6;border-radius:11px;padding:11px 13px;font-size:14px;margin:12px 0;color:#76551b}
+footer{background:var(--navy);color:#c6d6e0;padding:20px 0;font-size:13px}@media(max-width:520px){.content{padding-left:18px}.summary-text b{font-size:16px}.intro{padding:15px}}
+</style>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap">
-      <div class="brand"><span class="brand-mark">⌁</span> CAPTMATE · 航海有伴</div>
-      <h1>船用 AIS 信号<br>无线接入指南</h1>
-      <p class="lead">把驾驶台 AIS 的 NMEA 数据送到平板或手机，通过 Wi-Fi 接入 CaptMate 等支持 AIS 数据源的导航软件，查看周边船舶动态。</p>
-      <div class="top-note">设备接入参考 · 只读接收 · 非船舶设备改装说明</div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <div class="intro-grid">
-      <section class="panel">
-        <h2>先看结论</h2>
-        <p>如果驾驶台有空闲的 AIS NMEA 0183 / RS422 输出，最直接的方式是使用串口转 Wi-Fi 网关。网关接收 AIS 数据，再以 TCP 服务端方式提供给平板。</p>
-        <ul>
-          <li>优先使用独立、已隔离的输出口或合规分配器。</li>
-          <li>只接收 AIS 输出，不向 AIS 主机发送数据。</li>
-          <li>不要直接并接到已有设备的输入端或拆动认证设备线路。</li>
-        </ul>
-      </section>
-      <section class="panel">
-        <h2>典型参数</h2>
-        <div class="quick">
-          <div><b>38400</b><span>常见 AIS 高速串口波特率</span></div>
-          <div><b>8-N-1</b><span>常见串口格式，按设备设置核对</span></div>
-          <div><b>TCP</b><span>网关 Server，平板 Client</span></div>
-        </div>
-      </section>
-    </div>
-
-    <div class="section-head"><h2>三种接入方式</h2><p>按安装条件选择，不代表所有船舶接口都相同</p></div>
-    <div class="panel table-card">
-      <table>
-        <thead><tr><th>方式</th><th>设备</th><th>连接思路</th><th>适用情况</th></tr></thead>
-        <tbody>
-          <tr><td><strong>方案一 · 固定网关</strong><br><span class="tag">推荐研究</span></td><td>HF2211 + NMEA 分配器</td><td>分配器 RS422 输出 → HF2211 接收端 → Wi-Fi</td><td>有合规空闲输出，适合固定安装</td></tr>
-          <tr><td><strong>方案二 · Pilot Plug</strong></td><td>9 针 AIS Pilot Plug 转接线 + 无线网关</td><td>从引航员接口读取 AIS 输出，网关另行供电</td><td>船上接口可用，且已确认插头配对和针脚</td></tr>
-          <tr><td><strong>方案三 · 成品无线盒</strong></td><td>兼容 AIS Pilot Plug 的 PPU / Wi-Fi 适配器</td><td>插接后按设备说明连接 Wi-Fi 或蓝牙</td><td>临时使用；采购前必须核实协议与兼容性</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="section-head"><h2>方案一：NMEA 分配器 + HF2211</h2><p>固定安装 · 可配置 · 需独立供电</p></div>
-    <article class="card">
-      <div class="card-title"><span class="num">01</span><h3>从分配器取 AIS RS422 输出</h3></div>
-      <p>使用 NMEA 分配器上专门提供的空闲输出通道。不要把网关接到 AIS 天线射频端，也不要把两个设备的发送端直接并接。</p>
-      <figure class="diagram">
-        <svg viewBox="0 0 760 220" role="img" aria-label="AIS 分配器通过两根 RS422 线连接 HF2211 接收端，HF2211 通过 Wi-Fi 连接平板">
-          <rect x="10" y="52" width="190" height="116" rx="13" fill="#eaf2f7" stroke="#a8c0d0"/>
-          <text x="105" y="83" text-anchor="middle" fill="#173b55" font-size="17" font-weight="700">AIS / NMEA</text>
-          <text x="105" y="107" text-anchor="middle" fill="#47647a" font-size="14">分配器空闲输出</text>
-          <text x="105" y="137" text-anchor="middle" fill="#0b6684" font-size="14">A7 / B7（示例）</text>
-          <rect x="285" y="52" width="190" height="116" rx="13" fill="#0b2d49" stroke="#0b2d49"/>
-          <text x="380" y="83" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">HF2211</text>
-          <text x="380" y="108" text-anchor="middle" fill="#d8edf5" font-size="14">RS422 接收端</text>
-          <text x="380" y="137" text-anchor="middle" fill="#7fe0e2" font-size="14">R+ / R−</text>
-          <rect x="560" y="52" width="190" height="116" rx="13" fill="#eaf7f4" stroke="#a8d5c7"/>
-          <text x="655" y="83" text-anchor="middle" fill="#174b3b" font-size="17" font-weight="700">平板 / 手机</text>
-          <text x="655" y="108" text-anchor="middle" fill="#426b5c" font-size="14">CaptMate</text>
-          <text x="655" y="137" text-anchor="middle" fill="#16815a" font-size="14">TCP Client</text>
-          <path d="M200 95 H285 M200 125 H285" stroke="#d18a26" stroke-width="3" fill="none"/>
-          <text x="242" y="82" text-anchor="middle" fill="#8a5b17" font-size="12">A / B</text>
-          <path d="M475 110 H560" stroke="#1597a5" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
-          <text x="518" y="96" text-anchor="middle" fill="#0b7180" font-size="12">Wi-Fi</text>
-          <path d="M380 168 V193" stroke="#64788a" stroke-width="2"/>
-          <text x="380" y="211" text-anchor="middle" fill="#607286" font-size="12">另接符合设备规格的直流电源</text>
-        </svg>
-        <figcaption>结构示意图。A7/B7 仅为本指南所述接线实例，实际端子以船上分配器标识和图纸为准。</figcaption>
-      </figure>
-      <div class="callout ok"><strong>本指南采用的接线实例：</strong>你此前确认的分配器 A7 → HF2211 R+，B7 → HF2211 R−。不同设备的 A/B、+/− 标识可能不同；接线前仍须核对分配器和 HF2211 对应版本的端子定义。</div>
-      <div class="steps">
-        <div class="step"><b>串口参数</b><p>将 HF2211 串口设置为 AIS 输出对应的波特率，常见为 <code>38400</code>、<code>8 data bits</code>、<code>No parity</code>、<code>1 stop bit</code>。以 AIS 设备配置为准。</p></div>
-        <div class="step"><b>网络参数</b><p>HF2211 的 SOCKET 协议设置为 <code>TCP-SERVER</code>，记录实际 IP 地址和 Local Port。不要照抄示例端口。</p></div>
-        <div class="step"><b>供电</b><p>HF2211 手册标示输入为 <code>5–36V DC</code>。使用受保护、极性正确且符合船舶电气要求的电源，不可把 Pilot Plug 当作电源口。</p></div>
-        <div class="step"><b>平板连接</b><p>连接 HF2211 的 Wi-Fi，导航软件选择 TCP 数据源并填写网关 IP 与端口；平板是 Client，网关是 Server。</p></div>
-      </div>
-      <div class="callout"><strong>重要：</strong>HF2211 手册的 RS422 章节要求发送端 TX 接对端 RX（交叉连接）。本方案只用 HF2211 的 <code>R+</code> / <code>R−</code> 接收 AIS 输出，不接 <code>T+</code> / <code>T−</code>。</div>
-    </article>
-
-    <div class="section-head"><h2>方案二：AIS Pilot Plug 转接</h2><p>不打开分配器面板 · 先确认船上接口标准</p></div>
-    <article class="card">
-      <div class="card-title"><span class="num">02</span><h3>使用驾驶台 9 针引航员接口</h3></div>
-      <p>IMO AIS 安装指南列出的 Pilot Plug 信号定义如下。只读取 AIS 输出时，主要使用 TX A 和 TX B 两根数据线；RX、Shield 按设备与线缆规范处理，不要随意短接。</p>
-      <div class="panel table-card" style="padding:0;box-shadow:none">
-        <table class="pin-table">
-          <thead><tr><th>Pilot Plug 针脚</th><th>信号</th><th>方向（相对 AIS）</th><th>本指南用途</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td><code>TX A</code></td><td>输出</td><td>接无线网关 RS422 接收 A / +（按接口定义核对）</td></tr>
-            <tr><td>4</td><td><code>TX B</code></td><td>输出</td><td>接无线网关 RS422 接收 B / −（按接口定义核对）</td></tr>
-            <tr><td>5</td><td><code>RX A</code></td><td>输入</td><td>只读接收时通常不使用</td></tr>
-            <tr><td>6</td><td><code>RX B</code></td><td>输入</td><td>只读接收时通常不使用</td></tr>
-            <tr><td>9</td><td><code>Shield</code></td><td>屏蔽</td><td>按设备接地/屏蔽规范处理</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="callout"><strong>插头型号更正：</strong>标准资料写的是 AMP/插座组件 206486-1/2 或等效件。TE 官方资料显示 206485-1 是另一侧的 9 位 CPC 插头组件，不能仅凭“9 针”就认定它是 Pilot Plug 的正确配对件。采购前要核对船上接口的性别、壳体尺寸、针脚视图和配对型号。</div>
-      <p>引航员接口一般不应被当作网关电源输出。HF2211 需要独立直流供电；连接前应确认该船 AIS Pilot Plug 的实际安装、输出状态和使用许可。</p>
-    </article>
-
-    <div class="section-head"><h2>方案三：便携式无线适配器</h2><p>方便携带 · 兼容性逐台确认</p></div>
-    <article class="card">
-      <div class="card-title"><span class="num">03</span><h3>成品 PPU / Wi-Fi / 蓝牙适配器</h3></div>
-      <p>市面上有用于 AIS Pilot Plug 的便携式引航员设备或无线数据适配器。它们在接口、供电、协议、并发连接数量和输出格式上可能不同。</p>
-      <ul class="checklist">
-        <li>明确支持 AIS Pilot Plug 的 9 针接口及对应针脚定义。</li>
-        <li>确认输出为 NMEA AIS 数据，且支持导航软件所需的 TCP、UDP 或蓝牙串口协议。</li>
-        <li>确认供电方式、续航时间、Wi-Fi 密码设置和可连接客户端数量。</li>
-        <li>要求供应商提供说明书和实测数据；不要只凭产品照片或“支持 AIS”字样采购。</li>
-      </ul>
-      <div class="callout">本指南暂不把任何特定品牌或型号列为已验证兼容产品。请先拿到产品手册，再核对接口和协议。</div>
-    </article>
-
-    <div class="section-head"><h2>连接后的快速检查</h2><p>逐项确认，不要只看 Wi-Fi 已连接</p></div>
-    <article class="card">
-      <ul class="checklist">
-        <li>HF2211 的 Power 指示灯常亮，表示内部电源正常。</li>
-        <li>Link 指示灯显示网络连接状态；Active 指示灯在有数据传输时点亮。</li>
-        <li>确认串口参数与 AIS 输出一致，尤其是 38400 / 8-N-1。</li>
-        <li>确认平板与 HF2211 在可互通的网络中，IP 和 TCP 端口填写正确。</li>
-        <li>在软件中检查是否持续收到 AIS 报文、船舶 MMSI、位置、航速和航向等字段。</li>
-        <li>若无数据，先检查 AIS 输出是否启用、A/B 极性、串口速率和 TCP 连接状态；不要在带电状态下随意拔插裸线。</li>
-      </ul>
-      <div class="callout ok">HF2211 手册说明：Power 表示电源状态，Link 表示网络连接，Active 表示数据传输。Active 不是“已成功解码 AIS 船舶目标”的证明，仍要在软件端验证实际报文。</div>
-    </article>
-
-    <div class="section-head"><h2>安全与适用范围</h2></div>
-    <article class="card">
-      <ul>
-        <li>本页面是辅助接收数据的参考资料，不是船舶电气施工图，也不替代 AIS 厂商手册、船级社要求、船东程序或船上电工/电子员判断。</li>
-        <li>不要改动 AIS 主机、天线、认证线路、报警线路或正在使用的导航设备接线。优先使用制造商允许的独立输出口或合规分配器。</li>
-        <li>不要向 AIS 主机发送未经授权的数据；本指南按单向只读接收设计。</li>
-        <li>安装、供电、接地和屏蔽必须符合船舶电气规范。对针脚、极性或接口性别有任何疑问，先停止接线并向设备制造商确认。</li>
-        <li>CaptMate 等第三方导航软件显示的 AIS 信息仅供辅助态势感知，不能替代经认证的船载 AIS、雷达、ECDIS、瞭望和驾驶台程序。</li>
-      </ul>
-    </article>
-
-    <div class="section-head"><h2>参考资料</h2><p>优先查阅设备原厂及 IMO 资料</p></div>
-    <article class="card">
-      <ol class="sources">
-        <li><a href="https://www.elcoteam.com/attachment/get/34217/6154577bc6e1c862530305-HF2211-User-ManualV.pdf" target="_blank" rel="noopener">HF2211 Serial Server Device User Manual（V1.3）</a>：供电范围、串口参数、RS422 交叉连接、LED 状态和 TCP-SERVER 配置示例。</li>
-        <li><a href="https://www.imorules.com/GUID-718EE280-A60E-43C3-8A24-25AE0AC85FC2.html" target="_blank" rel="noopener">IMO AIS Installation Guidelines · Pilot Plug</a>：Pilot Plug 的 9 针信号定义。</li>
-        <li><a href="https://www.te.com/en/product-206485-1.html" target="_blank" rel="noopener">TE Connectivity · 206485-1</a>：厂商对该 CPC 9 位插头组件的产品定义；订购时应与 Pilot Plug 配对规格交叉核对。</li>
-      </ol>
-    </article>
-  </main>
-  <footer>
-    <div class="wrap">CaptMate · 航海有伴　|　Your Watch, Never Alone<br>本指南用于设备接入研究与辅助说明。版本：2026-12</div>
-  </footer>
-</body>
-</html>
+<header><div class="wrap"><div class="brand">CAPTMATE · 航海有伴</div><h1>船上的 AIS，怎样无线连接到平板？</h1><p>选一种适合自己的方式，把 AIS 船舶数据传到 CaptMate。不会接线也没关系，先看最简单的推荐方案。</p></div></header>
+<main class="wrap">
+<section class="intro"><strong>其实只需要做三件事</strong><p>找到船上的 AIS 数据输出接口 → 用一个无线网关把数据变成 Wi-Fi → 平板连接 Wi-Fi，在 CaptMate 里接收 AIS 数据。</p></section>
+<h2 class="pick">三种方式，选一种即可</h2>
+<details open>
+<summary><span class="badge">01</span><span class="summary-text"><b>推荐方案：船上现有 NMEA 分配器 + 一个无线网关</b><small>只需要购买一个设备 · 适合长期固定使用</small></span><span class="arrow">⌄</span></summary>
+<div class="content">
+<p>这是我们最推荐的方式。船上通常已经安装了 NMEA 分配器，我们不需要再买一个。用户只需要找到它，并确认有空闲的 AIS 数据输出接口，然后购买一个串口转 Wi-Fi 无线网关即可。</p>
+<h3>需要购买什么？</h3>
+<p><b>只买一个：HF2211 串口转 Wi-Fi 网关。</b>选购时要确认型号支持 RS422 接收接口，因为船用 AIS NMEA 输出通常使用 RS422。不要误买只有 RS232 接口的版本。</p>
+<div class="buy"><a class="btn primary" href="https://www.iceasy.com/supply/detail/1639209078091317250" target="_blank" rel="noopener">查看 HF2211 无线网关</a></div>
+<h3>船上需要找到什么？</h3>
+<p>在驾驶台或设备柜里，寻找现有的 NMEA 0183 分配器。它通常连接 AIS、GPS 或其他导航设备。找到后，确认是否有一个空闲的 AIS 数据输出通道。</p>
+<h3>怎么连接？</h3>
+<ol class="steps">
+<li>找到分配器上空闲的 AIS 数据输出端子。</li>
+<li>将这组数据线接到 HF2211 的 RS422 接收端。本指南采用的一个实际接线例子是：A7 接 R+，B7 接 R−；实际接线必须核对船上分配器和网关端子标签。</li>
+<li>给 HF2211 接上合适的直流电源。</li>
+<li>平板连接 HF2211 发出的 Wi-Fi，在 CaptMate 中添加 TCP 数据源。</li>
+</ol>
+<h3>需要设置什么？</h3>
+<p>通常只需设置串口波特率（AIS 常见为 38400）、网关工作在 TCP Server 模式，然后在 CaptMate 填写网关 IP 地址和端口。</p>
+<div class="tip">记住：船上的 NMEA 分配器是现成的，不需要购买。你只需要找到它，再购买一个合适的 RS422 转 Wi-Fi 网关。</div>
+<div class="warning">如果找不到分配器、没有空闲输出端口，或不确定端子定义，请先找船舶电子员确认，不要直接并接线路或拆动 AIS 主机原有接线。</div>
+</div></details>
+<details>
+<summary><span class="badge">02</span><span class="summary-text"><b>动手方案：从 AIS Pilot Plug 引出数据</b><small>适合有接线经验的人 · 也可以购买别人做好的转接线</small></span><span class="arrow">⌄</span></summary>
+<div class="content">
+<p>如果船上有标准的 9 针 AIS Pilot Plug（引航员接口），也可以从这个接口读取 AIS 数据。</p>
+<h3>如果自己动手</h3><p>只读取 AIS 数据时，主要使用两个输出针脚：</p><ul><li><b>第 1 针：TX A</b></li><li><b>第 4 针：TX B</b></li></ul>
+<p>把这两根数据线接到兼容的 RS422 无线网关接收端，再按网关说明设置。动手前必须核对插头针脚图和实际观察方向。</p>
+<h3>如果不想自己接线</h3><p>可以在淘宝寻找已经焊接好的 AIS Pilot Plug 转接线或无线转接器。部分成品价格可能在三百元左右，具体以商品和配置为准。</p>
+<div class="buy"><a class="btn primary" href="https://s.taobao.com/search?q=AIS%20Pilot%20Plug%209%E9%92%88%20%E6%97%A0%E7%BA%BF%20%E8%BD%AC%E6%8E%A5%E5%99%A8" target="_blank" rel="noopener">查看已做好的转接器</a><a class="btn" href="https://s.taobao.com/search?q=AIS%20Pilot%20Plug%209%E9%92%88%20%E8%BD%AC%E6%8E%A5%E7%BA%BF" target="_blank" rel="noopener">查看 9 针转接线</a></div>
+<div class="warning">购买前把船上 Pilot Plug 的接口照片发给卖家，确认插头规格、针脚定义，以及是否真的支持 AIS 数据无线输出。</div>
+</div></details>
+<details>
+<summary><span class="badge">03</span><span class="summary-text"><b>省事方案：直接购买成品无线设备</b><small>适合不想自己接线和配置硬件的人 · 价格通常较高</small></span><span class="arrow">⌄</span></summary>
+<div class="content">
+<p>如果希望尽量少接线，可以考虑购买已经做好外壳、接口和无线功能的成品设备。</p><h3>可以了解的产品</h3>
+<div class="buy"><a class="btn primary" href="https://www.ksntek.com/index.php?cPath=1&main_page=product_info&products_id=3" target="_blank" rel="noopener">KSN11-WB：Pilot Plug 无线适配器</a><a class="btn" href="https://digitalyacht.co.uk/product/wln10sm/" target="_blank" rel="noopener">Digital Yacht WLN10：NMEA 转 Wi-Fi</a></div>
+<p><b>KSN11-WB</b>：Pilot Plug 无线适配器。</p><p><b>WLN10</b>：把 NMEA 0183 数据转换成 Wi-Fi，需要连接船上的 NMEA 数据输出线，并不是直接插入 Pilot Plug 的同类产品。</p>
+<div class="warning">两款设备接口方式不同。下单前请确认船上接口、供电方式、数据协议，以及是否支持你的导航软件。</div>
+</div></details>
+<p style="color:var(--muted);font-size:13px;margin:22px 3px 0">说明：本页面只介绍 AIS 数据的只读接入方式，不替代船舶设备说明书和船上电气安全程序。不要向 AIS 主机发送数据，也不要擅自改动认证设备线路。</p>
+</main><footer><div class="wrap">CaptMate · 航海有伴　|　Your Watch, Never Alone</div></footer>
+</body></html>
