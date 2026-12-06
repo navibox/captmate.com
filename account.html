@@ -60,8 +60,9 @@
   <div id="free" hidden>
     <p style="margin: 0 0 6px; font-weight: 700"><span lang="en">No Premium on this account yet</span><span lang="zh">这个账号还没有开通 Premium</span></p>
     <p class="muted" style="margin: 0 0 16px; font-size: 15px" id="freenote"></p>
-    <button type="button" class="btn primary" id="buy"><span lang="en">Upgrade to Premium</span><span lang="zh">升级到 Premium</span> · <span id="price">US$59.90</span></button>
-    <p class="coupon"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span><span lang="en">Joined the early beta? Email <a href="mailto:hello@captmate.com?subject=CaptMate%20Premium%20coupon">hello@captmate.com</a> to get a coupon from the developer.</span><span lang="zh">参与了早期测试？发邮件到 <a href="mailto:hello@captmate.com?subject=CaptMate%20Premium%20coupon">hello@captmate.com</a> 联系开发者领取优惠券。</span></span></p>
+    <div class="ref-box" id="refbox" hidden style="margin: 0 0 12px"></div>
+    <button type="button" class="btn primary" id="buy"><span lang="en">Upgrade to Premium</span><span lang="zh">升级到 Premium</span> · <span class="price-old" id="oldprice" hidden style="font-size: .85em; color: #1a1405; opacity: .55; margin-right: 4px"></span><span id="price">US$59.90</span></button>
+    <p class="coupon" id="betacoupon"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span><span lang="en">Joined the early beta? Email <a href="mailto:hello@captmate.com?subject=CaptMate%20Premium%20coupon">hello@captmate.com</a> to get a coupon from the developer.</span><span lang="zh">参与了早期测试？发邮件到 <a href="mailto:hello@captmate.com?subject=CaptMate%20Premium%20coupon">hello@captmate.com</a> 联系开发者领取优惠券。</span></span></p>
     <p class="msg err" id="m2" role="alert"></p>
   </div>
   <div id="orders"></div>
@@ -85,12 +86,32 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var next = new URLSearchParams(location.search).get("next");
-  var email = "";
+  var email = "", basePrice = 59.9, baseCur = "USD", refInfo = null;
+  var chkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
   function day(iso) { return iso ? iso.slice(0, 10) : "—"; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
+  function renderRef() {
+    var box = $("refbox"), old = $("oldprice"), pr = $("price"), beta = $("betacoupon");
+    if (refInfo && refInfo.valid) {
+      var code = esc(refInfo.code), off = CM.money(refInfo.off, refInfo.currency);
+      box.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px">' + chkSvg + "<span>" + CM.t("Coupon · " + code + " · " + off + " off", "优惠券 · " + code + " · 立减 " + off) +
+        '</span></span><button type="button" class="ref-clear" id="refclear">' + CM.t("Remove", "取消") + "</button>";
+      box.hidden = false;
+      old.textContent = CM.money(refInfo.price, refInfo.currency);
+      old.hidden = false;
+      pr.textContent = CM.money(refInfo.final_price, refInfo.currency);
+      if (beta) beta.hidden = true;
+    } else {
+      box.hidden = true; old.hidden = true;
+      pr.textContent = CM.money(basePrice, baseCur);
+      if (beta) beta.hidden = false;
+    }
+  }
+
   async function checkout(msgEl) {
-    var r = await CM.api("/api/checkout", { method: "POST", body: {} });
+    var code = (refInfo && refInfo.code) || CM.getRef();
+    var r = await CM.api("/api/checkout", { method: "POST", body: code ? { ref: code } : {} });
     if (r.ok && r.j.checkout_url) { location.href = r.j.checkout_url; return true; }
     if (r.j.error === "already_premium") { load(); return true; }
     msgEl.className = "msg err"; msgEl.textContent = CM.err(r.j.error); return false;
@@ -120,8 +141,10 @@
       return '<div class="kv" style="align-items: center"><span>' + CM.t("Device", "设备") + " " + esc(x.device) + '<br><span class="dim">' + CM.t("Last online", "最近联网") + " " + day(x.last_check) + '</span></span><button type="button" class="btn ghost small" data-dev="' + esc(x.device) + '">' + CM.t("Unlink", "解除绑定") + "</button></div>";
     }).join("") : '<p class="dim" style="margin: 8px 0 0">' + CM.t("No device yet.", "还没有绑定设备。") + "</p>";
     if (!prem) {
-      var p = await CM.api("/api/premium/product");
-      if (p.ok && p.j.price) $("price").textContent = CM.money(p.j.price, p.j.currency);
+      var res = await Promise.all([CM.api("/api/premium/product"), CM.checkRef()]);
+      var p = res[0]; refInfo = res[1];
+      if (p.ok && p.j.price) { basePrice = p.j.price; baseCur = p.j.currency || "USD"; }
+      renderRef();
       if (next === "buy") { next = null; history.replaceState(null, "", "/account"); checkout($("m2")); }
     }
   }
@@ -146,6 +169,7 @@
   });
   $("out").addEventListener("click", async function () { await CM.api("/api/auth/logout", { method: "POST", body: {} }); load(); });
   $("buy").addEventListener("click", function () { this.disabled = true; var b = this; checkout($("m2")).then(function (ok) { if (!ok) b.disabled = false; }); });
+  $("refbox").addEventListener("click", function (e) { if (e.target.closest("#refclear")) { CM.clearRef(); refInfo = null; renderRef(); } });
   $("devs").addEventListener("click", async function (e) {
     var b = e.target.closest("[data-dev]"); if (!b) return;
     if (!confirm(CM.t("Unlink device " + b.dataset.dev + "? Premium stops on that device until it signs in again.", "解除设备 " + b.dataset.dev + "？该设备上的 Premium 会停止，重新登录后可再次绑定。"))) return;

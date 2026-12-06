@@ -45,6 +45,54 @@ var CM = (function () {
 
   function money(amount, cur) { return (cur === "USD" || !cur ? "US$" : cur + " ") + Number(amount).toFixed(2); }
 
+  var REF_KEY = "captmate-ref", REF_DAYS = 90;
+  function normRef(s) {
+    s = String(s || "").trim().toUpperCase();
+    return /^[A-Z0-9][A-Z0-9_-]{1,31}$/.test(s) ? s : "";
+  }
+  function saveRef(code) {
+    var c = normRef(code); if (!c) return "";
+    var exp = Date.now() + REF_DAYS * 86400000;
+    try { localStorage.setItem(REF_KEY, JSON.stringify({ code: c, exp: exp })); } catch (e) {}
+    try { document.cookie = "cm_ref=" + encodeURIComponent(c) + "; Max-Age=" + (REF_DAYS * 86400) + "; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : ""); } catch (e) {}
+    return c;
+  }
+  function clearRef() {
+    try { localStorage.removeItem(REF_KEY); } catch (e) {}
+    try { document.cookie = "cm_ref=; Max-Age=0; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : ""); } catch (e) {}
+  }
+  function getRef() {
+    try {
+      var raw = localStorage.getItem(REF_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && o.code && (!o.exp || o.exp > Date.now())) { var c = normRef(o.code); if (c) return c; }
+        clearRef();
+      }
+    } catch (e) {}
+    try {
+      var m = document.cookie.match(/(?:^|;\s*)cm_ref=([^;]+)/);
+      if (m) return normRef(decodeURIComponent(m[1]));
+    } catch (e) {}
+    return "";
+  }
+  // capture ?coupon= / ?code= / ?ref= from the URL immediately (last click wins; direct visits keep the stored code)
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      var r = q.get("coupon") || q.get("code") || q.get("ref");
+      if (r) saveRef(r);
+    } catch (e) {}
+  })();
+  async function checkRef() {
+    var c = getRef(); if (!c) return null;
+    var r = await api("/api/premium/ref?code=" + encodeURIComponent(c));
+    if (!r.ok) return null;
+    if (r.j && r.j.valid) return r.j;
+    if (r.j && r.j.valid === false) clearRef();
+    return null;
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     setLang(lang());
     var b = document.querySelectorAll(".lang button");
@@ -53,5 +101,5 @@ var CM = (function () {
     if (tb && TEST) tb.hidden = false;
   });
 
-  return { API: API, TEST: TEST, api: api, t: t, err: err, money: money, lang: lang };
+  return { API: API, TEST: TEST, api: api, t: t, err: err, money: money, lang: lang, getRef: getRef, clearRef: clearRef, checkRef: checkRef };
 })();
