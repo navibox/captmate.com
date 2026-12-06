@@ -76,10 +76,11 @@ var CM = (function () {
     } catch (e) {}
     return "";
   }
-  // capture ?ref= from the URL immediately (last click wins; direct visits without ?ref= keep the stored code)
+  // capture ?coupon= / ?code= / ?ref= from the URL immediately (last click wins; direct visits keep the stored code)
   (function () {
     try {
-      var r = new URLSearchParams(location.search).get("ref");
+      var q = new URLSearchParams(location.search);
+      var r = q.get("coupon") || q.get("code") || q.get("ref");
       if (r) saveRef(r);
     } catch (e) {}
   })();

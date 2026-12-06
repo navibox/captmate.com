@@ -95,7 +95,7 @@
     var box = $("refbox"), old = $("oldprice"), pr = $("price"), beta = $("betacoupon");
     if (refInfo && refInfo.valid) {
       var code = esc(refInfo.code), off = CM.money(refInfo.off, refInfo.currency);
-      box.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px">' + chkSvg + "<span>" + CM.t("Referral · " + code + " · " + off + " off", "推广优惠 · " + code + " · 立减 " + off) +
+      box.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px">' + chkSvg + "<span>" + CM.t("Coupon · " + code + " · " + off + " off", "优惠券 · " + code + " · 立减 " + off) +
         '</span></span><button type="button" class="ref-clear" id="refclear">' + CM.t("Remove", "取消") + "</button>";
       box.hidden = false;
       old.textContent = CM.money(refInfo.price, refInfo.currency);

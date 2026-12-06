@@ -127,12 +127,12 @@
         beta = document.getElementById("betacoupon");
     if (refInfo && refInfo.valid) {
       var code = esc(refInfo.code), off = CM.money(refInfo.off, refInfo.currency);
-      pill.innerHTML = chkSvg + "<span>" + CM.t("Referral · " + code + " · " + off + " off", "推广优惠 · " + code + " · 立减 " + off) + "</span>";
+      pill.innerHTML = chkSvg + "<span>" + CM.t("Coupon · " + code + " · " + off + " off", "优惠券 · " + code + " · 立减 " + off) + "</span>";
       pill.hidden = false;
       old.textContent = CM.money(refInfo.price, refInfo.currency);
       old.hidden = false;
       pr.textContent = CM.money(refInfo.final_price, refInfo.currency);
-      box.innerHTML = "<span>" + CM.t("Code <b>" + code + "</b> applied automatically — <b>" + off + " off</b> at checkout", "已自动应用推广码 <b>" + code + "</b>，付款页直减 <b>" + off + "</b>") +
+      box.innerHTML = "<span>" + CM.t("Coupon <b>" + code + "</b> applied automatically — <b>" + off + " off</b> at checkout", "已自动应用优惠券 <b>" + code + "</b>，付款页直减 <b>" + off + "</b>") +
         '</span><button type="button" class="ref-clear" id="refclear">' + CM.t("Remove", "取消") + "</button>";
       box.hidden = false;
       if (beta) beta.hidden = true;
