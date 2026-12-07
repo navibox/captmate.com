@@ -1,20 +1,20 @@
 {
-  "version": "2.3.104",
-  "code": 396,
+  "version": "2.3.117",
+  "code": 409,
   "size": "5 MB",
-  "file": "CaptMate-2.3.104.apk",
+  "file": "CaptMate-2.3.117.apk",
   "notes": {
     "en": [
-      "AIS + mobile: actively probes real internet access on the AIS Wi-Fi (including China / ship networks) and switches seamlessly between Wi-Fi and mobile data",
-      "Fixed cellular reconnect handling when mobile signal drops and recovers",
-      "AIS ships with length and beam are drawn to scale when zoomed in; stationary ships in NAVI only fade without shrinking",
-      "Charts menu in three sections with drag-to-reorder; ECDIS / JRC CSV routes, great-circle legs and 180° meridian rendering"
+      "Wind: choose TRUE or REL (relative) wind in the DOCK wind graph and the DATA cell; every value is tagged, and the switch is grey without a wind instrument",
+      "Replay bar: play / pause, drag to jump, speed 1–15×; the muted off-track red dot fades so the position under it stays readable",
+      "Download the visible chart area for offline use where the chart source allows it; clearing the map cache now asks first",
+      "Faster and more robust chart cache, MBTiles and S-57 loading; WGS-84 distances; Umm Qasr tides from measured data"
     ],
     "zh": [
-      "AIS + 移动数据：通过 AIS Wi-Fi 主动探测真实外网连通性（适配国内与船载网络），有网走 Wi-Fi、无网自动切换蜂窝数据",
-      "修复移动数据信号中断及恢复时的网络回调与重连处理",
-      "带船长船宽的 AIS 船放大后始终按真实比例绘制；NAVI 下静止船仅变淡不再缩小",
-      "海图菜单三区分组与拖动排序；支持 ECDIS / JRC CSV 航线导入、大圆航段与跨 180° 经线显示"
+      "风：在 DOCK 风图和数据格中选择真风或相对风；每个数值都带标签，没有风仪时开关变灰",
+      "回放控制条：播放 / 暂停、拖动跳转、1–15 倍速；静音后的偏航红点会变淡，下面的船位坐标仍可看清",
+      "在图源允许时下载当前可见区域的海图供离线使用；清除海图缓存前先确认",
+      "海图缓存、MBTiles 与 S-57 加载更快更稳定；距离按 WGS-84 计算；乌姆盖斯尔潮汐改用实测资料"
     ]
   }
 }
