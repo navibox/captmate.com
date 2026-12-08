@@ -1,20 +1,20 @@
 {
-  "version": "2.3.117",
-  "code": 409,
+  "version": "2.3.141",
+  "code": 433,
   "size": "5 MB",
-  "file": "CaptMate-2.3.117.apk",
+  "file": "CaptMate-2.3.141.apk",
   "notes": {
     "en": [
-      "Wind: choose TRUE or REL (relative) wind in the DOCK wind graph and the DATA cell; every value is tagged, and the switch is grey without a wind instrument",
-      "Replay bar: play / pause, drag to jump, speed 1–15×; the muted off-track red dot fades so the position under it stays readable",
-      "Download the visible chart area for offline use where the chart source allows it; clearing the map cache now asks first",
-      "Faster and more robust chart cache, MBTiles and S-57 loading; WGS-84 distances; Umm Qasr tides from measured data"
+      "GPS jamming / spoofing alarm: a jump, an impossible speed or a slow pull away from gyro + log raises a banner under the chart buttons; the ship is dead-reckoned from the last good fix with gyro, log and the measured current, with a circle showing where it is",
+      "Voice readout on the Data panel: SOG, COG, HDG and rudder read aloud by time or by change, in Chinese or English; big high-contrast figures and a sunlight mode",
+      "True wind worked out from relative wind (TRUE (calc)); Data sources message log with Copy / Save / Clear; rename a recording",
+      "Free online maps section with MapTiler key steps; long rhumb-line legs drawn along the true rhumb line; a replay no longer mixes into the SOG / COG history"
     ],
     "zh": [
-      "风：在 DOCK 风图和数据格中选择真风或相对风；每个数值都带标签，没有风仪时开关变灰",
-      "回放控制条：播放 / 暂停、拖动跳转、1–15 倍速；静音后的偏航红点会变淡，下面的船位坐标仍可看清",
-      "在图源允许时下载当前可见区域的海图供离线使用；清除海图缓存前先确认",
-      "海图缓存、MBTiles 与 S-57 加载更快更稳定；距离按 WGS-84 计算；乌姆盖斯尔潮汐改用实测资料"
+      "GPS 干扰 / 欺骗报警：船位跳变、航速异常或慢慢偏离陀螺+计程仪推算时，海图按钮下方出现横幅；从最后可靠船位用陀螺、计程仪和实测流推算船位，并画出误差圈",
+      "数据面板语音播报：SOG、COG、HDG、舵角按时间或变化朗读，中文或英文；大号高对比数字和阳光模式",
+      "由相对风计算真风（真风(计算)）；数据源报文记录可复制 / 保存 / 清空；录制可重命名",
+      "免费在线地图分组和 MapTiler 密钥步骤；长恒向线航段按真实恒向线绘制；回放不再混入 SOG / COG 历史"
     ]
   }
 }
