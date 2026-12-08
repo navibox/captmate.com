@@ -1,18 +1,18 @@
 {
-  "version": "2.3.143",
-  "code": 435,
+  "version": "2.3.147",
+  "code": 439,
   "size": "5 MB",
-  "file": "CaptMate-2.3.143.apk",
+  "file": "CaptMate-2.3.147.apk",
   "notes": {
     "en": [
-      "All alarms in one small circle under the chart buttons: each alarm a slice in its own colour (GPS jammed red, no fix orange, off track purple, arrival teal); a new alarm shows its banner for 4 s, then shrinks into the circle; tap the circle for the list with live values, mute and details",
-      "Replay bar: a longer seek bar, time played and time left, a bubble with the log's clock time while dragging; dragging back now stays where you drop it",
-      "Fewer false GPS alarms: no position-jump alarm when the clock is set back or from a single noisy fix after a GPS silence; a mute survives a theme change"
+      "Replay bar: the time played and time left are shown in full (were cut off on the left)",
+      "DOCK: range-ring figures move off the ship's heading / course line, the prediction time (\"60s\") is readable on dark charts, BOW / AFT speeds from 10 kt fit the panel (\"11.2\")",
+      "Heading line and speed vectors start on the ship's centreline, no longer beside the hull when the GPS antenna is off the centreline"
     ],
     "zh": [
-      "所有报警收进海图按钮下方的一个小圆：每个报警一个扇区，按颜色区分（GPS 干扰红、无定位橙、偏航紫、到达青）；新报警先显示 4 秒横幅，再缩进圆里；点圆打开列表，实时数值、静音、详情",
-      "回放条：拖动条更长，显示已播和剩余时间，拖动时气泡显示日志时刻；往回拖不再跳回原处",
-      "GPS 误报更少：时钟回拨、GPS 中断后单个噪声定位不再误报船位跳变；切换主题后静音保持"
+      "回放条：已播和剩余时间完整显示（原来左边被截）",
+      "DOCK：距离圈数字避开船首线 / 航向线，预测时长（\"60s\"）在深色海图上清楚，船首 / 船尾速度 10 节以上也在框内（\"11.2\"）",
+      "船首线和速度矢量从船中线画出，天线不在中线时不再偏到船身一侧"
     ]
   }
 }
