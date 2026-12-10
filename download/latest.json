@@ -1,18 +1,20 @@
 {
-  "version": "2.3.147",
-  "code": 439,
-  "size": "5 MB",
-  "file": "CaptMate-2.3.147.apk",
+  "version": "2.3.153",
+  "code": 445,
+  "size": "6 MB",
+  "file": "CaptMate-2.3.153.apk",
   "notes": {
     "en": [
-      "Replay bar: the time played and time left are shown in full (were cut off on the left)",
-      "DOCK: range-ring figures move off the ship's heading / course line, the prediction time (\"60s\") is readable on dark charts, BOW / AFT speeds from 10 kt fit the panel (\"11.2\")",
-      "Heading line and speed vectors start on the ship's centreline, no longer beside the hull when the GPS antenna is off the centreline"
+      "Route length, DTG and ETA now match ECDIS: rhumb-line legs by Mercator sailing, great-circle legs on the 1′ = 1 nm sphere",
+      "Tides: model ports now from FES2022b (371 ports, 13 new); new Shatt al Arab Outer Bar and Sharjah; Umm Qasr more accurate; tide datum check (✓ same as chart datum, ⚠ different)",
+      "Several devices on one NMEA bus: standby units without a fix or with a bad VTG no longer upset position, SOG and COG; dead reckoning returns to GPS more reliably",
+      "Android 15 / 16: screen edges and the back gesture handled correctly"
     ],
     "zh": [
-      "回放条：已播和剩余时间完整显示（原来左边被截）",
-      "DOCK：距离圈数字避开船首线 / 航向线，预测时长（\"60s\"）在深色海图上清楚，船首 / 船尾速度 10 节以上也在框内（\"11.2\"）",
-      "船首线和速度矢量从船中线画出，天线不在中线时不再偏到船身一侧"
+      "航线长度、DTG、ETA 与 ECDIS 一致：恒向线按墨卡托航法，大圆按 1′ = 1 海里球面计算",
+      "潮汐：模型港口改用 FES2022b（371 个，新增 13 个）；新增 Shatt al Arab 外沙洲和沙迦；乌姆盖斯尔更准；潮高基准检查（✓ 与海图基准相同，⚠ 不同）",
+      "同一 NMEA 总线上多台设备：备用设备的无定位语句或错误 VTG 不再干扰位置、航速、航向；推算船位恢复 GPS 更可靠",
+      "Android 15 / 16：屏幕边距和返回手势适配"
     ]
   }
 }
