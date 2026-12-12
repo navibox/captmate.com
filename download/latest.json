@@ -1,20 +1,22 @@
 {
-  "version": "2.3.153",
-  "code": 445,
+  "version": "2.3.158",
+  "code": 450,
   "size": "6 MB",
-  "file": "CaptMate-2.3.153.apk",
+  "file": "CaptMate-2.3.158.apk",
   "notes": {
     "en": [
-      "Route length, DTG and ETA now match ECDIS: rhumb-line legs by Mercator sailing, great-circle legs on the 1′ = 1 nm sphere",
-      "Tides: model ports now from FES2022b (371 ports, 13 new); new Shatt al Arab Outer Bar and Sharjah; Umm Qasr more accurate; tide datum check (✓ same as chart datum, ⚠ different)",
-      "Several devices on one NMEA bus: standby units without a fix or with a bad VTG no longer upset position, SOG and COG; dead reckoning returns to GPS more reliably",
-      "Android 15 / 16: screen edges and the back gesture handled correctly"
+      "Anchor watch (Premium / trial): anchor button at 1 kn or less; anchor at the bow, by tap or typed in; auto swing radius; alarm with sound when the anchor drags, also with the screen off",
+      "Chart buttons fade after 10 s without a touch, so more of the chart is visible; one touch brings them back",
+      "Landscape: the replay bar sits along the bottom edge",
+      "Latitude / longitude boxes: tap and type to replace the value; no full-screen keyboard in landscape",
+      "Licence: a wrong GPS date or a log with a future date no longer shortens the trial"
     ],
     "zh": [
-      "航线长度、DTG、ETA 与 ECDIS 一致：恒向线按墨卡托航法，大圆按 1′ = 1 海里球面计算",
-      "潮汐：模型港口改用 FES2022b（371 个，新增 13 个）；新增 Shatt al Arab 外沙洲和沙迦；乌姆盖斯尔更准；潮高基准检查（✓ 与海图基准相同，⚠ 不同）",
-      "同一 NMEA 总线上多台设备：备用设备的无定位语句或错误 VTG 不再干扰位置、航速、航向；推算船位恢复 GPS 更可靠",
-      "Android 15 / 16：屏幕边距和返回手势适配"
+      "锚位监视（Premium / 试用）：航速 ≤ 1 节时出现锚按钮；锚位取船头、点击海图或手动输入；自动旋回半径；走锚时声音报警，关屏也响",
+      "海图按钮 10 秒无操作后自动变淡，海图看得更多；一触即恢复",
+      "横屏：回放条移到底边",
+      "经纬度输入框：点一下直接输入即覆盖旧值；横屏不再弹出全屏输入法",
+      "授权：GPS 日期错误或日志里的未来日期不再缩短试用期"
     ]
   }
 }
