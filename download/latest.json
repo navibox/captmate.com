@@ -1,22 +1,18 @@
 {
-  "version": "2.4.1",
-  "code": 455,
+  "version": "2.4.3",
+  "code": 457,
   "size": "6 MB",
-  "file": "CaptMate-2.4.1.apk",
+  "file": "CaptMate-2.4.3.apk",
   "notes": {
     "en": [
-      "Updates: when a new version is downloaded, an Install button opens the Downloads list with it on top; the update dot is red",
-      "About: Get Premium and Sign in buttons; Unlock lists every paid function in two columns",
-      "Anchor watch: after CaptMate was closed or ended by the phone, a restored watch keeps running in the background (alarm with the screen off)",
-      "Stability: a decimal comma in the latitude / longitude boxes no longer closes the app; update windows never appear twice",
-      "Long windows fit the screen with a three-button navigation bar on Android 15 / 16"
+      "CaptMate is now live on Google Play",
+      "Free 14-day trial replaces the earlier beta wording (existing codes keep their original expiry)",
+      "About › Licence shows where Premium was bought"
     ],
     "zh": [
-      "更新：新版本下载完成后，点「安装」打开下载列表，新 APK 在最上面；更新提示红点",
-      "关于：新增「购买 Premium」和「登录」按钮；解锁窗口两列列出全部付费功能",
-      "锚位监视：CaptMate 被关闭或被系统结束后再打开，恢复的锚位监视继续在后台运行（关屏也报警）",
-      "稳定性：经纬度框输入逗号不再闪退；更新窗口不会重复弹出",
-      "Android 15 / 16 三键导航下，长窗口完整显示在屏幕内"
+      "CaptMate 现已正式上架 Google Play",
+      "免费体验 14 天替代原内测文案（已领取的旧码有效期不变）",
+      "关于 › 许可 新增显示 Premium 购买渠道"
     ]
   }
 }
