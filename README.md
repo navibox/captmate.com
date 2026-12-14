@@ -15,6 +15,8 @@ The site is served by Cloudflare (Worker `captmate-site` with the files as stati
 To release a new APK: add `download/CaptMate-<version>.apk`, put its name in `download/latest.txt`,
 update `download/latest.json` (version, code = build number, size, file, notes en/zh — the app's update check reads it),
 update the version text in `index.html`, and keep a copy as `download/CaptMate-beta.apk` (GitHub Pages fallback).
+The download card in `index.html` offers both Google Play (`https://play.google.com/store/apps/details?id=com.captmate.app`)
+and the website APK; the Play version updates through Google Play and does not read `download/latest.json`.
 
 ## Chart catalogue
 `charts/catalog.json` lists the app's online chart sources (the app reads it at most once a day). An entry replaces the

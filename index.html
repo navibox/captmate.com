@@ -305,6 +305,8 @@
   .bcode .code { font: 800 26px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.5px; color: var(--ink); background: rgba(224,180,58,.08);
                  border: 1px dashed var(--gold); border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; user-select: all; }
   .bcode .hint { color: var(--muted); font-size: 14px; margin-top: 10px; line-height: 1.5; }
+  .dlopts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .bcard p.dlnote { font-size: 13.5px; color: var(--dim); margin: 14px 0 0; }
   .bsteps { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.75; font-size: 15px; }
   @media (max-width: 900px) { .beta { grid-template-columns: 1fr; } }
   @media (max-width: 420px) { .bform { flex-direction: column; } }
@@ -577,9 +579,14 @@
     <div class="beta">
       <div class="bcard rv">
         <h3><span class="bnum">1</span><span lang="en">Download the app</span><span lang="zh">下载应用</span></h3>
-        <p lang="en">For Android phones and tablets. Opens straight away: chart, AIS, heading, speed, DOCK view, route monitor (ETA, required speed), voice readout and the offline world chart are free. If Android asks, allow installing apps from your browser.</p>
-        <p lang="zh">适用于 Android 手机和平板，安装后直接可用：海图、AIS、航向航速、DOCK 靠泊视图、航线监控（ETA、所需航速）、语音播报和离线世界海图都免费。如果系统提示，请允许浏览器安装应用。</p>
-        <a class="btn primary" href="download/CaptMate-beta.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span lang="en">Download APK</span><span lang="zh">下载 APK</span></a>
+        <p lang="en">For Android phones and tablets. Opens straight away: chart, AIS, heading, speed, DOCK view, route monitor (ETA, required speed), voice readout and the offline world chart are free. Get it from Google Play, or download the APK directly from this website.</p>
+        <p lang="zh">适用于 Android 手机和平板，安装后直接可用：海图、AIS、航向航速、DOCK 靠泊视图、航线监控（ETA、所需航速）、语音播报和离线世界海图都免费。可以从 Google Play 安装，也可以直接从本网站下载 APK。</p>
+        <div class="dlopts">
+          <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.captmate.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.6 2.3a1.4 1.4 0 0 0-.6 1.2v17a1.4 1.4 0 0 0 .6 1.2l9.6-9.7Z"/><path d="m15.6 13.4 2.8 2.8-11.9 6.6 9.1-9.4Z" opacity=".85"/><path d="m15.6 10.6-9.1-9.4 11.9 6.6Z" opacity=".85"/><path d="m19.7 8.9 2.2 1.2a1.6 1.6 0 0 1 0 2.8l-2.2 1.2-3-3Z" opacity=".7"/></svg><span lang="en">Get it on Google Play</span><span lang="zh">从 Google Play 安装</span></a>
+          <a class="btn ghost" href="download/CaptMate-beta.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span lang="en">Download APK</span><span lang="zh">下载 APK</span></a>
+        </div>
+        <p class="dlnote" lang="en"><b>Google Play</b>: installs and updates automatically. <b>APK</b>: for phones without Google Play (e.g. many phones sold in China); the app tells you when a new version is out. If Android asks, allow installing apps from your browser.</p>
+        <p class="dlnote" lang="zh"><b>Google Play</b>：自动安装和更新。<b>APK</b>：适合没有 Google Play 的手机（如国内多数手机），有新版本时应用内会提示。如果系统提示，请允许浏览器安装应用。</p>
         <div class="meta"><span lang="en">Version 2.4.3 · Android 7 or later · 6 MB</span><span lang="zh">版本 2.4.3 · Android 7 及以上 · 6 MB</span></div>
       </div>
       <div class="bcard rv" style="--d:.08s">
