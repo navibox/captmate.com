@@ -1,18 +1,18 @@
 {
-  "version": "2.4.3",
-  "code": 457,
+  "version": "2.4.8",
+  "code": 462,
   "size": "6 MB",
-  "file": "CaptMate-2.4.3.apk",
+  "file": "CaptMate-2.4.8.apk",
   "notes": {
     "en": [
-      "CaptMate is now live on Google Play",
-      "Free 14-day trial replaces the earlier beta wording (existing codes keep their original expiry)",
-      "About › Licence shows where Premium was bought"
+      "Internal GPS: use the phone's or tablet's own GPS as a backup position source (Data sources › Add); with Keep running in background on it also works in the background",
+      "ROT shown with red / green turn arrows; NAVI vectors with one-minute marks; own ship at small scale as an orange arrow",
+      "Data sources: Replay has its own row; Android TV: no crash when there is no file picker"
     ],
     "zh": [
-      "CaptMate 现已正式上架 Google Play",
-      "免费体验 14 天替代原内测文案（已领取的旧码有效期不变）",
-      "关于 › 许可 新增显示 Premium 购买渠道"
+      "手机内置 GPS：用手机或平板自带的 GPS 作为备用船位来源（数据源 › 添加）；打开「后台运行」后在后台也能工作",
+      "ROT 用红 / 绿转向箭头显示；NAVI 矢量带每分钟刻度；小比例尺本船显示为橙色箭头",
+      "数据源：回放单独一行；Android TV：没有文件选择器时不再闪退"
     ]
   }
 }
