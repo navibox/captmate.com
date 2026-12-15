@@ -1,18 +1,20 @@
 {
-  "version": "2.4.9",
-  "code": 463,
+  "version": "2.4.15",
+  "code": 469,
   "size": "6 MB",
-  "file": "CaptMate-2.4.9.apk",
+  "file": "CaptMate-2.4.15.apk",
   "notes": {
     "en": [
-      "Own ship at small scale: an orange ship silhouette with a white edge; Day theme heading line in black",
-      "ROT cell: dots under the figure light up by the rate of turn (red to port, green to starboard)",
-      "Replay at 2x–15x: ROT and SOG / COG worked out by the app show the real values instead of being multiplied by the replay speed"
+      "Chart display has two tabs, Depths and Display: display category Base / Standard / All / Custom, boundaries, names, light descriptions, text size, full-length light sectors, shallow water pattern, overscale lines on / off; the category is shown at the bottom of the chart",
+      "Your imported vector chart folders are drawn in one piece like S-57 charts: faster, no seams, long press works; vector charts no longer bend when zoomed out to a continent",
+      "Online map tiles and offline downloads are kept in the app's own storage, so cleaner apps no longer delete them; Clear online map cache shows the size",
+      "Network connection settings explain each option"
     ],
     "zh": [
-      "小比例尺本船改为带白边的橙色船形剪影；日间主题船首向线改为黑色",
-      "ROT 格：数字下方的圆点按转向速率点亮（左转红色、右转绿色）",
-      "2–15 倍速回放：App 计算的 ROT 和 SOG / COG 显示真实数值，不再随回放倍速放大"
+      "海图显示分 水深 / 显示 两页：显示类别 基础 / 标准 / 全部 / 自定义、区域边界、名称、灯质说明、字号、灯光扇区全长、浅水区网纹、超比例尺竖线开关；海图最下方显示当前类别",
+      "导入的矢量海图文件夹像 S-57 海图一样整体绘制：更快、无接缝、可长按；缩小到大洲范围时矢量海图不再变形",
+      "在线地图瓦片和离线下载改存在 App 自己的存储里，不再被清理软件删除；清除在线地图缓存显示占用大小",
+      "网络连接设置说明每个选项"
     ]
   }
 }
