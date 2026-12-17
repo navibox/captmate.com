@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /download/test/
+Disallow: /partner
 Allow: /
 
 Sitemap: https://captmate.com/sitemap.xml
