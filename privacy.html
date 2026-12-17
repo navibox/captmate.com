@@ -21,7 +21,7 @@
 <main>
   <a href="/">← CaptMate</a>
   <h1>Privacy policy</h1>
-  <div class="muted">CaptMate (Android app, package com.captmate.app) and captmate.com · last updated 13 December 2026</div>
+  <div class="muted">CaptMate (Android app, package com.captmate.app) and captmate.com · last updated 17 December 2026</div>
   <div class="lang"><a href="#en">English</a><a href="#zh">中文</a></div>
 
   <section class="card" id="en">
@@ -36,6 +36,7 @@
 
     <h2>Data sent to us</h2>
     <ul>
+      <li><b>Automatic trial</b>: at the first start the app sends an anonymous device ID (a one-way hash, not your phone number or IMEI), the app version and, after a first start without internet, the time of that start to api.captmate.com to open a free 14-day trial for this device. No e-mail address is asked for; the device ID is used only to give each device one trial and to check its licence.</li>
       <li><b>Activation</b>: to check a code, the app sends an anonymous device ID (a one-way hash, not your phone number or IMEI), the code and the app version to api.captmate.com.</li>
       <li><b>Trial / activation code by e-mail</b>: if you ask for a code, we store your e-mail address with the code and send the code to it. We use the address only for the code and for messages about your licence.</li>
       <li><b>CaptMate account and Premium</b>: if you create an account, we store your e-mail address, sign-in sessions (only a one-way hash of the session key), your purchase records (order number, product, payment status, dates, Google Play purchase token for Google Play purchases, or amount, currency and any coupon code used for website purchases), your Premium status and the anonymous device IDs of up to 3 devices that use Premium. Sign-in codes are sent to your e-mail and stored only as a one-way hash for 10 minutes. If you visit captmate.com via a link with a coupon code, the code is saved in your browser for up to 90 days solely to apply the discount at checkout.</li>
@@ -53,7 +54,8 @@
     <ul>
       <li>Internet / network state / Wi-Fi state: data sources on the ship network (including UDP multicast), charts, weather, tides, connectivity routing, and (website APK) updates.</li>
       <li>Bluetooth (connect): only to read a Bluetooth GPS / AIS receiver you choose.</li>
-      <li>Foreground service (connected device), wake lock and notifications: only when you enable "Run in background", to keep receiving data from the ship's NMEA Wi-Fi / Bluetooth receiver with the screen off and display a persistent status notification with a Stop button.</li>
+      <li>Location (precise and approximate): only when you add <i>Internal GPS</i> as a data source, to use the phone's own GPS for position, speed and course. The position is used on the phone only and is never sent to us. The app does not ask for background location permission.</li>
+      <li>Foreground service (connected device and location), wake lock and notifications: only when you enable "Run in background", to keep receiving data from the ship's NMEA Wi-Fi / Bluetooth receiver and, if you use Internal GPS, the phone's GPS with the screen off, and display a persistent status notification with a Stop button.</li>
       <li>Files you pick (charts, routes, logs) are read only when you choose them.</li>
     </ul>
 
@@ -82,6 +84,7 @@
 
     <h2>发送给我们的数据</h2>
     <ul>
+      <li><b>自动体验</b>：首次启动时，App 向 api.captmate.com 发送匿名设备 ID（单向哈希值，不是手机号或 IMEI）、App 版本，以及（首次启动时没有网络的情况下）那次启动的时间，为本设备开通 14 天免费体验。不需要邮箱；设备 ID 只用于每台设备一次体验和检查许可。</li>
       <li><b>激活</b>：检查激活码时，App 向 api.captmate.com 发送匿名设备 ID（单向哈希值，不是手机号或 IMEI）、激活码和 App 版本。</li>
       <li><b>通过邮件获取激活码</b>：如果你申请激活码，我们会保存你的邮箱和激活码，并把激活码发到该邮箱。邮箱只用于激活码和与你的许可有关的通知。</li>
       <li><b>CaptMate 账号与 Premium</b>：如果你创建账号，我们会保存你的邮箱、登录会话（只保存会话密钥的单向哈希值）、购买记录（订单号、商品、付款状态、日期，Google Play 购买还包括购买凭证 token；网站购买还包括金额、币种及使用的优惠券）、Premium 状态，以及使用 Premium 的最多 3 台设备的匿名设备 ID。登录验证码发到你的邮箱，服务器只保存其单向哈希值 10 分钟。如果你通过带有优惠券的链接访问 captmate.com，优惠券代码仅保存在你的浏览器中（最长 90 天），用于在结账时自动应用折扣。</li>
@@ -99,7 +102,8 @@
     <ul>
       <li>网络 / 网络状态 / Wi-Fi 状态：船舶网络上的数据源（含 UDP 广播）、海图、天气、潮汐、网络路由，以及（官网版）检查更新。</li>
       <li>蓝牙（连接）：只用于读取你选择的蓝牙 GPS / AIS 接收器。</li>
-      <li>前台服务（已连接设备）、唤醒锁与通知：仅在你打开“后台运行”时使用，用于在锁屏或切到后台时持续接收船舶 NMEA Wi-Fi / 蓝牙数据，并在通知栏显示带停止按钮的常驻状态通知。</li>
+      <li>位置（精确和大致）：只在你把“内置 GPS”添加为数据源时使用，用手机自带的 GPS 获取位置、航速和航向。位置只在手机上使用，不会发送给我们。App 不申请后台位置权限。</li>
+      <li>前台服务（已连接设备和位置）、唤醒锁与通知：仅在你打开“后台运行”时使用，用于在锁屏或切到后台时持续接收船舶 NMEA Wi-Fi / 蓝牙数据以及（使用内置 GPS 时）手机 GPS 数据，并在通知栏显示带停止按钮的常驻状态通知。</li>
       <li>你选择的文件（海图、航线、日志）只在你选择时读取。</li>
     </ul>
 

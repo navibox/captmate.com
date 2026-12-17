@@ -1,20 +1,24 @@
 {
-  "version": "2.4.15",
-  "code": 469,
+  "version": "2.4.18",
+  "code": 472,
   "size": "6 MB",
-  "file": "CaptMate-2.4.15.apk",
+  "file": "CaptMate-2.4.18.apk",
   "notes": {
     "en": [
-      "Chart display has two tabs, Depths and Display: display category Base / Standard / All / Custom, boundaries, names, light descriptions, text size, full-length light sectors, shallow water pattern, overscale lines on / off; the category is shown at the bottom of the chart",
-      "Your imported vector chart folders are drawn in one piece like S-57 charts: faster, no seams, long press works; vector charts no longer bend when zoomed out to a continent",
-      "Online map tiles and offline downloads are kept in the app's own storage, so cleaner apps no longer delete them; Clear online map cache shows the size",
-      "Network connection settings explain each option"
+      "Free 14-day Premium trial starts by itself at the first start: no e-mail, no code; PRO marks show which functions are Premium",
+      "User charts: import ECDIS user charts (JRC CSV, ECDIS XML, Transas .aiz), KML / KMZ, GPX or GeoJSON and show them over every chart",
+      "Two GPS receivers on one connection: choose a main GPS; the other one takes over if it stops",
+      "GPS alarm: dead reckoning shows which speed it uses and lets you type one; DR ends by itself when the GPS is steady again",
+      "Heading offset now up to ±180° for GNSS compasses mounted athwartships",
+      "Firmer ENC depth figures; DOCK bow / stern labels stay on screen and hide when zoomed out"
     ],
     "zh": [
-      "海图显示分 水深 / 显示 两页：显示类别 基础 / 标准 / 全部 / 自定义、区域边界、名称、灯质说明、字号、灯光扇区全长、浅水区网纹、超比例尺竖线开关；海图最下方显示当前类别",
-      "导入的矢量海图文件夹像 S-57 海图一样整体绘制：更快、无接缝、可长按；缩小到大洲范围时矢量海图不再变形",
-      "在线地图瓦片和离线下载改存在 App 自己的存储里，不再被清理软件删除；清除在线地图缓存显示占用大小",
-      "网络连接设置说明每个选项"
+      "首次启动自动开始 14 天免费 Premium 体验：无需邮箱和激活码；PRO 标记显示哪些是 Premium 功能",
+      "用户图：导入 ECDIS 用户图（JRC CSV、ECDIS XML、Transas .aiz）、KML / KMZ、GPX 或 GeoJSON，叠加显示在所有海图上",
+      "同一连接上有两台 GPS：可选主 GPS，主 GPS 中断时自动改用另一台",
+      "GPS 报警：推算船位显示所用航速并可手动输入；GPS 恢复稳定后自动结束推算",
+      "艏向修正扩大到 ±180°，适用于横向安装天线的 GNSS 罗经",
+      "电子海图水深数字更清晰；DOCK 船首 / 船尾标注不再被屏幕边缘截断，缩小时自动隐藏"
     ]
   }
 }
