@@ -30,3 +30,5 @@ MBTiles downloaded straight from the provider). Add only sources whose licence a
 **Live since 2026-11-25** (with app 2.1.44): `shop.js` uses the production API `https://api.captmate.com` (Creem live,
 real payments); Premium and My account are in the homepage menu. Pointing `API` at `https://api-staging.captmate.com`
 gives a test copy (Creem test mode, orange TEST banner).
+`partner.html` (/partner?c=CODE&k=KEY, noindex, not linked anywhere): a partner captain's private read-only stats for their
+own coupon code (counts + orders without customer data; design PartnerStats). Links are made with `POST /api/admin/partner`.

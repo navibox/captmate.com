@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>CaptMate · Partner stats</title>
+<meta name="theme-color" content="#08111d">
+<link rel="icon" href="/icon.png">
+<script>(function(){var l=null;try{l=localStorage.getItem('captmate-lang')}catch(e){}if(l!=='en'&&l!=='zh')l=/^zh/i.test(navigator.language||'')?'zh':'en';document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l==='zh'?'zh-CN':'en'})();</script>
+<link rel="stylesheet" href="/shop.css">
+<script src="/shop.js"></script>
+<style>
+/* design PartnerStats (owner 2026-12-17): private read-only stats for one partner coupon code */
+.pt { max-width: 520px; margin: 0 auto; padding: 28px 16px 24px; }
+.pt-top { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+.pt-top h1 { margin: 0; font-size: 22px; }
+.chip { margin-left: auto; font-weight: 700; font-size: 13px; letter-spacing: .04em; color: #1a1405; background: var(--gold2); border-radius: 7px; padding: 3px 10px; }
+.pt .card { padding: 14px 16px; border-radius: 14px; margin: 0 0 12px; }
+.lk { display: flex; align-items: center; gap: 10px; }
+.lk code { flex: 1; min-width: 0; font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--gold2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp { all: unset; cursor: pointer; flex: none; border: 1px solid rgba(243,207,106,.5); color: var(--gold2); border-radius: 9px; padding: 5px 12px; font-size: 13.5px; font-weight: 700; }
+.cp:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.pr { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+.pr s { color: var(--dim); } .pr b { color: var(--ink); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 12px; }
+.ti { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.ti .n { font-size: 28px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.ti .l { font-size: 13px; color: var(--muted); }
+.ti.ok { border-color: rgba(34,197,94,.45); } .ti.ok .n { color: #4ade80; }
+.sh { font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 0 4px; }
+.r { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; white-space: nowrap; }
+.r:first-child { border-top: 0; }
+.r .d { color: var(--muted); font-variant-numeric: tabular-nums; }
+.r .id { color: var(--dim); font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.r .am { flex: 1; font-variant-numeric: tabular-nums; }
+.st { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px; }
+.st.g { background: rgba(34,197,94,.16); color: #4ade80; }
+.st.y { background: rgba(224,180,58,.16); color: var(--gold2); }
+.st.x { background: rgba(255,255,255,.08); color: var(--muted); }
+.empty { text-align: center; color: var(--muted); font-size: 14px; }
+.ft { text-align: center; color: var(--dim); font-size: 12.5px; margin: 6px 0 0; }
+.bad { text-align: center; padding: 28px 16px; font-size: 15px; }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt=""><span>Capt<b>Mate</b></span></a>
+  <div class="lang" style="margin-left: auto"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button></div>
+</div></header>
+
+<main class="pt">
+  <div class="pt-top"><h1><span lang="en">Partner stats</span><span lang="zh">推广统计</span></h1><span class="chip" id="code" hidden></span></div>
+  <p class="muted" id="loading"><span lang="en">Loading…</span><span lang="zh">加载中…</span></p>
+
+  <section class="card bad" id="bad" hidden><span lang="en">This link is not valid or has been turned off. Please contact the developer.</span><span lang="zh">链接无效或已停用，请联系开发者。</span></section>
+  <section class="card bad" id="fail" hidden></section>
+
+  <div id="stats" hidden>
+    <section class="card">
+      <div class="lk"><code id="link"></code><button type="button" class="cp" id="copy"><span lang="en">Copy</span><span lang="zh">复制</span></button></div>
+      <p class="pr" id="price" hidden></p>
+    </section>
+    <div class="tiles">
+      <div class="ti"><div class="n" id="n-paid">0</div><div class="l"><span lang="en">Paid</span><span lang="zh">已付款</span></div></div>
+      <div class="ti ok"><div class="n" id="n-settle">0</div><div class="l"><span lang="en">Settleable</span><span lang="zh">可结算</span></div></div>
+      <div class="ti"><div class="n" id="n-window">0</div><div class="l"><span lang="en">In refund window</span><span lang="zh">退款期内</span></div></div>
+      <div class="ti"><div class="n" id="n-ref">0</div><div class="l"><span lang="en">Refunded</span><span lang="zh">已退款</span></div></div>
+    </div>
+    <section class="card">
+      <p class="sh"><span lang="en">Orders</span><span lang="zh">订单</span></p>
+      <div id="rows"></div>
+      <p class="empty" id="none" hidden><span lang="en">No orders yet</span><span lang="zh">还没有订单</span></p>
+    </section>
+    <p class="ft"><span lang="en">Updated each time you open this page · Questions: </span><span lang="zh">数据每次打开时更新 · 有问题请联系 </span><a href="mailto:hello@captmate.com">hello@captmate.com</a></p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var data = null, copied = false;
+  function day(iso) {
+    var d = new Date(iso), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    var md = p(d.getMonth() + 1) + "-" + p(d.getDate());
+    return d.getFullYear() === new Date().getFullYear() ? md : d.getFullYear() + "-" + md;
+  }
+  function off(c) { return c.off % 1 ? CM.money(c.off, c.currency) : CM.money(c.off, c.currency).replace(/\.00$/, ""); }
+  function status(o) {
+    if (o.status === "settleable") return ["g", CM.t("Settleable", "可结算")];
+    if (o.status === "in_window") return ["y", CM.t(o.days_left + (o.days_left === 1 ? " day" : " days") + " to go", "退款期 · 剩 " + o.days_left + " 天")];
+    return ["x", CM.t("Refunded", "已退款")];
+  }
+  function render() {
+    if (!data) return;
+    var c = data.coupon;
+    if (c) {
+      $("price").hidden = false;
+      $("price").innerHTML = "";
+      $("price").append(CM.t("Coupon price ", "优惠价 "));
+      var s = document.createElement("s"); s.textContent = CM.money(c.price, c.currency); $("price").append(s, " → ");
+      var b = document.createElement("b"); b.textContent = CM.money(c.final_price, c.currency); $("price").append(b);
+      $("price").append(CM.t(" (" + off(c) + " off)", "（减 " + off(c) + "）"));
+    }
+    $("copy").firstChild.textContent = copied ? "Copied ✓" : "Copy";
+    $("copy").lastChild.textContent = copied ? "已复制 ✓" : "复制";
+    var rows = $("rows"); rows.innerHTML = "";
+    data.orders.forEach(function (o) {
+      var r = document.createElement("div"); r.className = "r";
+      var st = status(o);
+      [["d", day(o.date)], ["id", "#" + o.ref], ["am", o.amount == null ? "" : CM.money(o.amount, o.currency)], ["st " + st[0], st[1]]].forEach(function (x) {
+        var sp = document.createElement("span"); sp.className = x[0]; sp.textContent = x[1]; r.appendChild(sp);
+      });
+      rows.appendChild(r);
+    });
+    $("none").hidden = data.orders.length > 0;
+  }
+  async function load() {
+    var q = new URLSearchParams(location.search), c = q.get("c") || "", k = q.get("k") || "";
+    if (!c || !k) { $("loading").hidden = true; $("bad").hidden = false; return; }
+    var r = await CM.api("/api/partner?c=" + encodeURIComponent(c) + "&k=" + encodeURIComponent(k));
+    $("loading").hidden = true;
+    if (!r.ok) {
+      if (r.j && r.j.error === "invalid_link") { $("bad").hidden = false; return; }
+      $("fail").hidden = false; $("fail").textContent = CM.err(r.j && r.j.error || "network"); return;
+    }
+    data = r.j;
+    $("code").textContent = data.code; $("code").hidden = false;
+    $("link").textContent = "captmate.com/?coupon=" + data.code.toLowerCase();
+    $("n-paid").textContent = data.counts.paid;
+    $("n-settle").textContent = data.counts.settleable;
+    $("n-window").textContent = data.counts.in_window;
+    $("n-ref").textContent = data.counts.refunded;
+    $("stats").hidden = false;
+    render();
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    $("copy").addEventListener("click", function () {
+      var txt = "https://" + $("link").textContent;
+      var done = function () { copied = true; render(); setTimeout(function () { copied = false; render(); }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () {});
+    });
+    document.addEventListener("cm-lang", function () { render(); if ($("fail").hidden === false) load(); });
+    load();
+  });
+})();
+</script>
+</body>
+</html>
