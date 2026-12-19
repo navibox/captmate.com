@@ -1,24 +1,16 @@
 {
-  "version": "2.4.18",
-  "code": 472,
+  "version": "2.4.22",
+  "code": 476,
   "size": "6 MB",
-  "file": "CaptMate-2.4.18.apk",
+  "file": "CaptMate-2.4.22.apk",
   "notes": {
     "en": [
-      "Free 14-day Premium trial starts by itself at the first start: no e-mail, no code; PRO marks show which functions are Premium",
-      "User charts: import ECDIS user charts (JRC CSV, ECDIS XML, Transas .aiz), KML / KMZ, GPX or GeoJSON and show them over every chart",
-      "Two GPS receivers on one connection: choose a main GPS; the other one takes over if it stops",
-      "GPS alarm: dead reckoning shows which speed it uses and lets you type one; DR ends by itself when the GPS is steady again",
-      "Heading offset now up to ±180° for GNSS compasses mounted athwartships",
-      "Firmer ENC depth figures; DOCK bow / stern labels stay on screen and hide when zoomed out"
+      "Fixed missing ship names with some AIS transponders: sentences starting with # are now read too, so names are complete and positions update more often",
+      "Stability improvements"
     ],
     "zh": [
-      "首次启动自动开始 14 天免费 Premium 体验：无需邮箱和激活码；PRO 标记显示哪些是 Premium 功能",
-      "用户图：导入 ECDIS 用户图（JRC CSV、ECDIS XML、Transas .aiz）、KML / KMZ、GPX 或 GeoJSON，叠加显示在所有海图上",
-      "同一连接上有两台 GPS：可选主 GPS，主 GPS 中断时自动改用另一台",
-      "GPS 报警：推算船位显示所用航速并可手动输入；GPS 恢复稳定后自动结束推算",
-      "艏向修正扩大到 ±180°，适用于横向安装天线的 GNSS 罗经",
-      "电子海图水深数字更清晰；DOCK 船首 / 船尾标注不再被屏幕边缘截断，缩小时自动隐藏"
+      "修复部分 AIS 设备的船名缺失：以 # 开头的 AIS 语句现在也能正常读取，船名完整，船位更新更及时",
+      "稳定性改进"
     ]
   }
 }
