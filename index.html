@@ -343,6 +343,35 @@
   .bcard p.dlnote { font-size: 13.5px; color: var(--dim); margin: 14px 0 0; }
   .bsteps { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.75; font-size: 15px; }
   @media (max-width: 900px) { .beta { grid-template-columns: 1fr; } }
+  /* install guide by phone brand (design InstallGuide, owner 2026-12-21) */
+  .dlhelp { all: unset; cursor: pointer; display: inline-block; margin-top: 12px; color: var(--gold2); font-size: 14px; font-weight: 600; }
+  .dlhelp:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; border-radius: 4px; }
+  .modal.igm { place-items: end center; padding: 0; }
+  .igm .sheet { max-width: 440px; text-align: left; border-radius: 22px 22px 0 0; padding: 22px 18px 18px; max-height: 100%; overflow-y: auto; }
+  @media (min-width: 600px) { .modal.igm { place-items: center; padding: 20px; } .igm .sheet { border-radius: 22px; } }
+  .igm h3 { font-size: 18px; padding-right: 30px; }
+  .igm .sheet p.igs { margin: 0 0 12px; font-size: 13.5px; }
+  .igtabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px 14px; padding: 2px 18px; }
+  .igtabs button { all: unset; cursor: pointer; flex: none; font-size: 13px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+  .igtabs button[aria-selected="true"] { background: rgba(224,180,58,.16); border-color: var(--gold); color: var(--gold2); font-weight: 600; }
+  .igtabs button:focus-visible { outline: 2px solid var(--gold2); }
+  .igsteps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .igsteps li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 11px; font-size: 14.5px; line-height: 1.45; }
+  .igsteps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: #1a1405;
+                        font: 800 12px/22px system-ui, sans-serif; text-align: center; }
+  .igsteps small { display: block; color: var(--muted); font-size: 12.5px; }
+  .igtg { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; background: #f2f3f5; color: #222; border-radius: 10px; padding: 8px 11px; font-size: 13px; }
+  .igtg i { font-style: normal; color: #b8860b; font-weight: 700; font-size: 12px; margin-left: auto; }
+  .igtg u { width: 32px; height: 18px; border-radius: 9px; background: #c9ccd2; position: relative; flex: none; }
+  .igtg u::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .ignote { color: var(--dim); font-size: 12.5px; margin: 2px 0 0; }
+  .igrow { display: flex; gap: 10px; }
+  .igrow .btn { flex: 1; width: auto; padding: 12px 10px; }
+  .igm .sheet.igno { text-align: center; }
+  .igic { width: 46px; height: 46px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; background: rgba(239,68,68,.14); color: var(--red); }
+  .igic svg { width: 24px; height: 24px; }
+  .igno h3 { padding: 0; }
+  .iglink { background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--muted); text-align: left; user-select: all; }
   @media (max-width: 420px) { .bform { flex-direction: column; } }
 </style>
 </head>
@@ -617,8 +646,9 @@
         <p lang="zh">适用于 Android 手机和平板，安装后直接可用：海图与海图导入、AIS 与 CPA 报警、航向航速、DOCK 靠泊视图、航线监控（ETA、所需航速）、GPS 干扰报警和离线世界海图都免费。可以从 Google Play 安装，也可以直接从本网站下载 APK。</p>
         <div class="dlopts">
           <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.captmate.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.6 2.3a1.4 1.4 0 0 0-.6 1.2v17a1.4 1.4 0 0 0 .6 1.2l9.6-9.7Z"/><path d="m15.6 13.4 2.8 2.8-11.9 6.6 9.1-9.4Z" opacity=".85"/><path d="m15.6 10.6-9.1-9.4 11.9 6.6Z" opacity=".85"/><path d="m19.7 8.9 2.2 1.2a1.6 1.6 0 0 1 0 2.8l-2.2 1.2-3-3Z" opacity=".7"/></svg><span lang="en">Get it on Google Play</span><span lang="zh">从 Google Play 安装</span></a>
-          <a class="btn ghost" href="download/CaptMate-beta.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span lang="en">Download APK</span><span lang="zh">下载 APK</span></a>
+          <a class="btn ghost" href="download/CaptMate-beta.apk" data-ig-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span lang="en">Download APK</span><span lang="zh">下载 APK</span></a>
         </div>
+        <button class="dlhelp" type="button" data-ig-help><span lang="en">Can't install?</span><span lang="zh">安装不了？</span></button>
         <p class="dlnote" lang="en"><b>Google Play</b>: installs and updates automatically. <b>APK</b>: for phones without Google Play (e.g. many phones sold in China); the app tells you when a new version is out. If Android asks, allow installing apps from your browser.</p>
         <p class="dlnote" lang="zh"><b>Google Play</b>：自动安装和更新。<b>APK</b>：适合没有 Google Play 的手机（如国内多数手机），有新版本时应用内会提示。如果系统提示，请允许浏览器安装应用。</p>
         <div class="meta"><span lang="en">Version 2.4.22 · Android 7 or later · 6 MB</span><span lang="zh">版本 2.4.22 · Android 7 及以上 · 6 MB</span></div>
@@ -697,6 +727,34 @@
     <p><span lang="en">Scan with your phone camera or WhatsApp</span><span lang="zh">用手机相机或 WhatsApp 扫码</span></p>
     <div class="qr"><img src="media/qr-whatsapp.svg" alt="WhatsApp QR code" width="240" height="240"><span class="qlogo wal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.37l-.36-.22-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></svg></span></div>
     <a class="btn primary" href="https://wa.me/qr/XNM7A2RODX25K1" target="_blank" rel="noopener"><span lang="en">Open WhatsApp chat</span><span lang="zh">打开 WhatsApp 聊天</span></a>
+  </div>
+</div>
+
+<div class="modal igm" id="ig" role="dialog" aria-modal="true" aria-labelledby="ig-t" hidden>
+  <div class="sheet">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <h3 id="ig-t"></h3>
+    <p class="igs" id="ig-s"></p>
+    <div class="igtabs" role="tablist" id="ig-tabs"></div>
+    <ol class="igsteps" id="ig-steps"></ol>
+    <p class="ignote" id="ig-n"></p>
+    <div class="igrow">
+      <a class="btn ghost" href="download/CaptMate-beta.apk"><span lang="en">Download again</span><span lang="zh">重新下载</span></a>
+      <button class="btn primary" type="button" data-close><span lang="en">Got it</span><span lang="zh">知道了</span></button>
+    </div>
+  </div>
+</div>
+<div class="modal igm" id="ig-no" role="dialog" aria-modal="true" aria-labelledby="ig-no-t" hidden>
+  <div class="sheet igno">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <div class="igic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v9"/><path d="M12 19h.01"/></svg></div>
+    <h3 id="ig-no-t"><span lang="en">This phone cannot install CaptMate</span><span lang="zh">这台手机不能安装 CaptMate</span></h3>
+    <p><span lang="en">HarmonyOS NEXT and iPhone / iPad cannot run Android apps. You can download the file and pass it to an Android phone or tablet, or copy the link.</span><span lang="zh">鸿蒙 NEXT 和 iPhone / iPad 不能运行安卓应用。可以下载后发给安卓手机或平板安装，或复制链接。</span></p>
+    <div class="iglink">https://captmate.com/#beta</div>
+    <div class="igrow">
+      <button class="btn ghost" type="button" data-ig-copy><span lang="en">Copy link</span><span lang="zh">复制链接</span></button>
+      <a class="btn primary" href="download/CaptMate-beta.apk" data-ig-anyway><span lang="en">Download anyway</span><span lang="zh">仍然下载</span></a>
+    </div>
   </div>
 </div>
 
@@ -846,6 +904,82 @@
       }
     });
   });
+  /* install guide by phone brand (design InstallGuide): Android phones download at once and see the steps for their brand;
+     HarmonyOS NEXT / iPhone / iPad first see that this phone cannot install it, and may still download. */
+  (function () {
+    var ua = navigator.userAgent;
+    function brand() {
+      if (/OpenHarmony|ArkWeb/i.test(ua)) return 'next';
+      if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+      if (/HONOR/i.test(ua)) return 'honor';
+      if (/HUAWEI|HarmonyOS|HMSCore/i.test(ua)) return 'huawei';
+      if (/Xiaomi|Redmi|MiuiBrowser|HyperOS|POCO|\b(2[0-4]\d{2}[0-9A-Z]{3,6}[CGIY]|M2\d{3}[0-9A-Z]{3,})\b/i.test(ua)) return 'xiaomi';
+      if (/OPPO|OnePlus|realme|HeyTap|\b(RMX\d{4}|CPH\d{4}|P[A-Z]{2}\d{3})\b/i.test(ua)) return 'oppo';
+      if (/vivo|\bV2\d{3}[A-Z]{0,2}\b/i.test(ua)) return 'vivo';
+      if (/\bSM-|Samsung/i.test(ua)) return 'samsung';
+      return '';
+    }
+    function t(en, zh) { return '<span lang="en">' + en + '</span><span lang="zh">' + zh + '</span>'; }
+    var apk = [t('Open the downloaded <b>CaptMate.apk</b>', '点下载完成的 <b>CaptMate.apk</b>')];
+    var pure = t('Huawei Pure mode blocks apps downloaded from websites.', '华为“纯净模式”会拦截官网下载的应用。');
+    var warn = t('Android shows a risk warning for every app from a website; this is normal.', '安装时系统会提示风险，这是对官网应用的统一提示。');
+    var G = {
+      huawei: { n: t('Huawei', '华为'), s: pure, st: [
+        t('Open <b>Settings</b>', '打开 <b>设置</b>') + '<small>' + t('System &amp; updates › Pure mode', '系统和更新 › 纯净模式') + '</small>',
+        t('Turn off <b>Enhanced protection</b> (or exit Pure mode)', '关闭 <b>增强防护</b>（或退出纯净模式）') + '<div class="igtg"><span>' + t('Enhanced protection', '增强防护') + '</span><i>' + t('off', '关闭') + '</i><u></u></div>',
+        t('Open the downloaded <b>CaptMate.apk</b> › <b>Continue installing</b>', '回到下载，点 <b>CaptMate.apk</b> › <b>继续安装</b>')],
+        no: t('You can turn Pure mode back on after installing.', '装好后可以重新打开纯净模式。') },
+      honor: { n: t('Honor', '荣耀'), s: t('Honor Pure mode blocks apps downloaded from websites.', '荣耀“纯净模式”会拦截官网下载的应用。'), st: [
+        t('Open <b>Settings</b>', '打开 <b>设置</b>') + '<small>' + t('System &amp; updates › Pure mode', '系统和更新 › 纯净模式') + '</small>',
+        t('Turn off <b>Pure mode</b> / <b>Enhanced protection</b>', '关闭 <b>纯净模式</b> / <b>增强防护</b>'),
+        t('Open the downloaded <b>CaptMate.apk</b> › <b>Continue installing</b>', '回到下载，点 <b>CaptMate.apk</b> › <b>继续安装</b>')],
+        no: t('You can turn Pure mode back on after installing.', '装好后可以重新打开纯净模式。') },
+      xiaomi: { n: t('Xiaomi', '小米'), s: warn, st: apk.concat([
+        t('Tick <b>I am aware of the risk</b> and wait for the countdown', '勾选 <b>我已知晓风险</b>，等倒计时结束'),
+        t('Tap <b>Continue installing</b>', '点 <b>继续安装</b>')]),
+        no: t('Blocked straight away? Settings › Pure mode › turn off.', '如果直接被拦截：设置 › 纯净模式 › 关闭。') },
+      oppo: { n: 'OPPO', s: warn, st: apk.concat([
+        t('Tap <b>Continue installing</b> (it may ask for your account password)', '点 <b>继续安装</b>（可能需要输入账号密码）')]), no: '' },
+      vivo: { n: 'vivo', s: warn, st: apk.concat([
+        t('Tap <b>Continue installing</b> (it may ask you to wait or for your account password)', '点 <b>继续安装</b>（可能需要等几秒或输入账号密码）')]), no: '' },
+      samsung: { n: t('Samsung', '三星'), s: t('Samsung Auto Blocker blocks apps downloaded from websites.', '三星“自动拦截器”会拦截官网下载的应用。'), st: [
+        t('Open <b>Settings</b>', '打开 <b>设置</b>') + '<small>' + t('Security and privacy › Auto Blocker', '安全和隐私 › 自动拦截器') + '</small>',
+        t('Turn off <b>Auto Blocker</b>', '关闭 <b>自动拦截器</b>'),
+        t('Open the downloaded <b>CaptMate.apk</b> and allow installing from the browser', '点 <b>CaptMate.apk</b>，允许浏览器安装应用')],
+        no: t('You can turn Auto Blocker back on after installing.', '装好后可以重新打开自动拦截器。') }
+    };
+    var order = ['huawei', 'honor', 'xiaomi', 'oppo', 'vivo', 'samsung'];
+    var ig = document.getElementById('ig'), tabs = document.getElementById('ig-tabs'), downloading = false;
+    tabs.innerHTML = order.map(function (k) { return '<button type="button" role="tab" data-b="' + k + '">' + G[k].n + '</button>'; }).join('');
+    function pick(k) {
+      var g = G[k];
+      document.getElementById('ig-t').innerHTML = downloading ? t('Downloading · install tips for ', '正在下载 · ') + g.n + t('', '手机安装提示') : g.n + t(': install tips', '手机安装提示');
+      document.getElementById('ig-s').innerHTML = g.s;
+      document.getElementById('ig-steps').innerHTML = g.st.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+      document.getElementById('ig-n').innerHTML = g.no;
+      tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-b') === k ? 'true' : 'false'); });
+    }
+    tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.getAttribute('data-b')); });
+    var dl = document.querySelector('[data-ig-dl]');
+    if (dl) dl.addEventListener('click', function (e) {
+      var b = brand();
+      if (b === 'next' || b === 'ios') { e.preventDefault(); openModal(document.getElementById('ig-no')); return; }
+      if (!G[b]) return;
+      downloading = true; pick(b);
+      setTimeout(function () { openModal(ig); }, 300);
+    });
+    document.querySelector('[data-ig-anyway]').addEventListener('click', function () { closeModal(document.getElementById('ig-no')); });
+    document.querySelector('[data-ig-help]').addEventListener('click', function () {
+      var b = brand();
+      if (b === 'next' || b === 'ios') { openModal(document.getElementById('ig-no')); return; }
+      downloading = false; pick(G[b] ? b : 'huawei'); openModal(ig);
+    });
+    document.querySelector('[data-ig-copy]').addEventListener('click', function () {
+      var url = 'https://captmate.com/#beta', zh = root.getAttribute('data-lang') === 'zh';
+      var ok = function () { show(zh ? '链接已复制' : 'Link copied'); }, fail = function () { show(url); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, fail); else fail();
+    });
+  })();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c29ddc33374343a689bf55117fe92c3a"}'></script><!-- End Cloudflare Web Analytics -->

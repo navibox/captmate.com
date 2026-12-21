@@ -11,7 +11,12 @@ Edit and push to `main` to update the site.
 ## Hosting
 The site is served by Cloudflare (Worker `captmate-site` with the files as static assets), deployed by
 `.github/workflows/deploy.yml` on every push to `main` (needs the repository secret `CLOUDFLARE_API_TOKEN`).
-`worker/index.js` counts APK downloads (D1 table `downloads`) and serves the file named in `download/latest.txt`.
+`worker/index.js` counts APK downloads (D1 table `downloads`: t, file, country, ua, brand) and serves the file named in `download/latest.txt`.
+`brand` (since 2026-12-21) comes from the full User-Agent: huawei, honor, xiaomi, oppo, vivo, samsung, harmony-next, ios, android, desktop, other.
+**Install guide** (design InstallGuide, 2026-12-21): tapping "Download APK" on a Huawei / Honor / Xiaomi / OPPO / vivo / Samsung phone
+starts the download and opens a sheet with that brand's install steps (Huawei Pure mode etc.); HarmonyOS NEXT and iPhone / iPad first see
+"this phone cannot install it" with Download anyway / Copy link; "Can't install?" under the buttons opens the same sheet.
+The brand rule is in `index.html` and `worker/index.js`: change both.
 To release a new APK: add `download/CaptMate-<version>.apk`, put its name in `download/latest.txt`,
 update `download/latest.json` (version, code = build number, size, file, notes en/zh — the app's update check reads it),
 update the version text in `index.html`, and keep a copy as `download/CaptMate-beta.apk` (GitHub Pages fallback).
