@@ -1,20 +1,25 @@
 {
- "version": 3,
+ "version": 4,
  "date": "2026-12-21",
  "minApp": 481,
- "url": "areas-3.json",
- "size": 3704376,
- "gzip": 1324294,
- "sha256": "1073304b8796839a4cfae1c5e761ad5337e0beedece5986a573a2b5a04a67f62",
+ "url": "areas-4.json",
+ "size": 3714553,
+ "gzip": 1326384,
+ "sha256": "fd959ae8b63bba373e71c5f2c114110a5dcab381dd85f2feb506d4c66d33b138",
  "notes": {
-  "zh": "商渔船碰撞高风险警示区更新为 2025 版：38 个（新增长江口北部、乌丘屿西南）",
-  "en": "Merchant–fishing collision risk zones updated to the 2025 list: 38 zones (adds Yangtze Estuary north, Wuqiu Yu SW)"
+  "zh": "新增图层：日照近海船舶航路（2019 规划，9 条航路）",
+  "en": "New layer: Rizhao coastal ship routes (2019 plan, 9 routes)"
  },
  "layers": [
   {
    "id": "CN_RISK",
    "count": 38,
    "updated": "2025-11"
+  },
+  {
+   "id": "CN_RIZHAO_ROUTES",
+   "count": 12,
+   "updated": "2019-09-19"
   },
   {
    "id": "CN_ECA",
