@@ -1,0 +1,70 @@
+{
+ "version": 1,
+ "date": "2026-12-21",
+ "minApp": 491,
+ "url": "areas-1.json",
+ "size": 3694855,
+ "gzip": 1322463,
+ "sha256": "e83a72cf7742b8e3ad11ad2e763078d934ef1f73cfc62c106f7dedc666205e4f",
+ "notes": {
+  "zh": "首版：11 个图层",
+  "en": "First release: 11 layers"
+ },
+ "layers": [
+  {
+   "id": "CN_RISK",
+   "count": 36,
+   "updated": "2023"
+  },
+  {
+   "id": "CN_ECA",
+   "count": 8,
+   "updated": "2018"
+  },
+  {
+   "id": "CN_SCRUBBER",
+   "count": 6,
+   "updated": "2020"
+  },
+  {
+   "id": "CN_BASELINE",
+   "count": 7,
+   "updated": "2024-11-10"
+  },
+  {
+   "id": "CN_FISHERY",
+   "count": 3,
+   "updated": "2000"
+  },
+  {
+   "id": "JWC",
+   "count": 5,
+   "updated": "2026-08-13"
+  },
+  {
+   "id": "ECA",
+   "count": 3,
+   "updated": "2025-05-01"
+  },
+  {
+   "id": "MARPOL_OIL",
+   "count": 10,
+   "updated": "2026-12-19"
+  },
+  {
+   "id": "MARPOL_GARBAGE",
+   "count": 8,
+   "updated": "2026-12-19"
+  },
+  {
+   "id": "POLAR",
+   "count": 3,
+   "updated": "2017"
+  },
+  {
+   "id": "TIME_ZONES",
+   "count": 25,
+   "updated": "2026-12-19"
+  }
+ ]
+}
