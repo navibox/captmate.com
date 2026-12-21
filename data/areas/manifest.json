@@ -7,8 +7,8 @@
  "gzip": 1322470,
  "sha256": "a38de7fc517577fd50266b734b962eabb0b0f3e34d07abd7845461c76e1d2e0e",
  "notes": {
-  "zh": "测试更新：数据与第 1 版相同，只是版本号 +1",
-  "en": "Test update: same data as version 1, version number +1"
+  "en": "Built-in area layers data, 11 layers",
+  "zh": "内置区域图层数据，11 个图层"
  },
  "layers": [
   {

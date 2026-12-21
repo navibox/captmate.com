@@ -1,15 +1,21 @@
 {
-  "version": "2.4.22",
-  "code": 476,
+  "version": "2.4.29",
+  "code": 483,
   "size": "6 MB",
-  "file": "CaptMate-2.4.22.apk",
+  "file": "CaptMate-2.4.29.apk",
   "notes": {
     "en": [
-      "Fixed missing ship names with some AIS transponders: sentences starting with # are now read too, so names are complete and positions update more often",
+      "Built-in area layers (free): Charts › User charts › download one 1.3 MB pack with 11 layers — China coast risk zones, emission control and scrubber areas, baselines, fishery waters, JWC listed areas, ECAs, MARPOL special areas, polar waters, time zones. Works offline once downloaded",
+      "User charts and navigational warnings share one clearer look; one tap on several objects lists them",
+      "Voice readout: speed limit below / above with a chime",
+      "Warning settings: tidier category chips and NAVTEX area list",
       "Stability improvements"
     ],
     "zh": [
-      "修复部分 AIS 设备的船名缺失：以 # 开头的 AIS 语句现在也能正常读取，船名完整，船位更新更及时",
+      "内置区域图层（免费）：海图 › 用户图，下载一个 1.3 MB 数据包，含 11 个图层——中国沿海商渔船碰撞风险区、排放控制区、禁排开式洗涤水、领海基线、渔业协定水域，JWC 名单区域、ECA、MARPOL 特殊区域、极地水域、时区。下载后离线可用",
+      "用户图和航行警告画法统一、更清楚；一次点到多个对象会列出供选择",
+      "语音播报：航速上下限，超限有提示音",
+      "警告设置：类别按钮更整齐，NAVTEX 海区改为列表选择",
       "稳定性改进"
     ]
   }
