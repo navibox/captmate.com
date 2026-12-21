@@ -1,20 +1,20 @@
 {
- "version": 2,
+ "version": 3,
  "date": "2026-12-21",
  "minApp": 481,
- "url": "areas-2.json",
- "size": 3694855,
- "gzip": 1322470,
- "sha256": "a38de7fc517577fd50266b734b962eabb0b0f3e34d07abd7845461c76e1d2e0e",
+ "url": "areas-3.json",
+ "size": 3704376,
+ "gzip": 1324294,
+ "sha256": "1073304b8796839a4cfae1c5e761ad5337e0beedece5986a573a2b5a04a67f62",
  "notes": {
-  "en": "Built-in area layers data, 11 layers",
-  "zh": "内置区域图层数据，11 个图层"
+  "zh": "商渔船碰撞高风险警示区更新为 2025 版：38 个（新增长江口北部、乌丘屿西南）",
+  "en": "Merchant–fishing collision risk zones updated to the 2025 list: 38 zones (adds Yangtze Estuary north, Wuqiu Yu SW)"
  },
  "layers": [
   {
    "id": "CN_RISK",
-   "count": 36,
-   "updated": "2023"
+   "count": 38,
+   "updated": "2025-11"
   },
   {
    "id": "CN_ECA",
