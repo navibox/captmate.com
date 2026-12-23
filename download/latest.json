@@ -1,21 +1,19 @@
 {
-  "version": "2.4.29",
-  "code": 483,
+  "version": "2.4.30",
+  "code": 484,
   "size": "6 MB",
-  "file": "CaptMate-2.4.29.apk",
+  "file": "CaptMate-2.4.30.apk",
   "notes": {
     "en": [
-      "Built-in area layers (free): Charts › User charts › download one 1.3 MB pack with 11 layers — China coast risk zones, emission control and scrubber areas, baselines, fishery waters, JWC listed areas, ECAs, MARPOL special areas, polar waters, time zones. Works offline once downloaded",
-      "User charts and navigational warnings share one clearer look; one tap on several objects lists them",
-      "Voice readout: speed limit below / above with a chime",
-      "Warning settings: tidier category chips and NAVTEX area list",
+      "Berth line (DOCK): the distances to the berth and to the ships ahead and astern appear only once the ship is beside the berth line, within 500 m and about parallel to it (30°)",
+      "Data panel: the ship button on the SOG cell switches it and its voice readout to the longitudinal speed (ahead / astern)",
+      "Replay bar: folds to the left edge of the chart; tap the triangle to bring it back",
       "Stability improvements"
     ],
     "zh": [
-      "内置区域图层（免费）：海图 › 用户图，下载一个 1.3 MB 数据包，含 11 个图层——中国沿海商渔船碰撞风险区、排放控制区、禁排开式洗涤水、领海基线、渔业协定水域，JWC 名单区域、ECA、MARPOL 特殊区域、极地水域、时区。下载后离线可用",
-      "用户图和航行警告画法统一、更清楚；一次点到多个对象会列出供选择",
-      "语音播报：航速上下限，超限有提示音",
-      "警告设置：类别按钮更整齐，NAVTEX 海区改为列表选择",
+      "泊位线（DOCK）：船进入泊位线范围、横距 500 米以内并大致平行（30° 以内）后，才显示到泊位的距离和前后船距离",
+      "数据面板：点 SOG 格上的船形按钮，可切换为纵向速度（前进 / 后退），语音播报同步切换",
+      "回放条：可收到海图左边缘，点三角形再弹出",
       "稳定性改进"
     ]
   }
