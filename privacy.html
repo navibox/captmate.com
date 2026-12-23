@@ -37,6 +37,7 @@
     <h2>Data sent to us</h2>
     <ul>
       <li><b>Automatic trial</b>: at the first start the app sends an anonymous device ID (a one-way hash, not your phone number or IMEI), the app version and, after a first start without internet, the time of that start to api.captmate.com to open a free 14-day trial for this device. No e-mail address is asked for; the device ID is used only to give each device one trial and to check its licence.</li>
+      <li><b>Windows desktop version</b>: the device ID is a one-way hash of the Windows installation's ID. The app also sends a one-way hash of the main board's hardware number (never the number itself), when the trial opens or once on a computer that already has an activation code. It is used only to see whether this computer has already had its free trial.</li>
       <li><b>Activation</b>: to check a code, the app sends an anonymous device ID (a one-way hash, not your phone number or IMEI), the code and the app version to api.captmate.com.</li>
       <li><b>Trial / activation code by e-mail</b>: if you ask for a code, we store your e-mail address with the code and send the code to it. We use the address only for the code and for messages about your licence.</li>
       <li><b>CaptMate account and Premium</b>: if you create an account, we store your e-mail address, sign-in sessions (only a one-way hash of the session key), your purchase records (order number, product, payment status, dates, Google Play purchase token for Google Play purchases, or amount, currency and any coupon code used for website purchases), your Premium status and the anonymous device IDs of up to 3 devices that use Premium. Sign-in codes are sent to your e-mail and stored only as a one-way hash for 10 minutes. If you visit captmate.com via a link with a coupon code, the code is saved in your browser for up to 90 days solely to apply the discount at checkout.</li>
@@ -85,6 +86,7 @@
     <h2>发送给我们的数据</h2>
     <ul>
       <li><b>自动体验</b>：首次启动时，App 向 api.captmate.com 发送匿名设备 ID（单向哈希值，不是手机号或 IMEI）、App 版本，以及（首次启动时没有网络的情况下）那次启动的时间，为本设备开通 14 天免费体验。不需要邮箱；设备 ID 只用于每台设备一次体验和检查许可。</li>
+      <li><b>Windows 桌面版</b>：设备 ID 是 Windows 安装标识的单向哈希值。另外，开通体验时，或在已有激活码的电脑上补传一次，App 会发送主板硬件编号的单向哈希值（不发送编号本身），只用于判断这台电脑是否已经体验过。</li>
       <li><b>激活</b>：检查激活码时，App 向 api.captmate.com 发送匿名设备 ID（单向哈希值，不是手机号或 IMEI）、激活码和 App 版本。</li>
       <li><b>通过邮件获取激活码</b>：如果你申请激活码，我们会保存你的邮箱和激活码，并把激活码发到该邮箱。邮箱只用于激活码和与你的许可有关的通知。</li>
       <li><b>CaptMate 账号与 Premium</b>：如果你创建账号，我们会保存你的邮箱、登录会话（只保存会话密钥的单向哈希值）、购买记录（订单号、商品、付款状态、日期，Google Play 购买还包括购买凭证 token；网站购买还包括金额、币种及使用的优惠券）、Premium 状态，以及使用 Premium 的最多 3 台设备的匿名设备 ID。登录验证码发到你的邮箱，服务器只保存其单向哈希值 10 分钟。如果你通过带有优惠券的链接访问 captmate.com，优惠券代码仅保存在你的浏览器中（最长 90 天），用于在结账时自动应用折扣。</li>
