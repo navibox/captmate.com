@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "date": "2026-12-24",
+ "minApp": 0,
+ "url": "routes-1.txt",
+ "size": 671115,
+ "gzip": 242338,
+ "sha256": "da13818034f6e20a38a1e6547ae54fb6c1204f8e2a9249e81e7e28d09b1fb5ac",
+ "licence": "EUPL-1.2",
+ "source": "https://github.com/eurostat/searoute"
+}
