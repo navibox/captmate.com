@@ -1,19 +1,25 @@
 {
-  "version": "2.4.30",
-  "code": 484,
+  "version": "2.4.34",
+  "code": 488,
   "size": "6 MB",
-  "file": "CaptMate-2.4.30.apk",
+  "file": "CaptMate-2.4.34.apk",
   "notes": {
     "en": [
-      "Berth line (DOCK): the distances to the berth and to the ships ahead and astern appear only once the ship is beside the berth line, within 500 m and about parallel to it (30°)",
-      "Data panel: the ship button on the SOG cell switches it and its voice readout to the longitudinal speed (ahead / astern)",
-      "Replay bar: folds to the left edge of the chart; tap the triangle to bring it back",
+      "New: Backup and restore (gear › More settings): settings, routes, berth lines, charts, tile servers and recorded logs in one file you keep",
+      "New: ETA calculator in the Route menu: ETA for a range of speeds, and the speed needed for a required arrival",
+      "DOCK: COG and SOG are those of midship, so a turn no longer looks like a drift; the panels no longer fade and the predicted positions are clearer",
+      "Berth line: distances to the berth show at any angle, up to 800 m off; an overlap with the ship ahead or astern is shown as a negative distance",
+      "Positions in DM, DMS or DD; a switch for every data source in the list",
+      "Anchor watch: alarm when there has been no position for 30 seconds",
       "Stability improvements"
     ],
     "zh": [
-      "泊位线（DOCK）：船进入泊位线范围、横距 500 米以内并大致平行（30° 以内）后，才显示到泊位的距离和前后船距离",
-      "数据面板：点 SOG 格上的船形按钮，可切换为纵向速度（前进 / 后退），语音播报同步切换",
-      "回放条：可收到海图左边缘，点三角形再弹出",
+      "新增备份与恢复（设置 › 更多设置）：设置、航线、泊位线、海图、瓦片服务器和录制的 log 存成一个文件，由您自己保管",
+      "新增 ETA 计算器（航线菜单）：按一组航速算出 ETA，也能算出按时到达需要的航速",
+      "DOCK：COG、SOG 改为船中的数值，转向时不再像在横漂；面板不再变淡，预测船位更清楚",
+      "泊位线：任何角度都显示到泊位的距离，最远 800 米；与前后船重叠时显示负数距离",
+      "坐标可选度分、度分秒或小数度；数据源列表里每一行都有开关",
+      "锚位监视：30 秒没有船位时报警",
       "稳定性改进"
     ]
   }
