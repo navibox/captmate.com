@@ -1,14 +1,16 @@
 {
-  "version": "1.1.1",
-  "file": "CaptMate-1.1.1.zip",
+  "version": "1.1.2",
+  "file": "CaptMate-1.1.2.zip",
   "notes": {
     "zh": [
-      "解除 Premium 或激活码后，马上可以领 60 天内测",
-      "授权页的提示更清楚，激活码改成小字链接"
+      "以后可以在软件内更新，只下载变化的部分",
+      "更新前显示大小，断网后接着下载"
     ],
     "en": [
-      "After unlinking Premium or a code, the 60 days of the beta start at once",
-      "Clearer licence page; the activation code is a small link"
+      "From now on updates come inside the app: only the changed parts",
+      "The size is shown first; a broken download goes on"
     ]
-  }
+  },
+  "signed": "captmate-desktop-update\n{\"version\":\"1.1.2\",\"full\":{\"file\":\"CaptMate-1.1.2.zip\",\"size\":74042377,\"sha\":\"c475db005deb79080e5f5dc7151958f9881e9e4e6bfca78dca6791e27a41f314\"},\"from\":{}}",
+  "sig": "9sSUqTelZiwRfCaXmZFf7L9mk8AeVsmUMQVI/RC/oXqpYw05/YJ9GE+bin+YPkCDDymdTnEfAPLjFIzdE77wiQ=="
 }

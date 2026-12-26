@@ -38,7 +38,7 @@ async function installer(req, env, ctx, name) {
     status = 206;
   }
   const headers = {
-    "Content-Type": name.endsWith(".zip") ? "application/zip" : "application/x-msi", "Content-Disposition": 'attachment; filename="' + name + '"', "Accept-Ranges": "bytes",
+    "Content-Type": name.endsWith(".zip") ? "application/zip" : "application/octet-stream", "Content-Disposition": 'attachment; filename="' + name + '"', "Accept-Ranges": "bytes",
     "ETag": etag, "Cache-Control": "no-store, no-transform", "Content-Length": String(to - from + 1),
     ...(status === 206 ? { "Content-Range": "bytes " + from + "-" + to + "/" + m.size } : {}),
   };
@@ -80,6 +80,9 @@ export default {
         "Cache-Control": "no-store",
       } });
     }
+    // small update of the installed desktop program, e.g. CaptMate-1.1.2-to-1.1.3.upd (made by tools/desktop-update in navibox/CaptMate)
+    const upd = /^\/download\/(CaptMate-[0-9.]{3,15}-to-[0-9.]{3,15}\.upd)$/.exec(u.pathname);
+    if (upd && (req.method === "GET" || req.method === "HEAD")) return installer(req, env, ctx, upd[1]);
     const desk = /^\/download\/CaptMate-(Desktop|\d+(?:\.\d+){1,3})\.(msi|zip)$/.exec(u.pathname);
     // the MSI alone was served for a few hours on 2026-12-26: its links lead to the newest ZIP
     if (desk && desk[2] === "msi") return Response.redirect("https://captmate.com/download/CaptMate-Desktop.zip", 302);

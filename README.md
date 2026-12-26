@@ -28,6 +28,7 @@ The installer is over Cloudflare's 25 MB file limit, so it is kept in 4 MiB part
 (the ZIP holds the MSI and README-INSTALL.txt: browsers warn less about a ZIP than about an unsigned MSI; `.msi` addresses lead to the newest ZIP)
 and `info.json` = `{"size","part","sha256"}`. `worker/index.js` joins them (with ranges) and counts the download.
 `/download/CaptMate-Desktop.zip` serves the version in `download/desktop.json`.
+Small updates of the installed program (`CaptMate-<from>-to-<to>.upd`) are kept the same way; see `docs/desktop-release.md` in navibox/CaptMate.
 To release: add the parts, change `download/desktop.json` (the app's update check reads it) and the version text and file name in `index.html`,
 and delete the parts of the version before the last one.
 
