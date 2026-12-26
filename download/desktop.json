@@ -1,16 +1,14 @@
 {
-  "version": "1.1.0",
-  "file": "CaptMate-1.1.0.zip",
+  "version": "1.1.1",
+  "file": "CaptMate-1.1.1.zip",
   "notes": {
     "zh": [
-      "公开内测：全部功能免费用 60 天",
-      "用邮箱登录送 20 分",
-      "新增“反馈”：文字和截图直接发给我们"
+      "解除 Premium 或激活码后，马上可以领 60 天内测",
+      "授权页的提示更清楚，激活码改成小字链接"
     ],
     "en": [
-      "Open beta: every function free for 60 days",
-      "20 points when you sign in with your e-mail",
-      "New: Feedback, send us text and screenshots"
+      "After unlinking Premium or a code, the 60 days of the beta start at once",
+      "Clearer licence page; the activation code is a small link"
     ]
   }
 }

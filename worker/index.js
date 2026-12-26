@@ -2,7 +2,7 @@
  * captmate.com on Cloudflare: the site is served as static assets; this script only runs for requests
  * that are not a file of the site:
  *   /download/CaptMate-beta.apk  -> counts the download (D1) and serves the newest APK named in download/latest.txt
- *   /download/CaptMate-Desktop.zip, /download/CaptMate-<version>.zip (also .msi) -> counts, joined from its parts (see installer)
+ *   /download/CaptMate-Desktop.zip, /download/CaptMate-<version>.zip -> counts, joined from its parts (see installer)
  *   www.captmate.com             -> redirects to captmate.com
  */
 
@@ -81,6 +81,8 @@ export default {
       } });
     }
     const desk = /^\/download\/CaptMate-(Desktop|\d+(?:\.\d+){1,3})\.(msi|zip)$/.exec(u.pathname);
+    // the MSI alone was served for a few hours on 2026-12-26: its links lead to the newest ZIP
+    if (desk && desk[2] === "msi") return Response.redirect("https://captmate.com/download/CaptMate-Desktop.zip", 302);
     if (desk && (req.method === "GET" || req.method === "HEAD")) {
       const v = desk[1] !== "Desktop" ? desk[1] : JSON.parse(await (await env.ASSETS.fetch(new URL("/download/desktop.json", u))).text()).version;
       return installer(req, env, ctx, "CaptMate-" + v + "." + desk[2]);

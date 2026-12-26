@@ -25,7 +25,7 @@ and the website APK; the Play version updates through Google Play and does not r
 
 ## Windows desktop version
 The installer is over Cloudflare's 25 MB file limit, so it is kept in 4 MiB parts: `download/CaptMate-<version>.zip.parts/<n>.bin` from 0
-(the ZIP holds the MSI and README-INSTALL.txt: browsers warn less about a ZIP than about an unsigned MSI; 1.1.0 also has `.msi.parts`)
+(the ZIP holds the MSI and README-INSTALL.txt: browsers warn less about a ZIP than about an unsigned MSI; `.msi` addresses lead to the newest ZIP)
 and `info.json` = `{"size","part","sha256"}`. `worker/index.js` joins them (with ranges) and counts the download.
 `/download/CaptMate-Desktop.zip` serves the version in `download/desktop.json`.
 To release: add the parts, change `download/desktop.json` (the app's update check reads it) and the version text and file name in `index.html`,
