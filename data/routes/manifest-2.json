@@ -1,11 +1,11 @@
 {
- "version": 5,
- "date": "2026-12-25",
+ "version": 6,
+ "date": "2026-12-26",
  "minApp": 0,
- "url": "routes-5.txt",
- "size": 14967490,
- "gzip": 4817268,
- "sha256": "7536399b71c97f05bfdfac59e7faa4d82fc976a697b56d48b74fab3eac575b27",
+ "url": "routes-6.txt",
+ "size": 14967614,
+ "gzip": 4817332,
+ "sha256": "11d271dab65b57483990591158762c197afab041e64c6f7ed285b6846c9178b6",
  "licence": "ODbL-1.0",
  "source": "https://datacatalog.worldbank.org/search/dataset/0037580"
 }
