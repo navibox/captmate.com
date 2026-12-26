@@ -1,0 +1,16 @@
+{
+  "version": "1.1.0",
+  "file": "CaptMate-1.1.0.msi",
+  "notes": {
+    "zh": [
+      "公开内测：全部功能免费用 60 天",
+      "用邮箱登录送 20 分",
+      "新增“反馈”：文字和截图直接发给我们"
+    ],
+    "en": [
+      "Open beta: every function free for 60 days",
+      "20 points when you sign in with your e-mail",
+      "New: Feedback, send us text and screenshots"
+    ]
+  }
+}

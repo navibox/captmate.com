@@ -23,6 +23,13 @@ update the version text in `index.html`, and keep a copy as `download/CaptMate-b
 The download card in `index.html` offers both Google Play (`https://play.google.com/store/apps/details?id=com.captmate.app`)
 and the website APK; the Play version updates through Google Play and does not read `download/latest.json`.
 
+## Windows desktop version
+The installer is over Cloudflare's 25 MB file limit, so it is kept in 4 MiB parts: `download/CaptMate-<version>.msi.parts/<n>.bin` from 0
+and `info.json` = `{"size","part","sha256"}`. `worker/index.js` joins them (with ranges) and counts the download.
+`/download/CaptMate-Desktop.msi` serves the version in `download/desktop.json`.
+To release: add the parts, change `download/desktop.json` (the app's update check reads it) and the version text in `index.html`,
+and delete the parts of the version before the last one.
+
 ## Chart catalogue
 `charts/catalog.json` lists the app's online chart sources (the app reads it at most once a day). An entry replaces the
 built-in source with the same `id` or adds a new one. Fields: `id, title, url` (tile template) or `tilejson, min, max,
