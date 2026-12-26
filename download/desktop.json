@@ -1,16 +1,24 @@
 {
-  "version": "1.1.5",
-  "file": "CaptMate-1.1.5.zip",
+  "version": "1.1.6",
+  "file": "CaptMate-1.1.6.zip",
   "notes": {
     "zh": [
-      "航行警告新增中国海事局（中国沿海）",
-      "ETA 计算器的“本船到终点”改名为“当前 DTG”"
+      "航速航向历史：自动记录，点数据栏的 SOG 或 COG 看曲线；拖动选一段，看平均航速",
+      "每个连接的设置里可以开关输出，也可以只转发选中的输入",
+      "本船可以锁定在屏幕任意位置：按住或右键点居中按钮",
+      "ETA 计算器放进左侧工具栏；潮汐曲线可以点选时间看潮高",
+      "AIS 卡片可以固定（最多三张）；鼠标读数增加 TTG",
+      "航行警告新增美国海岸警卫队（美国沿海和内河）"
     ],
     "en": [
-      "Navigational warnings: new source China MSA (coast of China)",
-      "ETA calculator: “Ship to destination” is now “Current DTG”"
+      "Speed and course history: recorded by itself; click SOG or COG in the data bar for the curves, drag over a part for its average speed",
+      "Outputs in the settings of every connection; an output can send only the inputs you choose",
+      "Own ship can be locked anywhere on the screen: hold or right-click the centre button",
+      "ETA calculator in the left tool bar; click the tide curve for the height at that time",
+      "AIS cards can be pinned (up to three); the cursor read-out shows the TTG",
+      "Navigational warnings: new source US Coast Guard (US coasts and inland waters)"
     ]
   },
-  "signed": "captmate-desktop-update\n{\"version\":\"1.1.5\",\"full\":{\"file\":\"CaptMate-1.1.5.zip\",\"size\":74090050,\"sha\":\"0bf7a78ae375cbe222992ab76e76ef029ca4625f8d2ead7b2f338c626aaafdb8\"},\"from\":{\"1.1.4\":{\"file\":\"CaptMate-1.1.4-to-1.1.5.upd\",\"size\":126843,\"sha\":\"e087a65327bd6d000e11bca6a3d096372a59cbbb1a154848bf531efc6d61658e\"},\"1.1.3\":{\"file\":\"CaptMate-1.1.3-to-1.1.5.upd\",\"size\":153224,\"sha\":\"14f9487bdb56543dcd8984b35009a5cd4be193eecadfadd42450aea7bfc18925\"},\"1.1.2\":{\"file\":\"CaptMate-1.1.2-to-1.1.5.upd\",\"size\":186966,\"sha\":\"61f95ac0e4da1b4752c00df73eadc8659e9f66c31d046db460ab2d949230a919\"}}}",
-  "sig": "9Hl+W4MpW5fMRx+WBjWeFfaBnRBgRDtM6hxjLZ7faNLodHc5Pq56Lbyvev1523ae6JAvtlN2mLYMFgCMgN4Ebw=="
+  "signed": "captmate-desktop-update\n{\"version\":\"1.1.6\",\"full\":{\"file\":\"CaptMate-1.1.6.zip\",\"size\":74272059,\"sha\":\"abe7680954e430576d3fc803e44b3dd4e676117382b5fd2d1426877181b03c22\"},\"from\":{\"1.1.5\":{\"file\":\"CaptMate-1.1.5-to-1.1.6.upd\",\"size\":917182,\"sha\":\"5c6abee475ea268f42a1ed10948cadae3f8a8d46b3377504fe15e643b51a3675\"},\"1.1.4\":{\"file\":\"CaptMate-1.1.4-to-1.1.6.upd\",\"size\":966680,\"sha\":\"9618927408776ba91be7f62a246d66964dbdb8bdf4dcb36007592fc8897a6301\"},\"1.1.3\":{\"file\":\"CaptMate-1.1.3-to-1.1.6.upd\",\"size\":968771,\"sha\":\"e11fbe9ea530d7449abb968d52cb7277ee33e4225b17c2dfa83cb664f22af3b9\"},\"1.1.2\":{\"file\":\"CaptMate-1.1.2-to-1.1.6.upd\",\"size\":1002513,\"sha\":\"bfabe0c5f7dd0322a8f9f0c95c56d21c15aaf1ab3cccb3883d73d4f39004b09d\"}}}",
+  "sig": "W4RZP/u1odx8t+OfpN5e/wxBLrkbOg3cHKKNpX3R+Oi9i//fZYXo2LveEyIvrscfAEsRjxK3gPzJFYHCFlGZ/w=="
 }
