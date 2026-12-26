@@ -1,14 +1,16 @@
 {
-  "version": "1.1.4",
-  "file": "CaptMate-1.1.4.zip",
+  "version": "1.1.5",
+  "file": "CaptMate-1.1.5.zip",
   "notes": {
     "zh": [
-      "设置“关于与授权”里可以看积分、换账号和退出登录"
+      "航行警告新增中国海事局（中国沿海）",
+      "ETA 计算器的“本船到终点”改名为“当前 DTG”"
     ],
     "en": [
-      "Points, Switch account and Sign out are now in Settings, About and licence"
+      "Navigational warnings: new source China MSA (coast of China)",
+      "ETA calculator: “Ship to destination” is now “Current DTG”"
     ]
   },
-  "signed": "captmate-desktop-update\n{\"version\":\"1.1.4\",\"full\":{\"file\":\"CaptMate-1.1.4.zip\",\"size\":74048064,\"sha\":\"c387cfefe1f8bdca20e56351dd57ae33361be22bb21be01286530ec0eabdc354\"},\"from\":{\"1.1.3\":{\"file\":\"CaptMate-1.1.3-to-1.1.4.upd\",\"size\":30012,\"sha\":\"a34925e4a5c9fc1a958b9e3c9d34481153bcf680295757b2c2face2d7f176555\"},\"1.1.2\":{\"file\":\"CaptMate-1.1.2-to-1.1.4.upd\",\"size\":63754,\"sha\":\"04c0fc9ed174dd48a9389f07a64c5f78d282fa989413f931ca075b4619d5fa5a\"}}}",
-  "sig": "DJWA736Pw17SiP3I/E2pUuc+elmn4sBs6fKoB//LeVSgnvp4PnZL3J9PeK++kYoJm/jX02hxNdOPkmA/pmdIAw=="
+  "signed": "captmate-desktop-update\n{\"version\":\"1.1.5\",\"full\":{\"file\":\"CaptMate-1.1.5.zip\",\"size\":74090050,\"sha\":\"0bf7a78ae375cbe222992ab76e76ef029ca4625f8d2ead7b2f338c626aaafdb8\"},\"from\":{\"1.1.4\":{\"file\":\"CaptMate-1.1.4-to-1.1.5.upd\",\"size\":126843,\"sha\":\"e087a65327bd6d000e11bca6a3d096372a59cbbb1a154848bf531efc6d61658e\"},\"1.1.3\":{\"file\":\"CaptMate-1.1.3-to-1.1.5.upd\",\"size\":153224,\"sha\":\"14f9487bdb56543dcd8984b35009a5cd4be193eecadfadd42450aea7bfc18925\"},\"1.1.2\":{\"file\":\"CaptMate-1.1.2-to-1.1.5.upd\",\"size\":186966,\"sha\":\"61f95ac0e4da1b4752c00df73eadc8659e9f66c31d046db460ab2d949230a919\"}}}",
+  "sig": "9Hl+W4MpW5fMRx+WBjWeFfaBnRBgRDtM6hxjLZ7faNLodHc5Pq56Lbyvev1523ae6JAvtlN2mLYMFgCMgN4Ebw=="
 }
