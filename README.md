@@ -24,10 +24,11 @@ The download card in `index.html` offers both Google Play (`https://play.google.
 and the website APK; the Play version updates through Google Play and does not read `download/latest.json`.
 
 ## Windows desktop version
-The installer is over Cloudflare's 25 MB file limit, so it is kept in 4 MiB parts: `download/CaptMate-<version>.msi.parts/<n>.bin` from 0
+The installer is over Cloudflare's 25 MB file limit, so it is kept in 4 MiB parts: `download/CaptMate-<version>.zip.parts/<n>.bin` from 0
+(the ZIP holds the MSI and README-INSTALL.txt: browsers warn less about a ZIP than about an unsigned MSI; 1.1.0 also has `.msi.parts`)
 and `info.json` = `{"size","part","sha256"}`. `worker/index.js` joins them (with ranges) and counts the download.
-`/download/CaptMate-Desktop.msi` serves the version in `download/desktop.json`.
-To release: add the parts, change `download/desktop.json` (the app's update check reads it) and the version text in `index.html`,
+`/download/CaptMate-Desktop.zip` serves the version in `download/desktop.json`.
+To release: add the parts, change `download/desktop.json` (the app's update check reads it) and the version text and file name in `index.html`,
 and delete the parts of the version before the last one.
 
 ## Chart catalogue

@@ -2,7 +2,7 @@
  * captmate.com on Cloudflare: the site is served as static assets; this script only runs for requests
  * that are not a file of the site:
  *   /download/CaptMate-beta.apk  -> counts the download (D1) and serves the newest APK named in download/latest.txt
- *   /download/CaptMate-Desktop.msi, /download/CaptMate-<version>.msi -> counts, joined from its parts (see installer)
+ *   /download/CaptMate-Desktop.zip, /download/CaptMate-<version>.zip (also .msi) -> counts, joined from its parts (see installer)
  *   www.captmate.com             -> redirects to captmate.com
  */
 
@@ -38,7 +38,7 @@ async function installer(req, env, ctx, name) {
     status = 206;
   }
   const headers = {
-    "Content-Type": "application/x-msi", "Content-Disposition": 'attachment; filename="' + name + '"', "Accept-Ranges": "bytes",
+    "Content-Type": name.endsWith(".zip") ? "application/zip" : "application/x-msi", "Content-Disposition": 'attachment; filename="' + name + '"', "Accept-Ranges": "bytes",
     "ETag": etag, "Cache-Control": "no-store, no-transform", "Content-Length": String(to - from + 1),
     ...(status === 206 ? { "Content-Range": "bytes " + from + "-" + to + "/" + m.size } : {}),
   };
@@ -80,10 +80,10 @@ export default {
         "Cache-Control": "no-store",
       } });
     }
-    const desk = /^\/download\/CaptMate-(Desktop|\d+(?:\.\d+){1,3})\.msi$/.exec(u.pathname);
+    const desk = /^\/download\/CaptMate-(Desktop|\d+(?:\.\d+){1,3})\.(msi|zip)$/.exec(u.pathname);
     if (desk && (req.method === "GET" || req.method === "HEAD")) {
       const v = desk[1] !== "Desktop" ? desk[1] : JSON.parse(await (await env.ASSETS.fetch(new URL("/download/desktop.json", u))).text()).version;
-      return installer(req, env, ctx, "CaptMate-" + v + ".msi");
+      return installer(req, env, ctx, "CaptMate-" + v + "." + desk[2]);
     }
     return env.ASSETS.fetch(req);
   },
