@@ -1,24 +1,20 @@
 {
-  "version": "1.1.6",
-  "file": "CaptMate-1.1.6.zip",
+  "version": "1.1.9",
+  "file": "CaptMate-1.1.9.zip",
   "notes": {
     "zh": [
-      "航速航向历史：自动记录，点数据栏的 SOG 或 COG 看曲线；拖动选一段，看平均航速",
-      "每个连接的设置里可以开关输出，也可以只转发选中的输入",
-      "本船可以锁定在屏幕任意位置：按住或右键点居中按钮",
-      "ETA 计算器放进左侧工具栏；潮汐曲线可以点选时间看潮高",
-      "AIS 卡片可以固定（最多三张）；鼠标读数增加 TTG",
-      "航行警告新增美国海岸警卫队（美国沿海和内河）"
+      "在线 AIS：填写你自己的 Open Waters 或 AISHub 密钥，海图上显示船上 AIS 收不到的船（仅供参考，不参与碰撞报警）",
+      "信号输出可以选择只用哪个网卡；连接列表显示其他设备要填的地址",
+      "小屏幕上比例尺、偏航和光标位置放在同一行",
+      "修正：旧的 Intel 显卡驱动上海图出现色块"
     ],
     "en": [
-      "Speed and course history: recorded by itself; click SOG or COG in the data bar for the curves, drag over a part for its average speed",
-      "Outputs in the settings of every connection; an output can send only the inputs you choose",
-      "Own ship can be locked anywhere on the screen: hold or right-click the centre button",
-      "ETA calculator in the left tool bar; click the tide curve for the height at that time",
-      "AIS cards can be pinned (up to three); the cursor read-out shows the TTG",
-      "Navigational warnings: new source US Coast Guard (US coasts and inland waters)"
+      "Online AIS: enter your own Open Waters or AISHub key to see ships that your own AIS cannot hear (for information only, no collision alarm)",
+      "An output can use only the network card you choose; the connection list shows the addresses for other devices",
+      "Small screens: scale, off-track and cursor position stand in one row",
+      "Fixed: blocks of colour on the chart with old Intel graphics drivers"
     ]
   },
-  "signed": "captmate-desktop-update\n{\"version\":\"1.1.6\",\"full\":{\"file\":\"CaptMate-1.1.6.zip\",\"size\":74272059,\"sha\":\"abe7680954e430576d3fc803e44b3dd4e676117382b5fd2d1426877181b03c22\"},\"from\":{\"1.1.5\":{\"file\":\"CaptMate-1.1.5-to-1.1.6.upd\",\"size\":917182,\"sha\":\"5c6abee475ea268f42a1ed10948cadae3f8a8d46b3377504fe15e643b51a3675\"},\"1.1.4\":{\"file\":\"CaptMate-1.1.4-to-1.1.6.upd\",\"size\":966680,\"sha\":\"9618927408776ba91be7f62a246d66964dbdb8bdf4dcb36007592fc8897a6301\"},\"1.1.3\":{\"file\":\"CaptMate-1.1.3-to-1.1.6.upd\",\"size\":968771,\"sha\":\"e11fbe9ea530d7449abb968d52cb7277ee33e4225b17c2dfa83cb664f22af3b9\"},\"1.1.2\":{\"file\":\"CaptMate-1.1.2-to-1.1.6.upd\",\"size\":1002513,\"sha\":\"bfabe0c5f7dd0322a8f9f0c95c56d21c15aaf1ab3cccb3883d73d4f39004b09d\"}}}",
-  "sig": "W4RZP/u1odx8t+OfpN5e/wxBLrkbOg3cHKKNpX3R+Oi9i//fZYXo2LveEyIvrscfAEsRjxK3gPzJFYHCFlGZ/w=="
+  "signed": "captmate-desktop-update\n{\"version\":\"1.1.9\",\"full\":{\"file\":\"CaptMate-1.1.9.zip\",\"size\":74364284,\"sha\":\"2814a21c7a1ea9c914fa49acd86f74c827069498fe5452ceece46b7554b78191\"},\"from\":{\"1.1.6\":{\"file\":\"CaptMate-1.1.6-to-1.1.9.upd\",\"size\":633708,\"sha\":\"95e00a8fdc641223811982803aabbf3499936a513343882ea30eb0f9636d755f\"},\"1.1.5\":{\"file\":\"CaptMate-1.1.5-to-1.1.9.upd\",\"size\":1111636,\"sha\":\"9051abf160febdf758998ad9d0764c05d2ccda4d4d1bbd6633207096bb812e36\"},\"1.1.4\":{\"file\":\"CaptMate-1.1.4-to-1.1.9.upd\",\"size\":1161134,\"sha\":\"810837b375365d30e16dbc118bc1293ec9ea285034d08295a67cb616c6f3539d\"},\"1.1.3\":{\"file\":\"CaptMate-1.1.3-to-1.1.9.upd\",\"size\":1163224,\"sha\":\"36a528233a56a7919802842558dd459e504e7d563a7c94ee37ae44b246665dab\"},\"1.1.2\":{\"file\":\"CaptMate-1.1.2-to-1.1.9.upd\",\"size\":1196967,\"sha\":\"4ee7b00492ebc8ed455a4b9c9a846e05997437f3ed2fec40f8d7c7765ce5dcad\"}}}",
+  "sig": "5ZRb3E8TBi2Xq7LADnnKmsugZI70gegvXe50bFts8qWTp6k25Yn+OfUyqeJTnHxhzi7xRvDZ9BJhMQZQ/kioOg=="
 }
