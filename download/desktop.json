@@ -1,20 +1,20 @@
 {
-  "version": "1.1.14",
-  "file": "CaptMate-1.1.14.zip",
+  "version": "1.1.15",
+  "file": "CaptMate-1.1.15.zip",
   "notes": {
     "zh": [
-      "靠泊参考点：AIS 没给天线位置时，航向航速标为“天线”，不再误标成船中；手填的天线位置不会被覆盖",
-      "靠泊参考点的短线两侧都画到船舷；换参考点或重新靠泊后不再残留旧航向",
-      "海图天气：风下载失败时，浪和流不再画到陆地上",
-      "修正：航线表里把 WPT 1 设为当前目标航点，实际设成了 WPT 2"
+      "修正：海图放大后本船图标突然变小、变绿（高分屏最明显）；现在航行时一直是红色，不会变小",
+      "航线表里点航点，海图跳到该位置",
+      "点监控航线的航点，可以直接设为下个转向点；海图右键菜单更简洁",
+      "缩放按钮始终靠右侧边缘；各板块的“← 返回”按钮更明显"
     ],
     "en": [
-      "Berthing reference point: when the AIS gives no antenna position, COG / SOG are marked ANT, no longer MID; an antenna position you entered is not replaced",
-      "The mark of the reference point reaches both sides of the hull; the COG of an earlier berthing or another reference point no longer stays",
-      "Chart weather: waves and currents are no longer drawn on land when the wind cannot be downloaded",
-      "Fixed: Set as active waypoint on WPT 1 in the route table chose WPT 2"
+      "Fixed: own ship suddenly became small and green on zooming in, most of all on high-density screens; under way it now stays red and never gets smaller",
+      "Route table: a click on a waypoint moves the chart to it",
+      "A click on a waypoint of the monitored route can set it as the next waypoint; the right-click menu of the chart is shorter",
+      "The zoom buttons stay at the right edge; the pages have a clear Back button"
     ]
   },
-  "signed": "captmate-desktop-update\n{\"version\":\"1.1.14\",\"full\":{\"file\":\"CaptMate-1.1.14.zip\",\"size\":74491479,\"sha\":\"24c202cae4b490b6e433d977d5c206c98e513035b7e16b2e3477ad7f693659dd\"},\"from\":{\"1.1.13\":{\"file\":\"CaptMate-1.1.13-to-1.1.14.upd\",\"size\":199411,\"sha\":\"92ad75e6534c93c705e73eb740ed60627d96fad90bdaec4af5630beafab16cb8\"},\"1.1.11\":{\"file\":\"CaptMate-1.1.11-to-1.1.14.upd\",\"size\":1031354,\"sha\":\"87cbd1134cb414432f1afc6582e29d8ef10652ca2e6d862c047f61b2ada9becf\"},\"1.1.10\":{\"file\":\"CaptMate-1.1.10-to-1.1.14.upd\",\"size\":1042123,\"sha\":\"6a0850cd8f36143d618c995907cd2551d71aafc9ae34a93151d0ab4682e58014\"},\"1.1.9\":{\"file\":\"CaptMate-1.1.9-to-1.1.14.upd\",\"size\":1169417,\"sha\":\"c6015f9c1f7277cf07bb44e4791fa80483ae06250bdf89896a609b1a9972b052\"},\"1.1.6\":{\"file\":\"CaptMate-1.1.6-to-1.1.14.upd\",\"size\":1242896,\"sha\":\"8a57594e77c81779e0aebca142aada87f14bc90d9f9328fd6a67849d20b93c24\"},\"1.1.5\":{\"file\":\"CaptMate-1.1.5-to-1.1.14.upd\",\"size\":1594010,\"sha\":\"987566662a83969f37250668e1ff099dbfd2590c1dea74b23ab0e4beec7bebef\"},\"1.1.4\":{\"file\":\"CaptMate-1.1.4-to-1.1.14.upd\",\"size\":1643507,\"sha\":\"1f099c71c3711171f932c22501236bd4d467c7629a5d1099d204ce5049fa65b5\"},\"1.1.3\":{\"file\":\"CaptMate-1.1.3-to-1.1.14.upd\",\"size\":1645598,\"sha\":\"369bd064a853a29c91899c2aeb16a091f293882bdf2d4a3e22494a072c88615f\"},\"1.1.2\":{\"file\":\"CaptMate-1.1.2-to-1.1.14.upd\",\"size\":1679340,\"sha\":\"d7fb9c9c3ae7d3e16549342d0e33d89883857631d1dfef1c450ec52a58244c72\"}}}",
-  "sig": "M1SFx8boaZynLnQkTdQrfnNFRQtl8Sja4lAeTtRS0qeLOpw17/a1x4sp/OqxwfCisz2SsA3/tTuNMjWEpPPk1Q=="
+  "signed": "captmate-desktop-update\n{\"version\":\"1.1.15\",\"full\":{\"file\":\"CaptMate-1.1.15.zip\",\"size\":74492137,\"sha\":\"5faeb05dda8d9050fb8cf877b86515b622b177ded2bc0aa4346a979d54728a0d\"},\"from\":{\"1.1.14\":{\"file\":\"CaptMate-1.1.14-to-1.1.15.upd\",\"size\":518662,\"sha\":\"7a20752f5fa89ff2f2241ccda81af7d918f589834368d93b7a9ffdfce6b9b349\"},\"1.1.13\":{\"file\":\"CaptMate-1.1.13-to-1.1.15.upd\",\"size\":584808,\"sha\":\"b0f4fb26ae06111cb00a77f5ba08fb49aa5e67c0c52c8bd897d2ac3dc958d260\"},\"1.1.11\":{\"file\":\"CaptMate-1.1.11-to-1.1.15.upd\",\"size\":1084588,\"sha\":\"3c0dd8747f8d77368cf8245e163f17b3ad6fd3448e04087b2195929419e8e8dc\"},\"1.1.10\":{\"file\":\"CaptMate-1.1.10-to-1.1.15.upd\",\"size\":1095357,\"sha\":\"eb358d9a6fb3bb4811314469c9473f27ccac6dc1d2c90e4c81de7a0ba3b86a96\"},\"1.1.9\":{\"file\":\"CaptMate-1.1.9-to-1.1.15.upd\",\"size\":1214841,\"sha\":\"94ab9aafd00cb4f62130647a7f23d372f04e57a9b8878243aa5eb9a880be4aa7\"},\"1.1.6\":{\"file\":\"CaptMate-1.1.6-to-1.1.15.upd\",\"size\":1273837,\"sha\":\"09bdf09fa0177906774210793b4a6fea13afb54f121d75fb18b6994c7b20122e\"},\"1.1.5\":{\"file\":\"CaptMate-1.1.5-to-1.1.15.upd\",\"size\":1621827,\"sha\":\"1479ec944573f7906c055c919a70808582aa130c6e7329abcff033f1e362608a\"},\"1.1.4\":{\"file\":\"CaptMate-1.1.4-to-1.1.15.upd\",\"size\":1671325,\"sha\":\"a55bbc334f6d906786f940e94d58ea1fec6e77e56a7780ac0661a35488c7517d\"},\"1.1.3\":{\"file\":\"CaptMate-1.1.3-to-1.1.15.upd\",\"size\":1673416,\"sha\":\"41ce4ebf22dd6b4547f4d70b8afff37ca61d833243dc44f91dd40c00fb35af37\"},\"1.1.2\":{\"file\":\"CaptMate-1.1.2-to-1.1.15.upd\",\"size\":1707158,\"sha\":\"65a1114b45759d63286c763a4cbd40ff3f46f172cbc0bc3639c4f8fa16aed3a1\"}}}",
+  "sig": "qlE3im6pnWzv81XNRuN8xwDLUQT5KvxJY02Itgut7msijrKsqvUw0o0lCiQ5uXPb4qVPS0uotD67SMAoeaTQxw=="
 }
