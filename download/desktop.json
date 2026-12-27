@@ -1,18 +1,20 @@
 {
-  "version": "1.1.9",
-  "file": "CaptMate-1.1.9.zip",
+  "version": "1.1.10",
+  "file": "CaptMate-1.1.10.zip",
   "notes": {
     "zh": [
+      "去掉 1.1.9 的在线 AIS：中国沿海大部分地方查不到船；电脑里保存的在线 AIS 密钥会自动删除",
       "信号输出可以选择只用哪个网卡；连接列表显示其他设备要填的地址",
       "小屏幕上比例尺、偏航和光标位置放在同一行",
       "修正：旧的 Intel 显卡驱动上海图出现色块"
     ],
     "en": [
+      "Online AIS of 1.1.9 is removed: it showed no ships along most of the Chinese coast; the saved online AIS key is deleted from the computer",
       "An output can use only the network card you choose; the connection list shows the addresses for other devices",
       "Small screens: scale, off-track and cursor position stand in one row",
       "Fixed: blocks of colour on the chart with old Intel graphics drivers"
     ]
   },
-  "signed": "captmate-desktop-update\n{\"version\":\"1.1.9\",\"full\":{\"file\":\"CaptMate-1.1.9.zip\",\"size\":74364284,\"sha\":\"2814a21c7a1ea9c914fa49acd86f74c827069498fe5452ceece46b7554b78191\"},\"from\":{\"1.1.6\":{\"file\":\"CaptMate-1.1.6-to-1.1.9.upd\",\"size\":633708,\"sha\":\"95e00a8fdc641223811982803aabbf3499936a513343882ea30eb0f9636d755f\"},\"1.1.5\":{\"file\":\"CaptMate-1.1.5-to-1.1.9.upd\",\"size\":1111636,\"sha\":\"9051abf160febdf758998ad9d0764c05d2ccda4d4d1bbd6633207096bb812e36\"},\"1.1.4\":{\"file\":\"CaptMate-1.1.4-to-1.1.9.upd\",\"size\":1161134,\"sha\":\"810837b375365d30e16dbc118bc1293ec9ea285034d08295a67cb616c6f3539d\"},\"1.1.3\":{\"file\":\"CaptMate-1.1.3-to-1.1.9.upd\",\"size\":1163224,\"sha\":\"36a528233a56a7919802842558dd459e504e7d563a7c94ee37ae44b246665dab\"},\"1.1.2\":{\"file\":\"CaptMate-1.1.2-to-1.1.9.upd\",\"size\":1196967,\"sha\":\"4ee7b00492ebc8ed455a4b9c9a846e05997437f3ed2fec40f8d7c7765ce5dcad\"}}}",
-  "sig": "5ZRb3E8TBi2Xq7LADnnKmsugZI70gegvXe50bFts8qWTp6k25Yn+OfUyqeJTnHxhzi7xRvDZ9BJhMQZQ/kioOg=="
+  "signed": "captmate-desktop-update\n{\"version\":\"1.1.10\",\"full\":{\"file\":\"CaptMate-1.1.10.zip\",\"size\":74289364,\"sha\":\"a158af35e03543acb579b10dc334f4da6bf937ffb9d045e7a5ef924d4f181fbc\"},\"from\":{\"1.1.9\":{\"file\":\"CaptMate-1.1.9-to-1.1.10.upd\",\"size\":430149,\"sha\":\"33c7d386cb7bca5f4049b6c45e558eb9fd15e0ae3954ba3306833d9985f6d063\"},\"1.1.6\":{\"file\":\"CaptMate-1.1.6-to-1.1.10.upd\",\"size\":278680,\"sha\":\"95593dadc415a0ccbe0894f042dea35e43fb851d1e07765f3af7c38a2777e7a2\"},\"1.1.5\":{\"file\":\"CaptMate-1.1.5-to-1.1.10.upd\",\"size\":982964,\"sha\":\"7e8bc5cc605f6b6d830e1c745abf8d062510ea175957b054a929dd1f2647b003\"},\"1.1.4\":{\"file\":\"CaptMate-1.1.4-to-1.1.10.upd\",\"size\":1032462,\"sha\":\"529da900f473c1e7317a5d29278259aedbad031379a84be36c1bf581cb81d367\"},\"1.1.3\":{\"file\":\"CaptMate-1.1.3-to-1.1.10.upd\",\"size\":1034553,\"sha\":\"3dc00538b6a3a8cbd24469b6c84553bb8ebd677d4c89a82401ea03f3a490a38c\"},\"1.1.2\":{\"file\":\"CaptMate-1.1.2-to-1.1.10.upd\",\"size\":1068295,\"sha\":\"645aa4faa5f94759e89fd4d806663d9eba146bbf3eb73b0ed9eab070c56de5e2\"}}}",
+  "sig": "fF/LTwZjnpFr1fpkI+e++oFNdbP1o/4ckr1WkSDcn7O2+uk1U2xdQw8GwC/t6WBYounVQmJEu2Xp8yvKcXB6cQ=="
 }
