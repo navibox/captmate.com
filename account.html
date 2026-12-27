@@ -92,6 +92,18 @@
   function day(iso) { return iso ? iso.slice(0, 10) : "—"; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
+  // what a bound device is (design AccountDevices v1); a server without "platform" gives the plain word "Device"
+  function devName(x) {
+    if (x.platform === "android") return CM.t("Android device", "安卓设备");
+    if (x.platform !== "desktop") return CM.t("Device", "设备");
+    var os = { win: "Windows", mac: "Mac", linux: "Linux" }[x.os];
+    return os ? CM.t(os + " computer", os + " 电脑") : CM.t("Computer", "电脑");
+  }
+  function devIcon(x) {
+    return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (x.platform === "desktop" ? '<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/>' : '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>') + "</svg>";
+  }
+
   function renderRef() {
     var box = $("refbox"), old = $("oldprice"), pr = $("price"), beta = $("betacoupon");
     if (refInfo && refInfo.valid) {
@@ -139,7 +151,10 @@
     var d = s.j.devices || [];
     $("dn").textContent = d.length; $("dmax").textContent = s.j.max_devices || 2;
     $("devs").innerHTML = d.length ? d.map(function (x) {
-      return '<div class="kv" style="align-items: center"><span>' + CM.t("Device", "设备") + " " + esc(x.device) + '<br><span class="dim">' + CM.t("Last online", "最近联网") + " " + day(x.last_check) + '</span></span><button type="button" class="btn ghost small" data-dev="' + esc(x.device) + '">' + CM.t("Unlink", "解除绑定") + "</button></div>";
+      var ver = x.version ? (x.platform === "desktop" ? "CaptMate Desktop " : "CaptMate ") + x.version : "";
+      return '<div class="dev">' + devIcon(x) + '<div class="dev-t"><b>' + esc(devName(x)) + "</b>" + (ver ? "<span>" + esc(ver) + "</span>" : "") +
+        '<small><span>' + CM.t("Last online", "最近联网") + " " + day(x.last_check) + '</span><span>ID ' + esc(x.device) + '</span></small></div>' +
+        '<button type="button" class="btn ghost small" data-dev="' + esc(x.device) + '" data-name="' + esc(devName(x)) + '">' + CM.t("Unlink", "解除绑定") + "</button></div>";
     }).join("") : '<p class="dim" style="margin: 8px 0 0">' + CM.t("No device yet.", "还没有绑定设备。") + "</p>";
     if (!prem) {
       var res = await Promise.all([CM.api("/api/premium/product"), CM.checkRef()]);
@@ -173,7 +188,7 @@
   $("refbox").addEventListener("click", function (e) { if (e.target.closest("#refclear")) { CM.clearRef(); refInfo = null; renderRef(); } });
   $("devs").addEventListener("click", async function (e) {
     var b = e.target.closest("[data-dev]"); if (!b) return;
-    if (!confirm(CM.t("Unlink device " + b.dataset.dev + "? Premium stops on that device until it signs in again.", "解除设备 " + b.dataset.dev + "？该设备上的 Premium 会停止，重新登录后可再次绑定。"))) return;
+    if (!confirm(CM.t("Unlink " + b.dataset.name + "?\n\nDevice ID " + b.dataset.dev + ". Premium stops on that device until it signs in again.", "解除" + b.dataset.name + "？\n\n设备 ID " + b.dataset.dev + "。该设备上的 Premium 会停止，重新登录后可再次绑定。"))) return;
     await CM.api("/api/me/unlink", { method: "POST", body: { device: b.dataset.dev } }); load();
   });
   document.addEventListener("cm-lang", load);

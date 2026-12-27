@@ -66,6 +66,19 @@ input:focus { outline: 2px solid var(--gold2); outline-offset: 1px; }
 .msg { margin: 12px 0 0; font-size: 14px; min-height: 1.4em; }
 .msg.err { color: #fca5a5; }
 .kv { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; flex-wrap: wrap; }
+.dev { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+.dev > svg { flex: none; width: 26px; height: 26px; color: var(--gold2); }
+.dev .btn { flex: none; }
+.dev-t { flex: 1; min-width: 0; line-height: 1.5; }
+.dev-t > * { display: block; overflow-wrap: anywhere; }
+.dev-t b { font-size: 15.5px; }
+.dev-t > span { font-size: 14px; color: var(--muted); }
+.dev-t small { font-size: 13px; color: #8296ac; }
+.dev-t small span + span::before { content: " · "; }
+@media (max-width: 520px) {
+  .dev { gap: 10px; } .dev > svg { width: 22px; height: 22px; } .dev .btn { padding: 0 9px; font-size: 13px; }
+  .dev-t small span { display: block; } .dev-t small span + span::before { content: none; }
+  .dev-t small { font-size: 12.5px; letter-spacing: -.1px; } }
 .ok-box { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 14px; background: rgba(34,197,94,.10); border: 1px solid rgba(34,197,94,.35); }
 .ic { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
 footer { border-top: 1px solid var(--line); margin-top: 48px; }
