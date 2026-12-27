@@ -3,13 +3,11 @@
   "file": "CaptMate-1.1.9.zip",
   "notes": {
     "zh": [
-      "在线 AIS：填写你自己的 Open Waters 或 AISHub 密钥，海图上显示船上 AIS 收不到的船（仅供参考，不参与碰撞报警）",
       "信号输出可以选择只用哪个网卡；连接列表显示其他设备要填的地址",
       "小屏幕上比例尺、偏航和光标位置放在同一行",
       "修正：旧的 Intel 显卡驱动上海图出现色块"
     ],
     "en": [
-      "Online AIS: enter your own Open Waters or AISHub key to see ships that your own AIS cannot hear (for information only, no collision alarm)",
       "An output can use only the network card you choose; the connection list shows the addresses for other devices",
       "Small screens: scale, off-track and cursor position stand in one row",
       "Fixed: blocks of colour on the chart with old Intel graphics drivers"
