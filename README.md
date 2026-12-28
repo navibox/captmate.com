@@ -32,6 +32,8 @@ Small updates of the installed program (`CaptMate-<from>-to-<to>.upd`) are kept 
 To release: add the parts, change `download/desktop.json` (the app's update check reads it) and the version text and file name in `index.html`,
 and delete the parts of the version before the last one.
 
+CaptMate Relay (the forwarding tool) is kept the same way as `download/CaptMate-Relay-<version>.zip.parts/`; the page does not link it yet.
+
 ## Chart catalogue
 `charts/catalog.json` lists the app's online chart sources (the app reads it at most once a day). An entry replaces the
 built-in source with the same `id` or adds a new one. Fields: `id, title, url` (tile template) or `tilejson, min, max,

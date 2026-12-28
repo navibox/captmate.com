@@ -3,6 +3,7 @@
  * that are not a file of the site:
  *   /download/CaptMate-beta.apk  -> counts the download (D1) and serves the newest APK named in download/latest.txt
  *   /download/CaptMate-Desktop.zip, /download/CaptMate-<version>.zip -> counts, joined from its parts (see installer)
+ *   /download/CaptMate-Relay-<version>.zip -> the forwarding tool, counted and joined the same way
  *   www.captmate.com             -> redirects to captmate.com
  */
 
@@ -83,6 +84,8 @@ export default {
     // small update of the installed desktop program, e.g. CaptMate-1.1.2-to-1.1.3.upd (made by tools/desktop-update in navibox/CaptMate)
     const upd = /^\/download\/(CaptMate-[0-9.]{3,15}-to-[0-9.]{3,15}\.upd)$/.exec(u.pathname);
     if (upd && (req.method === "GET" || req.method === "HEAD")) return installer(req, env, ctx, upd[1]);
+    const relay = /^\/download\/(CaptMate-Relay-\d+(?:\.\d+){1,3}\.zip)$/.exec(u.pathname);
+    if (relay && (req.method === "GET" || req.method === "HEAD")) return installer(req, env, ctx, relay[1]);
     const desk = /^\/download\/CaptMate-(Desktop|\d+(?:\.\d+){1,3})\.(msi|zip)$/.exec(u.pathname);
     // the MSI alone was served for a few hours on 2026-12-26: its links lead to the newest ZIP
     if (desk && desk[2] === "msi") return Response.redirect("https://captmate.com/download/CaptMate-Desktop.zip", 302);
