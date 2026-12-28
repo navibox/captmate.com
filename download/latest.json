@@ -1,20 +1,20 @@
 {
-  "version": "2.4.36",
-  "code": 490,
+  "version": "2.4.37",
+  "code": 491,
   "size": "6 MB",
-  "file": "CaptMate-2.4.36.apk",
+  "file": "CaptMate-2.4.37.apk",
   "notes": {
     "en": [
-      "New source of navigational warnings: China MSA (coasts of China), with the areas on the chart; loaded by itself near China",
-      "New source of navigational warnings: US Coast Guard (US coasts and inland waters), with the areas on the chart; loaded by itself near the USA",
-      "Routes in the Transas / Navi-Sailor format (RT3) can be imported",
-      "Target ETA window: new button \"ETA calculator\", which starts with the current DTG"
+      "DOCK: past positions (gear > Past positions, Premium): hull outlines to scale for the last 10 to 60 minutes",
+      "DOCK reference point can be midship, the conning position or the GPS antenna (gear > More settings > Advanced settings)",
+      "Cloud routes: load your own routes saved in CaptMate Desktop",
+      "Fixed: loading a saved route reversed with both great circle and rhumb line legs; unreadable speed row in dark themes"
     ],
     "zh": [
-      "航行警告新增中国海事局（中国沿海），警告区域画在海图上；船在中国附近时自动下载",
-      "航行警告新增美国海岸警卫队（美国沿海和内河），警告区域画在海图上；船在美国附近时自动下载",
-      "可以导入 Transas / Navi-Sailor 格式（RT3）的航线",
-      "“目标 ETA”窗口新增“ETA 计算器”按钮，航程自动取当前 DTG"
+      "靠泊新增“过去船位”（设置里打开，Premium）：按真实比例显示过去 10 到 60 分钟的船体轮廓",
+      "靠泊参考点可选船中、驾驶位置或 GPS 天线（设置 > 更多设置 > 高级设置）",
+      "云端航线：可载入在 CaptMate 电脑版里保存的航线",
+      "修复：大圆和恒向线混合的航线反向载入出错；深色主题下船速行看不清"
     ]
   }
 }
