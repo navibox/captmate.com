@@ -25,11 +25,11 @@
 <section class="card" style="flex: 1 1 400px; max-width: 520px">
   <h2 style="margin: 0 0 10px; font-size: 20px"><span lang="en">What is deleted</span><span lang="zh">会删除什么</span></h2>
   <ul style="margin: 0 0 14px; padding-left: 20px; line-height: 1.7">
-    <li><span lang="en">your account, sign-ins and device bindings</span><span lang="zh">你的账号、登录记录和设备绑定</span></li>
-    <li><b style="color: #fca5a5"><span lang="en">Premium — lost for good</span><span lang="zh">Premium 权益，永久失去</span></b> <span class="muted"><span lang="en">(refunds only within 7 days of purchase)</span><span lang="zh">（只有购买后 7 天内可以退款）</span></span></li>
+    <li><span lang="en">your account, sign-ins, device bindings and the routes saved in it</span><span lang="zh">你的账号、登录记录、设备绑定和账号里保存的航线</span></li>
     <li><span lang="en">your e-mail in the free-code records (replaced by a code that cannot be turned back)</span><span lang="zh">免费激活码记录里的邮箱（换成无法还原的编码）</span></li>
   </ul>
-  <p class="dim" style="font-size: 14px; margin: 0"><span lang="en">Order records are kept as accounting law requires, without the link to your e-mail. Routes, logs and settings on your phone are not affected. Devices that are signed in return to the free version at their next online check.</span><span lang="zh">订单记录按会计法规保留，但不再和你的邮箱关联。手机上的航线、记录和设置不受影响。已登录的设备会在下次联网复核时退回免费版。</span></p>
+  <p style="margin: 0 0 12px; color: #86efac"><b><span lang="en">Premium is not lost: sign in again with the same e-mail to get it back.</span><span lang="zh">Premium 不会丢失：以后用同一邮箱重新登录即可恢复。</span></b></p>
+  <p class="dim" style="font-size: 14px; margin: 0"><span lang="en">For this we keep your Premium, order and Google Play purchase records without the e-mail address, under a code made from it that cannot be turned back. Order records are also needed for accounting. Routes, logs and settings on your phone are not affected. Devices that are signed in are signed out at their next online check.</span><span lang="zh">为此我们保留你的 Premium、订单和 Google Play 购买记录，但不保存邮箱原文，只保存由邮箱生成、无法还原的编码。订单记录也是会计所需。手机上的航线、记录和设置不受影响。已登录的设备会在下次联网复核时退出登录。</span></p>
   <p class="dim" style="font-size: 14px; margin: 14px 0 0"><span lang="en">Cannot sign in? E-mail</span><span lang="zh">无法登录？发邮件到</span> <a href="mailto:hello@captmate.com">hello@captmate.com</a><span lang="en"> from the account's address; we delete it within 7 days.</span><span lang="zh">（请用账号邮箱发送），我们会在 7 天内删除。</span></p>
 </section>
 <section class="card" style="flex: 1 1 380px; max-width: 460px">
@@ -46,12 +46,12 @@
   <div id="s2" hidden>
     <p class="dim" style="margin: 0 0 6px; font-weight: 700; letter-spacing: .08em; font-size: 12px"><span lang="en">STEP 2 · CONFIRM</span><span lang="zh">第 2 步 · 确认</span></p>
     <p style="margin: 0 0 12px"><span lang="en">Signed in as</span><span lang="zh">已登录：</span> <b id="who"></b></p>
-    <label style="display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--ink); margin-bottom: 14px"><input type="checkbox" id="ok" style="width: 18px; height: 18px; min-height: 0; margin-top: 3px; flex: none"><span><span lang="en">I understand that Premium is lost for good and the account cannot be restored.</span><span lang="zh">我明白删除后 Premium 会永久失去，且无法恢复。</span></span></label>
-    <button type="button" class="btn" id="del" disabled style="width: 100%; background: #b42318; color: #fff"><span lang="en">Delete my account for good</span><span lang="zh">永久删除我的账号</span></button>
+    <label style="display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--ink); margin-bottom: 14px"><input type="checkbox" id="ok" style="width: 18px; height: 18px; min-height: 0; margin-top: 3px; flex: none"><span><span lang="en">I confirm deleting my account. Saved routes cannot be restored.</span><span lang="zh">我确认删除账号。账号里保存的航线无法恢复。</span></span></label>
+    <button type="button" class="btn" id="del" disabled style="width: 100%; background: #b42318; color: #fff"><span lang="en">Delete my account</span><span lang="zh">删除我的账号</span></button>
   </div>
   <div id="s3" hidden>
     <h2 style="margin: 0 0 10px; font-size: 20px; color: #86efac"><span lang="en">Account deleted</span><span lang="zh">账号已删除</span></h2>
-    <p class="muted" style="margin: 0"><span lang="en">Devices that were signed in return to the free version at their next online check.</span><span lang="zh">已登录的设备会在下次联网复核时退回免费版。</span></p>
+    <p class="muted" style="margin: 0"><span lang="en">Devices that were signed in are signed out at their next online check. To get Premium back, sign in with the same e-mail.</span><span lang="zh">已登录的设备会在下次联网复核时退出登录。恢复 Premium：用同一邮箱重新登录。</span></p>
   </div>
   <p class="msg" id="m" role="status"></p>
 </section>
