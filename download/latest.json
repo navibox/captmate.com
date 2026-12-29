@@ -1,18 +1,16 @@
 {
-  "version": "2.4.38",
-  "code": 492,
+  "version": "2.4.39",
+  "code": 493,
   "size": "6 MB",
-  "file": "CaptMate-2.4.38.apk",
+  "file": "CaptMate-2.4.39.apk",
   "notes": {
     "en": [
-      "Ship network multicast (IEC 61162-450): Data sources > Add > UDP, enter the multicast address (for example 239.192.0.1) and the port",
-      "A phone held sideways is now truly full screen; time, Wi-Fi, mobile signal and battery show beside the gear button",
-      "Deleting the account now needs the word DELETE typed first"
+      "DOCK: on satellite charts the motion prediction outlines are now yellow with a dark edge",
+      "Alerts from user chart files: a CaptMate GeoJSON file with alerts switched on now alarms on the phone too"
     ],
     "zh": [
-      "接收船网组播数据（IEC 61162-450）：数据源 > 添加 > UDP，填组播地址（如 239.192.0.1）和端口",
-      "手机横屏真全屏，齿轮旁显示时间、Wi-Fi、移动信号和电量",
-      "删除账号前要先输入确认词"
+      "DOCK：卫星图上的运动预测轮廓改为黄色加深色描边，看得清",
+      "用户图报警提醒：导入带提醒开关的 CaptMate GeoJSON 文件，手机上也会报警"
     ]
   }
 }
