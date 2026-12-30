@@ -3,6 +3,7 @@
 Website for the CaptMate Android app, served by GitHub Pages at https://captmate.com
 
 - `index.html` - the whole page (English / 中文, switch at the top right; text for each language sits in `lang="en"` / `lang="zh"` elements)
+- `manual/` - the illustrated user manual (/manual/, zh / en); screenshots of the Android app in `manual/img/{zh,en}/` — update it when the app's screens change
 - `media/promo.mp4` - the promo film (rendered from navibox/CaptMate `promo2/`)
 - `media/clip-*.mp4` - short muted loops cut from the film for the feature sections
 
