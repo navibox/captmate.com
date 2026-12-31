@@ -4,6 +4,7 @@
  *   /download/CaptMate-beta.apk  -> counts the download (D1) and serves the newest APK named in download/latest.txt
  *   /download/CaptMate-Desktop.zip, /download/CaptMate-<version>.zip -> counts, joined from its parts (see installer)
  *   /download/CaptMate-Relay-<version>.zip -> the forwarding tool, counted and joined the same way
+ *   /i/<invite code>             -> the invitation page invite.html (the link and QR code of the desktop app)
  *   www.captmate.com             -> redirects to captmate.com
  */
 
@@ -67,6 +68,8 @@ export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
     if (u.hostname === "www.captmate.com") return Response.redirect("https://captmate.com" + u.pathname + u.search, 301);
+    // "/invite", not "/invite.html": the latter is answered with a redirect, which would lose the code in the address
+    if (/^\/i\/[A-Za-z0-9]{6}\/?$/.test(u.pathname)) return env.ASSETS.fetch(new URL("/invite", u));
     if (u.pathname === "/download/CaptMate-beta.apk" || u.pathname === "/download" || u.pathname === "/download/") {
       const name = (await (await env.ASSETS.fetch(new URL("/download/latest.txt", u))).text()).trim();
       const apk = await env.ASSETS.fetch(new URL("/download/" + name, u));

@@ -35,6 +35,10 @@ and delete the parts of the version before the last one.
 
 CaptMate Relay (the forwarding tool) is kept the same way as `download/CaptMate-Relay-<version>.zip.parts/`; the page does not link it yet.
 
+## Invitation links
+`captmate.com/i/<6-character code>` (from "Invite a friend" in the desktop app) is answered by `worker/index.js` with `invite.html`,
+which shows the code and the Windows download. Rules and server: `docs/plan-referral.md` in navibox/CaptMate.
+
 ## Chart catalogue
 `charts/catalog.json` lists the app's online chart sources (the app reads it at most once a day). An entry replaces the
 built-in source with the same `id` or adds a new one. Fields: `id, title, url` (tile template) or `tilejson, min, max,
