@@ -346,6 +346,9 @@
   /* install guide by phone brand (design InstallGuide, owner 2026-12-21) */
   .dlhelp { all: unset; cursor: pointer; display: inline-block; margin-top: 12px; color: var(--gold2); font-size: 14px; font-weight: 600; }
   .dlhelp:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; border-radius: 4px; }
+  .dlrow { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 16px; }
+  .dlrow.mid { justify-content: center; }
+  .dlmirror[hidden] { display: none; }
   .modal.igm { place-items: end center; padding: 0; }
   .igm .sheet { max-width: 440px; text-align: left; border-radius: 22px 22px 0 0; padding: 22px 18px 18px; max-height: 100%; overflow-y: auto; }
   @media (min-width: 600px) { .modal.igm { place-items: center; padding: 20px; } .igm .sheet { border-radius: 22px; } }
@@ -650,7 +653,7 @@
           <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.captmate.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.6 2.3a1.4 1.4 0 0 0-.6 1.2v17a1.4 1.4 0 0 0 .6 1.2l9.6-9.7Z"/><path d="m15.6 13.4 2.8 2.8-11.9 6.6 9.1-9.4Z" opacity=".85"/><path d="m15.6 10.6-9.1-9.4 11.9 6.6Z" opacity=".85"/><path d="m19.7 8.9 2.2 1.2a1.6 1.6 0 0 1 0 2.8l-2.2 1.2-3-3Z" opacity=".7"/></svg><span lang="en">Get it on Google Play</span><span lang="zh">从 Google Play 安装</span></a>
           <a class="btn ghost" href="download/CaptMate-beta.apk" data-ig-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span lang="en">Download APK</span><span lang="zh">下载 APK</span></a>
         </div>
-        <button class="dlhelp" type="button" data-ig-help><span lang="en">Can't install?</span><span lang="zh">安装不了？</span></button>
+        <div class="dlrow"><button class="dlhelp" type="button" data-ig-help><span lang="en">Can't install?</span><span lang="zh">安装不了？</span></button><a class="dlhelp dlmirror" href="https://dl.captmate.com/download/CaptMate-beta.apk" data-ig-dl><span lang="en">Slow? Mirror download</span><span lang="zh">下载慢？备用下载</span></a></div>
         <p class="dlnote" lang="en"><b>Google Play</b>: installs and updates automatically. <b>APK</b>: for phones without Google Play (e.g. many phones sold in China); the app tells you when a new version is out. If Android asks, allow installing apps from your browser.</p>
         <p class="dlnote" lang="zh"><b>Google Play</b>：自动安装和更新。<b>APK</b>：适合没有 Google Play 的手机（如国内多数手机），有新版本时应用内会提示。如果系统提示，请允许浏览器安装应用。</p>
         <div class="meta"><span lang="en">Version 2.4.39 · Android 7 or later · 6 MB</span><span lang="zh">版本 2.4.39 · Android 7 及以上 · 6 MB</span></div>
@@ -666,6 +669,7 @@
         <p lang="zh">适用于 Windows 10 / 11 电脑。内测期间全部功能免费用 60 天，不需要邮箱；到期后变成免费版，海图和 AIS 照常使用。用邮箱登录送 20 分，可取用船友航线。</p>
         <p lang="en">For Windows 10 / 11 computers. Every function is free for 60 days, no e-mail needed; afterwards it becomes the free version, chart and AIS keep working. Sign in with your e-mail and get 20 points for routes shared by other captains.</p>
         <div class="dlopts"><a class="btn primary" href="/download/CaptMate-Desktop.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span lang="en">Download for Windows</span><span lang="zh">下载 Windows 版</span></a></div>
+        <div class="dlrow"><a class="dlhelp dlmirror" href="https://dl.captmate.com/download/CaptMate-Desktop.zip"><span lang="en">Slow? Mirror download</span><span lang="zh">下载慢？备用下载</span></a></div>
         <p class="dlnote" lang="zh"><b>安装提示</b>：解压后双击 CaptMate-1.1.31.msi；如果显示“未知发布者”，点“更多信息”，再点“仍要运行”。遇到问题，点软件左侧最下面的“反馈”告诉我们。</p>
         <p class="dlnote" lang="en"><b>Installing</b>: extract the ZIP and double-click CaptMate-1.1.31.msi; if Windows shows “unknown publisher”, choose “More info”, then “Run anyway”. Found a problem? Use “Feedback” at the bottom of the left tool bar.</p>
         <div class="meta"><span lang="en">Version 1.1.31 · Windows 10 / 11 (64-bit) · 75 MB</span><span lang="zh">版本 1.1.31 · Windows 10 / 11（64 位） · 75 MB</span></div></div>
@@ -752,6 +756,7 @@
       <a class="btn ghost" href="download/CaptMate-beta.apk"><span lang="en">Download again</span><span lang="zh">重新下载</span></a>
       <button class="btn primary" type="button" data-close><span lang="en">Got it</span><span lang="zh">知道了</span></button>
     </div>
+    <div class="dlrow mid"><a class="dlhelp dlmirror" href="https://dl.captmate.com/download/CaptMate-beta.apk"><span lang="en">Slow? Mirror download</span><span lang="zh">下载慢？备用下载</span></a></div>
   </div>
 </div>
 <div class="modal igm" id="ig-no" role="dialog" aria-modal="true" aria-labelledby="ig-no-t" hidden>
@@ -970,14 +975,14 @@
       tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-b') === k ? 'true' : 'false'); });
     }
     tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.getAttribute('data-b')); });
-    var dl = document.querySelector('[data-ig-dl]');
-    if (dl) dl.addEventListener('click', function (e) {
+    if (location.hostname === 'dl.captmate.com') document.querySelectorAll('.dlmirror').forEach(function (a) { a.hidden = true; });
+    document.querySelectorAll('[data-ig-dl]').forEach(function (dl) { dl.addEventListener('click', function (e) {
       var b = brand();
       if (b === 'next' || b === 'ios') { e.preventDefault(); openModal(document.getElementById('ig-no')); return; }
       if (!G[b]) return;
       downloading = true; pick(b);
       setTimeout(function () { openModal(ig); }, 300);
-    });
+    }); });
     document.querySelector('[data-ig-anyway]').addEventListener('click', function () { closeModal(document.getElementById('ig-no')); });
     document.querySelector('[data-ig-help]').addEventListener('click', function () {
       var b = brand();
