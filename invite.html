@@ -70,6 +70,18 @@
       }
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, old); else old();
     }
+    // the download puts the invite link on the clipboard: the program fills the code in from there (DesktopInvite v4)
+    if (code) document.querySelectorAll('a[href*="CaptMate-Desktop.zip"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var link = 'https://captmate.com/i/' + code;
+        function old() {
+          var t = document.createElement('textarea'); t.value = link; document.body.appendChild(t); t.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          t.remove();
+        }
+        if (navigator.clipboard) navigator.clipboard.writeText(link).catch(old); else old();
+      });
+    });
     var button = document.getElementById('copy');
     button.addEventListener('click', function () {
       // the address of this page: on the computer it shows the code next to the download
